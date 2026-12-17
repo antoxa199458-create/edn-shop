@@ -10,7 +10,7 @@
 <!-- the shop is not shown inside other sites' frames (protects the order form from click-jacking) -->
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <title>E.D.N — одежда, с которой можно играть</title>
-<meta name="description" content="Интерактивный лонгслив для девочек: куколке можно менять причёску, платье и обувь. 100% хлопок, размеры 98–134.">
+<meta name="description" content="Одежда E.D.N для девочек с текстильной куколкой. Примерьте свитшоты и лонгсливы в конструкторе, выберите причёску, наряд и обувь для куклы.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f0ea">
 <!-- link preview in messengers and social networks -->
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="E.D.N">
 <meta property="og:title" content="E.D.N — одежда, с которой можно играть">
-<meta property="og:description" content="Лонгслив с куколкой: меняйте ей причёску, платье и туфли. 100% хлопок, размеры 98–134, доставка по России и СНГ.">
+<meta property="og:description" content="Одежда E.D.N для девочек с текстильной куколкой. Примерьте свитшоты и лонгсливы в конструкторе, выберите причёску, наряд и обувь для куклы.">
 <meta property="og:image" content="https://antoxa199458-create.github.io/edn-shop/assets/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,47 +217,6 @@
   .scroll-cue i { width: 1px; height: 40px; background: var(--color-ink-black); opacity: .35; transform-origin: top; animation: cue 1.8s ease-in-out infinite; }
   @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
-  /* ---------- 360° spin (sticky, scroll-driven) ---------- */
-  .spin { height: 160vh; position: relative; margin-top: 0; }
-  .skip {
-    position: absolute; right: 24px; bottom: 24px; z-index: 5;
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 14px; color: var(--color-stone); text-decoration: none;
-    background: var(--color-paper-white); border: 1px solid var(--line); border-radius: 9999px; padding: 8px 14px;
-    transition: color .2s ease, border-color .2s ease, transform .3s var(--spring);
-  }
-  .skip:hover { color: var(--color-ink-black); border-color: rgba(13,13,13,.3); transform: translateY(2px); }
-  .spin-sticky {
-    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 40px;
-    max-width: var(--page-max-width); margin: 0 auto; padding: 96px 24px 40px;
-  }
-  .spin-copy .heading-lg { margin-bottom: 16px; }
-  .spin-copy .sub { margin: 0 0 32px; max-width: 360px; }
-  .readout { display: flex; align-items: baseline; gap: 16px; }
-  .deg { font-family: var(--font-display); font-weight: 350; font-size: clamp(58px, 7vw, 74px); line-height: .8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; min-width: 3.2ch; }
-  .side-label { font-size: 18px; }
-  .views { display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap; }
-  .views span { font-size: 14px; padding: 6px 12px; border-radius: 9999px; border: 1px solid var(--line); color: var(--color-stone); background: var(--color-paper-white); transition: background .3s ease, color .3s ease, border-color .3s ease; }
-  .views span.on { background: var(--color-ink-black); color: var(--color-paper-white); border-color: var(--color-ink-black); }
-
-  /* frames are 640×1280, the girl standing on a common floor line near the bottom */
-  .stage { position: relative; height: min(76vh, 700px); aspect-ratio: 1 / 2; }
-  .spinner { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
-  .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; will-change: opacity; transition: opacity .14s linear; }
-  #mv { position: absolute; inset: -4% -60%; width: auto; height: auto; background: transparent; --poster-color: transparent; cursor: grab; }
-  #mv:active { cursor: grabbing; }
-  .stage.is-3d .spinner, .stage.is-3d .floor { display: none; }
-  .floor { position: absolute; left: 50%; bottom: -14px; width: 150%; height: 34px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(13,13,13,.22), rgba(13,13,13,0)); transform: scaleX(var(--fs, 1)); }
-  .ring { position: absolute; left: 50%; bottom: -34px; width: 230%; height: 70px; translate: -50% 0; border-radius: 50%; border: 1px dashed rgba(13,13,13,.18); }
-
-  .hotspots { display: grid; gap: 14px; justify-items: start; }
-  .hotspot { display: flex; align-items: center; gap: 12px; background: var(--color-paper-white); border-radius: var(--radius); padding: 14px 18px; font-size: 15px; opacity: 0; transform: translateX(-12px); transition: opacity .35s ease, transform .5s var(--spring); }
-  .hotspot b { font-weight: 500; display: block; }
-  .hotspot small { color: var(--color-stone); font-size: 14px; }
-  .hotspot.show { opacity: 1; transform: none; }
-  .hotspot .dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--color-ink-black); flex: 0 0 auto; box-shadow: 0 0 0 6px rgba(13,13,13,.08); }
-
   /* ---------- Doll constructor ---------- */
   .cz { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .cz-stage { position: relative; background: var(--color-paper-white); border-radius: var(--radius); padding: 24px; position: sticky; top: 96px; }
@@ -274,14 +233,14 @@
   }
   .cz-layer.on, .cz-layer.always { opacity: 1; transform: none; }
   .cz-layer[data-part="hair"] { --from: -22px; }
-  .cz-layer[data-part="crown"] { --from: -30px; }
   .cz-layer[data-part="dress"] { --from: 12px; }
   .cz-layer[data-part="shoes"] { --from: 18px; }
+  /* Hide the lower legs inside the boots, keeping the gap between them transparent. */
+  .cz-doll.wears-boots .cz-base { clip-path: inset(0 0 27%); transition: clip-path 0s .12s; }
   .cz-hint { position: absolute; left: 24px; right: 24px; bottom: 16px; text-align: center; font-size: 14px; color: var(--color-stone); transition: opacity .4s ease; }
 
   .cz-panel { background: var(--color-paper-white); border-radius: var(--radius); padding: 24px; }
-  .cz-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px 20px; padding: 0 4px; }
-  .cz-tabs::-webkit-scrollbar { display: none; }
+  .cz-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 -4px 20px; padding: 0 4px; }
   .cz-tab {
     flex: 0 0 auto; font-family: var(--font-text); font-size: 15px; padding: 9px 14px; border-radius: 9999px;
     border: 1px solid var(--line); background: var(--color-paper-white); color: var(--color-stone); cursor: pointer;
@@ -302,7 +261,6 @@
   .cz-opt .ph img { width: 100%; height: 100%; object-fit: contain; }
   .cz-opt .ph.none::before { content: ""; width: 34px; height: 1px; background: var(--color-pebble); transform: rotate(-45deg); }
   .cz-opt small { display: block; font-size: 12px; color: var(--color-pebble); }
-  .cz-note { margin: 16px 0 0; font-size: 14px; color: var(--color-stone); min-height: 21px; }
   .cz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
   .cz-actions .btn { flex: 1 1 140px; padding: 14px 18px; }
   .cz-buy { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 15px; color: var(--color-ink-black); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .2s ease; }
@@ -341,29 +299,61 @@
   .feature-card .label { font-size: 18px; line-height: 1.29; letter-spacing: -0.011em; }
   .feature-card .caption { margin-top: 4px; }
 
-  /* ---------- Film block ---------- */
+  /* ---------- E.D.N film: portrait footage in its original frame ---------- */
+  .film-section { margin-top: clamp(52px, 7vw, 100px); }
   .film {
-    position: relative; display: block; border-radius: var(--radius); overflow: hidden;
-    aspect-ratio: 16 / 9; text-decoration: none; color: var(--color-paper-white); background: #2a2523;
+    --accent: #e3acb7;
+    display: grid; grid-template-columns: minmax(0, 1fr) min(39%, 39svh, 390px);
+    align-items: center; gap: 7%; padding: clamp(26px, 4vw, 60px) 11%;
+    color: var(--color-linen-canvas);
+    background: radial-gradient(ellipse 52% 96% at 76% 50%, #574142, transparent 96%), var(--dark);
   }
-  .film img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); }
-  .film-overlay {
-    position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr;
-    align-items: center; padding: 0 6%; gap: 24px;
+  .film .ed-index-label { color: var(--accent); margin: 0 0 28px; }
+  .film .ed-h2 { font-size: clamp(42px, 6vw, 88px); line-height: 1.06; text-wrap: balance; overflow-wrap: anywhere; }
+  .film .ed-h2 em { display: block; color: var(--accent); }
+  .film-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; background: #171415; box-shadow: 0 16px 52px #100a0d42; }
+  .film-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .film-frame video:not([controls]) { cursor: pointer; }
+  .film :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .film-toggle:not([hidden]) {
+    display: inline-flex; gap: 16px; align-items: center; border: 0; padding: 0; margin-top: 40px;
+    background: transparent; color: inherit; text-align: left; cursor: pointer;
+    font: 600 11px/1.5 var(--font-sans); letter-spacing: .16em; text-transform: uppercase;
   }
-  .film-overlay span { font-family: var(--font-display); font-weight: 350; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.04em; line-height: 1.08; transition: transform .6s var(--spring); }
-  .film:hover .film-overlay span:first-child { transform: translateX(-12px); }
-  .film:hover .film-overlay span:last-child { transform: translateX(12px); }
-  .film-overlay span:last-child { text-align: right; }
-  .play {
-    width: 64px; height: 64px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.6);
-    display: flex; align-items: center; justify-content: center; position: relative;
-    transition: transform .5s var(--spring), background .3s ease;
+  .film-icon {
+    width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    color: var(--dark); background: var(--powder); transition: background .3s ease, transform .35s var(--ease-out);
   }
-  .play::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid rgba(255,255,255,.6); animation: pulse 2.2s ease-out infinite; }
-  @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.8); opacity: 0; } }
-  .film:hover .play { transform: scale(1.12); background: rgba(255,255,255,.12); }
-  .film-caption { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 14px; opacity: .75; }
+  .film-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .film-toggle .pause-icon, .film-toggle.is-playing .play-icon { display: none; }
+  .film-toggle.is-playing .pause-icon { display: block; }
+  .film-length { font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .1em; color: #decacc; }
+  .film-length::before { content: ''; display: inline-block; vertical-align: middle; width: 24px; height: 1px; background: currentColor; margin-right: 14px; opacity: .6; }
+  @media (hover: hover) {
+    .film-toggle:hover .film-icon { background: white; transform: scale(1.06); }
+  }
+  @media (max-width: 1000px) {
+    .film { padding: 32px 7%; gap: 5%; grid-template-columns: minmax(0,1fr) min(43%, 39svh); }
+    .film-toggle:not([hidden]) { gap: 12px; font-size: 10px; margin-top: 26px; }
+    .film-icon { width: 46px; height: 46px; }
+    .film-length::before { width: 14px; margin-right: 10px; }
+  }
+  @media (max-width: 680px) {
+    .film {
+      grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 20px;
+      padding: 26px 14px 22px; background: radial-gradient(ellipse at 50% 52%, #574142, transparent 88%), var(--dark);
+    }
+    .film-copy { display: contents; }
+    .film .ed-index-label { margin-bottom: 10px; font-size: 10px; }
+    .film .ed-h2 { font-size: clamp(26px, 8vw, 42px); }
+    .film .ed-h2 em { display: inline; }
+    .film-frame { width: min(100%, 33svh, 330px); min-width: min(100%, 192px); }
+    .film-toggle:not([hidden]) { grid-row: 3; margin-top: 0; letter-spacing: .11em; }
+    .film-length { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-toggle .film-icon { transition: none; transform: none; }
+  }
 
   /* ---------- Configurator ---------- */
   .shop { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
@@ -458,8 +448,6 @@
     .t8 { display: none; }
     .t1 { left: 3%; } .t5 { right: 3%; }
     .benefits { grid-template-columns: repeat(2, 1fr); }
-    .spin-sticky { grid-template-columns: 1fr auto; }
-    .hotspots { display: none; }
   }
   @media (max-width: 860px) {
     :root { --section-gap: 64px; }
@@ -479,18 +467,6 @@
     .shop-panel { padding: 24px 20px; }
     .reviews { grid-template-columns: 1fr; }
     .ugc .tile-static:nth-child(even) { margin: 0; }
-    .film { aspect-ratio: 4 / 5; }
-    .film-overlay { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
-    .film-overlay span:last-child { text-align: center; }
-
-    .spin { height: 140vh; }
-    .skip { right: 16px; bottom: 16px; }
-    .spin-sticky { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 12px; padding: 84px 16px 24px; justify-items: center; text-align: center; }
-    .spin-copy .sub { display: none; }
-    .spin-copy .heading-lg { margin-bottom: 8px; }
-    .readout { justify-content: center; }
-    .views { justify-content: center; margin-top: 12px; }
-    .stage { height: min(56svh, 520px); align-self: center; }
 
   }
   @media (max-width: 480px) {
@@ -503,7 +479,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .tile-in, .tile-in img, .split .w > span, .fade-up, .nav, .play::after, .scroll-cue i,
+    .tile-in, .tile-in img, .split .w > span, .fade-up, .nav, .scroll-cue i,
     .bm-l > span, .bm-dot, .bm-tag span, .bm-tag i { animation: none !important; opacity: 1 !important; transform: none !important; }
     .bm-dot { margin: 0 .06em; }
     .bm-tag i { opacity: .35 !important; }
@@ -608,9 +584,8 @@
   .ed-frame img, .ed-essay-main img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @keyframes edCurtain { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
   /* full-length photos: a very slow pull-back, as if the camera steps away */
-  .recede img, .recede-stage { scale: 1.14; transition: scale 18s cubic-bezier(.1, .55, .25, 1); will-change: scale; }
-  .recede.in img, .recede-stage.in { scale: 1; }
-  .recede-stage { scale: 1.08; transition-duration: 12s; }
+  .recede img { scale: 1.14; transition: scale 18s cubic-bezier(.1, .55, .25, 1); will-change: scale; }
+  .recede.in img { scale: 1; }
   .ed-index { position: absolute; top: 22px; right: 22px; z-index: 1; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
   .ed-label { position: absolute; left: -48px; bottom: 48px; z-index: 1; padding: 22px 30px 24px; background: var(--color-linen-canvas);
     font-family: var(--font-display); font-style: italic; font-weight: 350; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.05; letter-spacing: -0.03em;
@@ -634,7 +609,8 @@
   .ed-signature { display: flex; align-items: baseline; gap: 16px; margin-top: 72px; font-family: var(--font-display); font-size: 46px; letter-spacing: -0.03em; }
   .ed-signature small { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-stone); }
   .ed-story-portrait { position: relative; margin: 0; }
-  .ed-story-portrait .ed-frame { aspect-ratio: 4 / 5; }
+  .ed-story-portrait .ed-frame img { height: auto; }
+  .ed-story-portrait .recede:not(.in) img { scale: 1.04; }
   .ed-vertical { position: absolute; top: 0; left: -34px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-stone); }
 
   /* ---------- Story 02 / 03: full-bleed colour blocks ---------- */
@@ -649,39 +625,123 @@
   /* photo in its own 4:5 shape: the girl is shown head to toe */
   .ed-essay { align-items: start; }
   .ed-essay-main { aspect-ratio: 4 / 5; width: min(calc(100% - 2 * var(--gutter)), calc((100svh - 130px) * .8)); justify-self: center; margin: 32px 0; }
+  /* Keep the hair and both boots in frame throughout the zoom-out. */
+  .ed-essay-main img { transform-origin: 50% 0; }
   .ed-essay-aside { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: clamp(64px, 7vw, 120px) var(--gutter) clamp(48px, 6vw, 90px) clamp(24px, 5vw, 90px); }
   .ed-essay .ed-text { color: #5c5153; }
   .ed-essay .ed-index-label { color: #8e5562; }
   .ed-essay-detail { align-self: flex-end; width: min(300px, 72%); margin: 0; }
   .ed-crop { aspect-ratio: 4 / 5; overflow: hidden; }
-  .ed-crop img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.9); transform-origin: 50% 30%; transition: transform 1.6s var(--ease-out); }
-  .ed-essay-detail:hover .ed-crop img { transform: scale(2.05); }
+  .ed-crop img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 0; transition: transform 1.6s var(--ease-out); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ed-essay-detail:hover .ed-crop img { transform: scale(1.035); }
+  }
   .ed-essay-detail figcaption { margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #5c5153; }
 
-  /* ---------- 360°: dark studio with a soft spotlight ---------- */
-  .spin { margin-top: 0; background: var(--dark); color: var(--color-linen-canvas); }
-  .spin-sticky { max-width: none; padding-left: var(--gutter); padding-right: var(--gutter);
-    background: radial-gradient(ellipse 34% 58% at 50% 56%, rgba(255, 238, 232, .2), rgba(255, 238, 232, .06) 55%, transparent 75%); }
-  .spin .eyebrow { color: var(--rose-soft); }
-  .spin .sub { color: rgba(243, 240, 234, .62); }
-  .spin .heading-lg { font-size: clamp(40px, 4.6vw, 72px); }
-  .side-label { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--rose-soft); }
-  .views span { border-radius: 0; background: transparent; border-color: rgba(243, 240, 234, .18); color: rgba(243, 240, 234, .6); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-  .views span.on { background: var(--color-linen-canvas); color: var(--dark); border-color: var(--color-linen-canvas); }
-  .ring { border-color: rgba(243, 240, 234, .16); }
-  .floor { background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
-  .hotspot { border-radius: 0; background: rgba(243, 240, 234, .06); border: 1px solid rgba(243, 240, 234, .12); color: var(--color-linen-canvas); }
-  .hotspot small { color: rgba(243, 240, 234, .55); }
-  .hotspot .dot { background: var(--rose-soft); box-shadow: 0 0 0 6px rgba(186, 133, 144, .18); }
-  .skip { border-radius: 0; background: transparent; border-color: rgba(243, 240, 234, .22); color: rgba(243, 240, 234, .7); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-  .skip:hover { color: #fff; border-color: rgba(243, 240, 234, .6); }
+  /* ---------- 360° studio: one turn, normal page flow ---------- */
+  #spin, #constructor { scroll-margin-top: -30px; }
+  .spin {
+    margin: 0; color: var(--color-linen-canvas); background: var(--dark);
+    --spin-rose: #dfaab4; --spin-muted: rgba(243, 240, 234, .74);
+  }
+  .spin-inner {
+    display: grid; grid-template-columns: 1fr 36% 1fr; align-items: center;
+    max-width: 1680px; margin: auto; padding: clamp(32px, 5svh, 68px) var(--gutter) clamp(24px, 4svh, 48px);
+    background: radial-gradient(ellipse 32% 61% at 50% 43%, rgba(255,238,232,.23), rgba(255,238,232,.06) 57%, transparent 90%);
+  }
+  .spin-copy { justify-self: center; min-width: 0; }
+  .spin .eyebrow { color: var(--spin-rose); }
+  .spin .heading-lg { font-size: clamp(42px, 4.65vw, 76px); line-height: 1.06; max-width: 6.4em; text-wrap: balance; }
+  .spin .heading-lg em { color: var(--spin-rose); }
+  .spin-hint { display: flex; align-items: center; gap: 10px; margin: 26px 0 8px; color: var(--spin-muted); font-size: 14px; }
+  .spin-hint svg { flex: none; color: var(--spin-rose); }
+  .spin button { padding: 0; color: inherit; background: none; border: 0; cursor: pointer; font: inherit; }
+  .spin :focus-visible { outline: 2px solid var(--spin-rose); outline-offset: 4px; }
+  .views { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.6vw, 28px); }
+  .views button {
+    min-height: 44px; color: var(--spin-muted); border-bottom: 1px solid transparent;
+    font: 600 11px/1.35 var(--font-sans); letter-spacing: .13em; text-transform: uppercase;
+    transition: color .2s, border-color .2s;
+  }
+  .views button[aria-pressed="true"], .views button:hover { color: #fff; border-bottom-color: var(--spin-rose); }
+  .spin .spin-toggle { display: inline-flex; gap: 14px; align-items: center; margin-top: 30px; }
+  .spin-toggle svg { width: 46px; height: 46px; }
+  .spin .spin-toggle:hover { color: var(--spin-rose); }
+  .spin-track, .spin-progress { fill: none; stroke-width: 1.5; stroke: rgba(255,255,255,.25); }
+  .spin-progress { stroke: var(--spin-rose); transform: rotate(-90deg); transform-origin: center; }
+  .spin-toggle path { display: none; }
+  .spin-toggle[data-mode="pause"] .spin-pause, .spin-toggle[data-mode="resume"] .spin-play,
+  .spin-toggle[data-mode="play"] .spin-replay { display: block; }
+  .spin-deg { font: 350 38px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .spin .stage {
+    position: relative; height: clamp(300px, 59svh, 720px); width: 100%; cursor: grab;
+    touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .spin .stage.dragging { cursor: grabbing; }
+  .spinner, .spinner .layer, #mv { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; }
+  .spinner .layer { object-fit: contain; transition: opacity .09s linear; }
+  .dragging .layer { transition: none; }
+  #mv { background: transparent; --poster-color: transparent; }
+  .stage.is-3d .spinner, .stage.is-3d .floor { display: none; }
+  .spin .floor, .spin .ring { position: absolute; left: 50%; translate: -50% 50%; bottom: 1%; border-radius: 50%; }
+  .spin .floor { width: 68%; height: 7%; background: radial-gradient(closest-side, rgba(0,0,0,.62), transparent); }
+  .spin .ring { width: min(94%, 54svh); height: 10%; border: 1px solid rgba(243,240,234,.25); }
+  .hotspots { display: grid; justify-self: center; gap: 30px; padding-left: 22px; }
+  .hotspot { display: none; align-items: baseline; gap: 16px; }
+  .hotspot.show { display: flex; }
+  .hotspot b { font-size: 17px; font-weight: 500; display: block; }
+  .hotspot small { display: block; font-size: 14px; color: var(--spin-muted); margin-top: 3px; }
+  .hotspot .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--spin-rose); box-shadow: 0 0 0 5px rgba(186,133,144,.18); flex: none; }
+  .spin .spin-cta {
+    grid-column: 2; justify-self: center; margin-top: clamp(36px, 5.2svh, 54px); max-width: 100%;
+    gap: 18px; text-align: center; color: var(--dark); background: var(--powder); transition: background .25s;
+  }
+  .spin .spin-cta:hover { background: #fff; }
+  .spin-cta svg { flex: none; }
+  @media (max-width: 1080px) {
+    .hotspots { display: none; }
+    .spin-inner { grid-template-columns: 46% 54%; background: radial-gradient(ellipse 43% 61% at 71% 43%, rgba(255,238,232,.23), transparent 88%); }
+  }
+  @media (max-width: 860px) {
+    #spin, #constructor { scroll-margin-top: -38px; }
+    .spin-inner {
+      grid-template-columns: minmax(0,1fr); justify-items: center; padding: 22px 16px;
+      background: radial-gradient(ellipse 66% 40% at 50% 45%, rgba(255,238,232,.24), transparent 92%);
+    }
+    .spin-copy { display: contents; }
+    .spin-heading { text-align: center; grid-row: 1; }
+    .spin .eyebrow { margin-bottom: 10px; font-size: 10px; }
+    .spin .heading-lg { font-size: clamp(30px,8.5vw,46px); max-width: none; }
+    .spin .stage { grid-area: 2 / 1; height: clamp(236px, 44svh, 540px); margin: 14px 0 0; max-width: 520px; }
+    .spin .spin-toggle {
+      grid-area: 2 / 1; z-index: 1; align-self: start; justify-self: end; flex-direction: column; gap: 8px;
+      margin: 36px max(0px, (100% - 480px) / 2) 0 0; width: 54px;
+    }
+    .spin-deg { font-size: 21px; }
+    .spin-hint { grid-row: 3; margin: clamp(22px, 3.4svh, 38px) 0 0; font-size: 13px; }
+    .views { grid-row: 4; justify-content: center; column-gap: 22px; }
+    .views button { font-size: 10px; letter-spacing: .11em; }
+    .spin .spin-cta { grid-area: 5 / 1; padding: 15px 20px; margin-top: 16px; font-size: 11px; }
+  }
+
+  @media (max-width: 860px) and (max-height: 700px) {
+    .spin-inner { padding: 16px 14px; }
+    .spin .stage { height: max(208px, 41svh); margin-top: 10px; }
+    .spin .spin-toggle { margin-top: 18px; }
+    .spin .spin-cta { margin-top: 12px; padding-block: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner .layer, .views button { transition: none; }
+  }
 
   /* ---------- Atelier (constructor) on powder ---------- */
   #constructor { margin-top: 0; padding-top: 120px; padding-bottom: 120px; background: var(--powder); box-shadow: 0 0 0 100vmax var(--powder); clip-path: inset(0 -100vmax); }
   .cz-stage, .cz-panel { border-radius: 0; }
   .cz-tab { border-radius: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 11px 14px; }
   .cz-tab[aria-selected="true"] { background: var(--color-ink-black); }
-  .cz-opt { border-radius: 0; }
+  .cz-opt { border-radius: 0; overflow-wrap: anywhere; min-width: 0; }
+  .cz-opt .ph { max-width: 100%; }
+  .cz-opts:is([data-tab="hair"], [data-tab="dress"], [data-tab="shoes"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cz-opt[aria-pressed="true"] { border-color: var(--rose); box-shadow: inset 0 0 0 1px var(--rose); }
   .cz-opt .ph { border-radius: 0; }
   .cz-buy::after { color: var(--rose); }
@@ -754,7 +814,6 @@
     .ed-play { min-height: 0; }
     .ed-play-copy, .ed-essay-aside { padding: 72px 20px; }
     .ed-play-image { aspect-ratio: 4 / 5; }
-    .spin-sticky { padding: 84px 16px 24px; }
     #constructor { padding-top: 80px; padding-bottom: 80px; }
     .shop-panel { padding: 28px 20px; }
     .gift { padding: 80px 16px; }
@@ -791,7 +850,7 @@
     .rv-words .w > span, .rv-curtain, .rv-track, .rv-fade, .rv-grow, .ed-topline::after { transition: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; }
     .rv-link { background-size: 100% 1px; }
     .ed-hero-photo .ed-frame, .ed-label, .ed-ribbon-track { animation: none !important; }
-    .recede img, .recede-stage { scale: 1 !important; transition: none !important; }
+    .recede img { scale: 1 !important; transition: none !important; }
   }
   /* ---------- Language switcher ---------- */
   .lang { position: relative; }
@@ -814,6 +873,7 @@
   .shop-panel .btn-row .btn-primary { flex: 2 1 220px; }
   .shop-ask { margin-top: 22px; }
   .cz-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 16px; }
+  .cz-links .cz-buy[hidden] { display: none; }
   .cz-links .cz-buy { margin-top: 0; }
   .cz-order { font-weight: 600; }
   .cz-order::after { content: "→"; color: var(--rose); }
@@ -974,7 +1034,7 @@
 
   /* replays: the cover restarts its entrance when the reader comes back; photos reset at once while off screen */
   .ed-hero.is-out .split .w > span, .ed-hero.is-out .fade-up, .ed-hero.is-out .ed-frame, .ed-hero.is-out .ed-label { animation: none; }
-  .recede:not(.in) img, .recede-stage:not(.in) { transition: none; }
+  .recede:not(.in) img { transition: none; }
 
   /* ---------- Atelier backdrop: magazine masthead, hairlines, cursor light; a photo shoot around the doll ---------- */
   #constructor { position: relative; }
@@ -1049,16 +1109,6 @@
     .ed-hero-note span, .ed-hero-note span:first-child { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; }
     .ed-hero-note span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--rose); }
 
-    /* 360°: a long, calm scroll for the whole turn */
-    .spin { height: 330vh; }
-    .spin-sticky { padding: 74px 16px 18px; gap: 6px; }
-    .spin .heading-lg { font-size: 34px; }
-    .deg { font-size: 44px; }
-    .side-label { font-size: 18px; }
-    .views { gap: 6px; margin-top: 10px; }
-    .views span { padding: 6px 9px; font-size: 10px; letter-spacing: .12em; }
-    .stage { height: min(56svh, 520px); }
-
     /* "In detail": a swipeable row of whole photos */
     .grid-3 { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 0 24px 6px; scrollbar-width: none; }
     .grid-3::-webkit-scrollbar { display: none; }
@@ -1074,7 +1124,12 @@
     .cz-tabs { flex-wrap: wrap; overflow: visible; margin: 0 0 16px; padding: 0; }
     .cz-tab { padding: 10px 12px; }
     .cz-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-height: 0; }
-    .cz-opt { padding: 8px 4px 10px; font-size: 12px; }
+    .cz-opts:is([data-tab="hair"], [data-tab="dress"], [data-tab="shoes"]) {
+      grid-template-columns: .6fr repeat(3, minmax(0, 1fr)); gap: 6px;
+    }
+    .cz-opts[data-tab="hair"] .cz-opt { padding-inline: 2px; }
+    .cz-opts[data-tab="hair"] small { font-size: 11px; }
+    .cz-opt { padding: 8px 4px 10px; font-size: 12px; overflow-wrap: anywhere; }
     .cz-opt .ph { width: 100%; height: auto; aspect-ratio: 1; }
     .cz-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; padding-top: 18px; }
     .cz-actions #czLook { grid-column: 1 / -1; }
@@ -1109,6 +1164,10 @@
   @media (max-width: 380px) {
     .nav-ig { display: none; }
     .cz-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 370px) {
+    .cz-opts:is([data-tab="hair"], [data-tab="dress"], [data-tab="shoes"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cz-opts .cz-opt .ph { width: 56px; height: 56px; }
   }
 
   /* ---------- Ozon / Wildberries: the site's own button at rest; on hover the marketplace's colours sweep in
@@ -1146,25 +1205,24 @@
   /* over the dark blocks the glass turns smoky */
   .to-top.dark { color: var(--color-linen-canvas); border-color: rgba(255, 255, 255, .22);
     background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05) 60%, rgba(255, 255, 255, .12)); }
-  .to-top.raise { bottom: 88px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (max-width: 860px) {
     .to-top { right: 14px; bottom: 16px; width: 46px; height: 46px; }
-    .to-top.raise { bottom: 70px; }
+    .to-top.over-cta { visibility: hidden; }
 
     /* shop on phones: title, then the photo, then colour and size right under it — the choice is seen at once */
     .shop { display: flex; flex-direction: column; gap: 0; }
     .shop-panel { display: contents; }
-    .shop-panel > .eyebrow { order: 1; }
-    .shop-panel > .heading-lg { order: 2; margin-bottom: 10px; }
-    .shop-panel > .rating { order: 3; }
-    .shop-panel > .src { order: 4; }
+    .shop-panel .eyebrow { order: 1; }
+    .shop-panel .heading-lg { order: 2; margin-bottom: 10px; }
+    .shop-panel .rating { order: 3; }
+    .shop-panel .src { order: 4; }
     .shop-media { order: 5; position: relative; top: auto; align-self: center; width: min(100%, calc(46svh * .75)); margin: 18px 0 4px; }
-    .shop-panel > .field { order: 6; margin-top: 18px; }
-    .shop-panel > .btn-row { order: 7; margin-top: 26px; }
-    .shop-panel > .shop-ask { order: 8; align-self: flex-start; }
-    .shop-panel > .specs { order: 9; }
+    .shop-panel .field { order: 6; margin-top: 18px; }
+    .shop-panel .btn-row { order: 7; margin-top: 26px; }
+    .shop-panel .shop-ask { order: 8; align-self: flex-start; }
+    .shop-panel .specs { order: 9; }
     .swatch { width: 58px; height: 72px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1183,7 +1241,7 @@
   /* the bot trap stays out of sight and out of the tab order */
   .o-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   @media (max-width: 860px) {
-    .shop-panel > .shop-price { order: 4; }
+    .shop-panel .shop-price { order: 4; }
     .o-side { justify-content: space-between; }
   }
 
@@ -1206,7 +1264,72 @@
   .shop-media img { transition: opacity .55s ease; }
   .shop-media.has-video { background: transparent; }
   .shop-media.has-video img { opacity: 0; }
-  .shop-media.has-video .shop-cut { opacity: 1; }</style>
+  .shop-media.has-video .shop-cut { opacity: 1; }
+
+  /* The line selector is shared by the atelier and the collection. */
+  .line-picker {
+    display: flex; flex-wrap: wrap; column-gap: clamp(14px, 2vw, 30px);
+    border-bottom: 1px solid var(--line); margin-bottom: 24px; align-items: stretch;
+  }
+  .line-picker button {
+    display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+    font: 550 15px/1.35 var(--font-sans); letter-spacing: -.025em;
+    background: none; border: 0; border-bottom: 2px solid transparent;
+    color: var(--color-stone); cursor: pointer; min-height: 44px;
+    padding: 6px 0 12px; margin-bottom: -1px; transition: color .2s, border-color .2s;
+  }
+  .line-picker button[aria-pressed="true"] { border-color: var(--rose); color: var(--color-ink-black); }
+  .line-picker button:enabled:hover, .ed-hero-note a:hover { color: #93505f; }
+  .line-picker button:disabled { cursor: default; }
+  .line-picker small, .ed-hero-note small {
+    font: 650 9px/1.1 var(--font-sans); text-transform: uppercase; letter-spacing: .07em; color: #944b5d;
+  }
+  .line-picker button:focus-visible, .fitting-colours button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .ed-hero-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .ed-hero-note small { margin-left: 4px; }
+  .cz-doll[data-line="sweatshirts"] { left: 33.25%; width: 33.5%; top: 24%; }
+  .cz-opts[data-tab="shirt"] { grid-template-columns: repeat(var(--colours), minmax(0, 1fr)); gap: 10px; }
+  .cz-opts[data-tab="shirt"] .cz-opt { justify-content: center; }
+  .cz-opts[data-tab="shirt"] .ph { width: min(100%, 96px); height: auto; aspect-ratio: 1; }
+  .shop [hidden] { display: none !important; }
+  .shop-help { display: flex; flex-wrap: wrap; column-gap: 22px; order: 8; align-items: flex-start; }
+  .shop-help .text-link { letter-spacing: .12em; }
+  .shop-details, .shop-fitting { display: contents; }
+  .shop-preview {
+    position: sticky; top: 96px; padding: 7% 5%; background: var(--powder);
+    min-width: 0; align-self: start;
+  }
+  .shop-preview .cz-layer { transition: none; will-change: auto; }
+  .shop-fitting > p { line-height: 1.65; color: var(--color-stone); margin: 12px 0 0; }
+  .fitting-colours { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fitting-colours button { background: var(--color-linen-canvas); padding: 6px; border: 1px solid var(--line); cursor: pointer; }
+  .fitting-colours img { display: block; width: clamp(56px, 5vw, 76px); aspect-ratio: 1; }
+  .fitting-colours button[aria-pressed="true"] { outline: 2px solid var(--rose); outline-offset: 2px; }
+  @media (max-width: 1090px) and (min-width: 861px), (max-width: 480px) {
+    .line-picker { justify-content: space-between; column-gap: 8px; margin-bottom: 16px; }
+    .line-picker button { font-size: 13px; padding-block: 4px 8px; }
+    .line-picker button:disabled { flex-direction: column; gap: 2px; }
+    .line-picker small { font-size: 8px; }
+    .cz-opts[data-tab="shirt"] { gap: 6px; }
+    .cz-opts[data-tab="shirt"] .cz-opt { font-size: 12px; padding-inline: 3px; }
+  }
+  @media (max-width: 860px) {
+    .shop-panel > .line-picker { order: 1; width: 100%; }
+    .shop-fitting > .field, .shop-fitting > .btn-row { width: 100%; }
+    .shop-fitting > .btn-row { margin-top: 20px; }
+    .shop-fitting .fitting-colours button { flex: 1; }
+    .shop-fitting .fitting-colours img { margin-inline: auto; }
+    .shop-fitting > p { font-size: 15px; }
+    @media (pointer: coarse) { #atelierLook { scroll-margin-top: 76px; } }
+    .shop-fitting > p { order: 3; }
+    .shop-preview { position: relative; top: auto; width: min(100%,46svh); margin: 18px auto 4px; order: 5; }
+    .cz-opts[data-tab="shirt"] .ph { width: min(100%, 72px); }
+  }
+  @media (max-width: 370px) {
+    .cz-opts[data-tab="shirt"]:has(:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cz-opts[data-tab="shirt"] .ph { width: 56px; }
+  }
+</style>
 </head>
 <body>
 <canvas id="yarnBg" aria-hidden="true"></canvas>
@@ -1235,12 +1358,12 @@
   <div class="ed-hero-copy">
     <p class="ed-kicker fade-up" style="--delay:.1s"><i class="micro-line"></i><span data-i18n="hero.kicker1">E.D.N · коллекция <span data-season>осень–зима</span></span> <span class="ed-star">✦</span> <span data-i18n="hero.kicker2">создано для игры</span></p>
     <h1 class="ed-headline split" data-split data-i18n="hero.title">Одежда,<br>в&nbsp;которой<br><em>живёт игра</em></h1>
-    <p class="ed-lead fade-up" style="--delay:.85s" data-i18n="hero.lead">Маленький мир больших фантазий. Лонгслив с куколкой, которой можно менять причёску, платье и обувь.</p>
+    <p class="ed-lead fade-up" style="--delay:.85s" data-i18n="hero.lead">На свитшотах и лонгсливах E.D.N живёт куколка. Ей можно менять причёску, платье и обувь.</p>
     <div class="ed-actions fade-up" style="--delay:1s">
       <a class="btn btn-order" href="#order"><span data-i18n="hero.cta2">Заказать на сайте</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
       <a class="btn btn-secondary" href="#constructor"><span data-i18n="hero.cta1">Собрать свой образ</span> <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="ed-hero-note fade-up" style="--delay:1.15s"><span data-i18n="hero.note1">100% хлопок</span><span data-i18n="hero.note2">Размеры 98–134</span><span data-i18n="hero.note3">Доставка по России и СНГ</span></div>
+    <div class="ed-hero-note fade-up" id="heroLines" style="--delay:1.15s"></div>
   </div>
   <figure class="ed-hero-photo">
     <div class="ed-frame recede"><img src="assets/ed-hero.webp" alt="Девочка в чёрном лонгсливе E.D.N с текстильной куколкой и пачкой" fetchpriority="high"></div>
@@ -1269,8 +1392,8 @@
         <div class="ed-signature">E.D.N <small data-i18n="story.sign">родом из фантазии</small></div>
       </div>
       <figure class="ed-story-portrait pop">
-        <div class="ed-frame recede"><img src="assets/hero-lilac.webp" alt="Девочка в лонгсливе E.D.N оборачивается через плечо" loading="lazy"></div>
-        <span class="ed-vertical" data-i18n="story.vertical">Образ 02 — вид со спины</span>
+        <div class="ed-frame recede"><img src="assets/ed-rock-star.webp" width="1025" height="1534" alt="Девочка в тёмных очках и чёрном лонгсливе E.D.N с синеволосой куколкой" loading="lazy"></div>
+        <span class="ed-vertical" data-i18n="story.vertical">Образ 02 — рок-звезда</span>
       </figure>
     </div>
   </section>
@@ -1288,22 +1411,40 @@
       <figcaption data-i18n="play.caption">E.D.N / создано для игры</figcaption>
     </figure>
   </section>
-  <!-- 360° turn: the cut-out model rotates with scroll -->
+  <!-- 360° turn: autoplay once, or explore by dragging horizontally -->
   <section class="spin" id="spin" aria-label="Лонгслив со всех сторон">
-    <div class="spin-sticky">
+    <div class="spin-inner">
       <div class="spin-copy">
-        <p class="eyebrow" data-i18n="spin.eyebrow">03 / Студия 360°</p>
-        <h2 class="heading-lg" data-i18n="spin.title">Со всех <em>сторон</em></h2>
-        <p class="sub" data-i18n="spin.sub">Прокручивайте страницу — модель повернётся, и вы рассмотрите лонгслив спереди, сбоку и сзади.</p>
-        <div class="readout"><span class="deg" id="deg">0°</span><span class="side-label" id="sideLabel">Спереди</span></div>
-        <div class="views" id="views"><span class="on" data-i18n="side.front">Спереди</span><span data-i18n="side.side">Сбоку</span><span data-i18n="side.back">Сзади</span><span data-i18n="side.side">Сбоку</span></div>
+        <div class="spin-heading">
+          <p class="eyebrow" data-i18n="spin.eyebrow">03 / Студия 360°</p>
+          <h2 class="heading-lg" id="spinTitle" data-i18n="spin.title">Со всех <em>сторон</em></h2>
+        </div>
+        <p class="spin-hint" id="spinHint">
+          <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h24M7 1 1 7l6 6M19 1l6 6-6 6"/></svg>
+          <span data-i18n="spin.sub">Потяните модель влево или вправо</span>
+        </p>
+        <div class="views" id="views">
+          <button type="button" data-face="front" data-i18n="side.front" aria-pressed="true">Спереди</button>
+          <button type="button" data-face="side" data-i18n="side.side" aria-pressed="false">Сбоку</button>
+          <button type="button" data-face="back" data-i18n="side.back" aria-pressed="false">Сзади</button>
+        </div>
+        <button type="button" class="spin-toggle" id="spinToggle" aria-label="Приостановить вращение" data-mode="pause">
+          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <circle class="spin-track" cx="24" cy="24" r="22"/>
+            <circle class="spin-progress" cx="24" cy="24" r="22" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360"/>
+            <path class="spin-pause" d="M18 16h4v16h-4zM26 16h4v16h-4z"/>
+            <path class="spin-play" d="M19 15l14 9-14 9z"/>
+            <path class="spin-replay" d="M15 22a9 9 0 1 1 1 7M15 16v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="spin-deg" id="deg" aria-hidden="true">0°</span>
+        </button>
       </div>
-      <div class="stage recede-stage" id="stage">
+      <div class="stage" id="stage" tabindex="0" role="slider" aria-labelledby="spinTitle" aria-describedby="spinHint" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
         <div class="ring" aria-hidden="true"></div>
-        <div class="floor" id="floor" aria-hidden="true"></div>
-        <div class="spinner" id="spinner" role="img" aria-label="Девочка в чёрном лонгсливе E.D.N с куколкой, вид с разных сторон"></div>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="spinner" id="spinner" aria-hidden="true"></div>
         <!-- Real 3D model (assets/model.glb); shown only when the file exists, otherwise the photo turntable stays -->
-        <model-viewer id="mv" hidden alt="3D-модель: девочка в лонгсливе E.D.N" camera-controls disable-zoom disable-pan
+        <model-viewer id="mv" hidden alt="3D-модель: девочка в лонгсливе E.D.N"
           interaction-prompt="none" camera-orbit="0deg 82deg auto" field-of-view="24deg"
           shadow-intensity="0.9" shadow-softness="1" exposure="1.05" environment-image="neutral"></model-viewer>
       </div>
@@ -1314,7 +1455,10 @@
         <div class="hotspot" data-face="back"><i class="dot"></i><div><b data-i18n="hs.4t">Гладкая спинка</b><small data-i18n="hs.4s">однотонная, без принта</small></div></div>
         <div class="hotspot" data-face="back"><i class="dot"></i><div><b data-i18n="hero.note1">100% хлопок</b><small data-i18n="hs.5s">мягкий и дышащий</small></div></div>
       </div>
-      <a class="skip" href="#constructor"><span data-i18n="spin.skip">Пропустить</span> ↓</a>
+      <a class="btn spin-cta" href="#constructor">
+        <span data-i18n="hero.cta1">Собрать свой образ</span>
+        <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v17m-7-7 7 7 7-7"/></svg>
+      </a>
     </div>
   </section>
 
@@ -1332,9 +1476,9 @@
         <p class="eyebrow" data-i18n="cz.eyebrow">04 / Ателье E.D.N</p>
         <h2 class="heading-lg" data-i18n="cz.title">Собери куклу <em>сама</em></h2>
       </div>
-      <p class="sub" data-i18n="cz.sub">Выберите цвет лонгслива, причёску, наряд и туфли — так же, как ребёнок будет менять их на настоящей кукле.</p>
+      <p class="sub" data-i18n="cz.sub">Выберите лонгслив или свитшот, а затем подберите кукле причёску, платье и обувь.</p>
     </div>
-    <div class="cz">
+    <div class="cz" id="atelierLook">
       <div class="cz-stage" id="czStage">
         <!-- photo-shoot details: viewfinder corners, a flash on every change, the shot counter and the atelier seal -->
         <i class="vf vf-tl" aria-hidden="true"></i><i class="vf vf-tr" aria-hidden="true"></i><i class="vf vf-bl" aria-hidden="true"></i><i class="vf vf-br" aria-hidden="true"></i>
@@ -1347,43 +1491,57 @@
           <text class="cz-badge-star" x="100" y="112" text-anchor="middle">✦</text>
         </svg>
         <div class="cz-canvas" id="czCanvas">
-          <img class="cz-shirt on" loading="lazy" data-shirt="black" src="assets/c-shirt-black.webp" alt="">
-          <img class="cz-shirt" loading="lazy" data-shirt="anthracite" src="assets/c-shirt-anthracite.webp" alt="">
-          <img class="cz-shirt" loading="lazy" data-shirt="mint" src="assets/c-shirt-mint.webp" alt="">
-          <img class="cz-shirt" loading="lazy" data-shirt="pink" src="assets/c-shirt-pink.webp" alt="">
-          <div class="cz-doll" role="img" aria-label="Кукла на лонгсливе" id="czDoll">
-            <!-- layer order = how the outfit sits on the real doll: braids hang behind the body, the arch lies on the head -->
-            <img class="cz-layer" loading="lazy" data-part="hair" src="assets/c-hair-back.webp" alt="">
-            <img class="cz-layer always" loading="lazy" src="assets/c-base.webp" alt="">
-            <img class="cz-layer" loading="lazy" data-part="hair" src="assets/c-hair-shadow.webp" alt="">
-            <img class="cz-layer" loading="lazy" data-part="shoes" src="assets/c-shoes.webp" alt="">
-            <!-- dress = tutu + corset, put on together (the corset point lies over the tutu) -->
-            <img class="cz-layer" loading="lazy" data-part="dress" src="assets/c-skirt.webp" alt="">
-            <img class="cz-layer" loading="lazy" data-part="dress" src="assets/c-top.webp" alt="">
-            <img class="cz-layer" loading="lazy" data-part="hair" src="assets/c-hair-front.webp" alt="">
+          <!-- Each base has its own photo and thumbnail. The line and colour together identify a garment. -->
+          <img class="cz-shirt on" loading="lazy" data-line="sweatshirts" data-shirt="black" src="assets/c-shirt-sweat-black.webp" data-thumb="assets/t-shirt-sweat-black.webp" alt="">
+          <img class="cz-shirt" loading="lazy" data-line="sweatshirts" data-shirt="pink" src="assets/c-shirt-sweat-pink.webp" data-thumb="assets/t-shirt-sweat-pink.webp" alt="">
+          <img class="cz-shirt" loading="lazy" data-line="sweatshirts" data-shirt="cream" src="assets/c-shirt-cream.webp" data-thumb="assets/t-shirt-cream.webp" alt="">
+          <img class="cz-shirt" loading="lazy" data-line="longsleeves" data-shirt="black" src="assets/c-shirt-black.webp" data-thumb="assets/t-shirt-black.webp" alt="">
+          <img class="cz-shirt" loading="lazy" data-line="longsleeves" data-shirt="anthracite" src="assets/c-shirt-anthracite.webp" data-thumb="assets/t-shirt-anthracite.webp" alt="">
+          <img class="cz-shirt" loading="lazy" data-line="longsleeves" data-shirt="mint" src="assets/c-shirt-mint.webp" data-thumb="assets/t-shirt-mint.webp" alt="">
+          <img class="cz-shirt" loading="lazy" data-line="longsleeves" data-shirt="pink" src="assets/c-shirt-pink.webp" data-thumb="assets/t-shirt-pink.webp" alt="">
+          <div class="cz-doll" data-line="sweatshirts" role="img" aria-label="Кукла" id="czDoll">
+            <!-- Blonde braids fall behind the skirt. The other hairstyles lie over it. -->
+            <img class="cz-layer always cz-base" loading="lazy" src="assets/c-base.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="shoes" data-option="glitter" src="assets/c-shoes.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="shoes" data-option="boots" src="assets/c-boots-black.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="shoes" data-option="ruby" src="assets/c-boots-ruby.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="blonde" src="assets/c-hair-blonde-contact.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="blonde" src="assets/c-hair-blonde-full.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="dress" data-option="ruby" src="assets/c-dress-ruby.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="dress" data-option="tutu" src="assets/c-skirt.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="dress" data-option="tutu" src="assets/c-top.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="dress" data-option="heart" src="assets/c-dress-heart.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="pink" src="assets/c-hair-pink-contact.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="blue" src="assets/c-hair-blue-contact.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="pink" src="assets/c-hair-pink-full.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="blue" src="assets/c-hair-blue-full.webp" alt="">
+            <img class="cz-layer always" loading="lazy" src="assets/c-arms.webp" alt="">
+            <!-- The heart sits over the shoulders, the lace skirt behind the hands. -->
+            <img class="cz-layer" loading="lazy" data-part="dress" data-option="heart" src="assets/c-heart-top.webp" alt="">
             <img class="cz-layer always" loading="lazy" src="assets/c-earrings.webp" alt="">
-            <img class="cz-layer" loading="lazy" data-part="crown" src="assets/c-crown.webp" alt="">
+            <img class="cz-layer" loading="lazy" data-part="hair" data-option="pink" src="assets/c-crown.webp" alt="">
           </div>
         </div>
       </div>
       <div class="cz-panel">
+        <div class="line-picker" role="group" id="czLines"></div>
         <div class="cz-tabs" role="tablist" aria-label="Детали куклы" id="czTabs">
-          <button class="cz-tab" role="tab" aria-selected="true" data-tab="shirt" data-i18n="cz.tab.shirt">Лонгслив</button>
+          <button class="cz-tab" role="tab" aria-selected="true" data-tab="shirt" data-i18n="shop.colour">Цвет</button>
           <button class="cz-tab" role="tab" aria-selected="false" data-tab="hair" data-i18n="cz.tab.hair">Волосы</button>
           <button class="cz-tab" role="tab" aria-selected="false" data-tab="jewelry" data-i18n="cz.tab.jewelry">Украшения</button>
-          <button class="cz-tab" role="tab" aria-selected="false" data-tab="dress" data-i18n="cz.tab.dress">Платье</button>
-          <button class="cz-tab" role="tab" aria-selected="false" data-tab="shoes" data-i18n="cz.tab.shoes">Туфли</button>
+          <button class="cz-tab" role="tab" aria-selected="false" data-tab="dress" data-i18n="line.outfit">Наряд</button>
+          <button class="cz-tab" role="tab" aria-selected="false" data-tab="shoes" data-i18n="cz.tab.shoes">Обувь</button>
         </div>
         <div class="cz-opts" id="czOpts" role="tabpanel"></div>
-        <p class="cz-note" id="czNote" aria-live="polite"></p>
         <div class="cz-actions">
           <button class="btn btn-primary" id="czLook" data-i18n="cz.look">Собрать образ</button>
           <button class="btn btn-secondary" id="czRandom" data-i18n="cz.random">Случайный</button>
           <button class="btn btn-secondary" id="czReset" data-i18n="cz.reset">Снять всё</button>
         </div>
         <div class="cz-links">
-          <a class="cz-buy cz-order" id="czOrder" href="#order" data-i18n="cz.order">Заказать на сайте</a>
-          <a class="cz-buy" id="czBuy" href="https://www.ozon.ru/seller/e-d-n/" target="_blank" rel="noopener">Купить на Ozon</a>
+          <a class="cz-buy cz-order" id="czShop" href="#shop" data-i18n="line.view">Смотреть в коллекции</a>
+          <a class="cz-buy cz-order" id="czOrder" hidden href="#order" data-i18n="cz.order">Заказать на сайте</a>
+          <a class="cz-buy" id="czBuy" hidden href="https://www.ozon.ru/seller/e-d-n/" target="_blank" rel="noopener">Купить на Ozon</a>
         </div>
       </div>
     </div>
@@ -1419,22 +1577,35 @@
     </div>
   </section>
 
-  <section class="wrap">
-    <a class="film pop" href="https://www.ozon.ru/product/longsliv-e-d-n-5747080780/" target="_blank" rel="noopener">
-      <img class="zoom" src="assets/oz-fe7d4a21-1200.webp" alt="Девочка в лонгсливе E.D.N" loading="lazy" style="object-position:center 55%">
-      <div class="film-overlay">
-        <span data-i18n="film.a">Смотреть</span>
-        <div class="play" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L16.5 10z" fill="#fff"/></svg></div>
-        <span data-i18n="film.b">как играют дети</span>
+  <section class="wrap film-section" id="film" aria-labelledby="filmTitle">
+    <div class="film">
+      <div class="film-copy">
+        <div class="film-title">
+          <p class="ed-index-label" data-i18n="film.label">E.D.N / В движении</p>
+          <h2 class="ed-h2" id="filmTitle" data-i18n="film.title">Сама себе <em>стилист</em></h2>
+        </div>
+        <button class="film-toggle" type="button" aria-controls="styleFilm" hidden>
+          <span class="film-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path class="play-icon" d="M6 3.5v17L21 12z"/><path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
+          </span>
+          <span data-i18n="film.play">Смотреть видео</span>
+          <span data-i18n="film.pause" hidden>Пауза</span>
+          <span data-i18n="film.resume" hidden>Продолжить</span>
+          <span data-i18n="film.replay" hidden>Смотреть ещё раз</span>
+          <span class="film-length">00:11</span>
+        </button>
       </div>
-      <div class="film-caption" data-i18n="film.cap">видео от покупателей на Ozon</div>
-    </a>
+      <div class="film-frame">
+        <video id="styleFilm" width="720" height="1280" controls playsinline preload="none" aria-labelledby="filmTitle"
+          poster="assets/ed-stylist.webp" src="assets/ed-stylist.mp4"></video>
+      </div>
+    </div>
   </section>
 
   <!-- Editorial 03: photo essay -->
   <section class="ed-essay" aria-label="Фотоэссе">
     <figure class="ed-essay-main recede">
-      <img src="assets/hero-room.webp" alt="Девочка в лонгсливе E.D.N в детской комнате" loading="lazy">
+      <img src="assets/ed-chalk-05.webp" alt="Девочка в чёрном лонгсливе E.D.N с синеволосой куклой прыгает в классики" width="1122" height="1402" loading="lazy">
       <figcaption data-i18n="essay.cap">Фотоэссе / 001</figcaption>
     </figure>
     <div class="ed-essay-aside">
@@ -1444,7 +1615,7 @@
         <p class="ed-text" data-i18n="essay.text">Детство не нуждается в сценарии. Достаточно одной детали — и фантазия придумает всё остальное.</p>
       </div>
       <figure class="ed-essay-detail pop">
-        <div class="ed-crop"><img src="assets/ed-touch.webp" alt="Крупный план текстильной куколки E.D.N" loading="lazy"></div>
+        <div class="ed-crop"><img src="assets/hero-room.webp" alt="Девочка в лонгсливе E.D.N в детской комнате" width="1122" height="1402" loading="lazy"></div>
         <figcaption data-i18n="essay.detail">Детали важны / ручная работа</figcaption>
       </figure>
     </div>
@@ -1457,53 +1628,74 @@
         <video id="shopVideo" class="shop-video" muted playsinline preload="none" aria-hidden="true" src="assets/shop-black-alpha.mp4"></video>
         <canvas id="shopCut" class="shop-cut" role="img" aria-label="Девочка в чёрном лонгсливе E.D.N с куколкой"></canvas>
       </div>
+      <div class="shop-preview" id="shopPreview" hidden>
+        <div class="cz-canvas"><img class="cz-shirt on" id="sampleImage" alt=""></div>
+      </div>
       <div class="shop-panel pop">
         <p class="eyebrow" data-i18n="shop.eyebrow">06 / Коллекция <span data-season>осень–зима</span></p>
-        <h2 class="heading-lg" data-i18n="shop.title">Интерактивный лонгслив</h2>
-        <a class="rating" data-ozon="source" href="https://www.ozon.ru/product/longsliv-e-d-n-5747080780/reviews/" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#0d0d0d"/></svg>
-          <span><b data-ozon="rating">4,9</b> · <span data-ozon="reviews">22 отзыва</span> <span data-i18n="shop.onOzon">на Ozon</span> ↗</span>
-        </a>
-        <span class="src"><span data-i18n="shop.src">по данным Ozon на</span> <span data-ozon="checked">29.10.2026</span></span>
-        <div class="shop-price"><b id="priceNow">1 965 ₽</b><span><span data-i18n="price.note">цена как на Ozon при оплате картой любого банка, на</span> <span data-ozon="priceDate">30.10.2026</span></span></div>
-
-        <div class="field">
-          <div class="field-label"><span data-i18n="shop.colour">Цвет</span><b id="colorName">Чёрный</b></div>
-          <div class="swatches" role="group" aria-label="Цвет">
-            <button class="swatch" aria-pressed="true" data-colour="black" data-img="assets/oz-15057978704-1000.webp"><img src="assets/oz-15057978704-200.webp" alt="Чёрный"></button>
-            <button class="swatch" aria-pressed="false" data-colour="anthracite" data-img="assets/oz-15057829151-1000.webp"><img src="assets/oz-15057829151-200.webp" alt="Антрацит"></button>
-            <button class="swatch" aria-pressed="false" data-colour="mint" data-img="assets/oz-15058072736-1000.webp"><img src="assets/oz-15058072736-200.webp" alt="Ментол"></button>
-            <button class="swatch" aria-pressed="false" data-colour="pink" data-img="assets/oz-15057863563-1000.webp"><img src="assets/oz-15057863563-200.webp" alt="Розовый"></button>
+        <div class="line-picker" role="group" id="shopLines"></div>
+        <div class="shop-fitting" id="shopFitting" hidden>
+          <h2 class="heading-lg" id="fittingTitle"></h2>
+          <p data-i18n="line.fitting">Выберите цвет и соберите образ в ателье. Эта линейка пока доступна только для примерки.</p>
+          <div class="field">
+            <div class="field-label"><span data-i18n="shop.colour">Цвет</span><b id="fittingColour" aria-live="polite"></b></div>
+            <div class="fitting-colours" id="fittingColours" role="group"></div>
           </div>
-        </div>
-
-        <div class="field">
-          <div class="field-label"><span data-i18n="shop.size">Размер (рост)</span><b id="sizeName">122 · 7 лет</b></div>
-          <div class="chips" role="group" aria-label="Размер">
-            <button class="chip" aria-pressed="false" data-size="98" data-age="3">98<small></small></button>
-            <button class="chip" aria-pressed="false" data-size="110" data-age="5">110<small></small></button>
-            <button class="chip" aria-pressed="false" data-size="116" data-age="6">116<small></small></button>
-            <button class="chip" aria-pressed="true" data-size="122" data-age="7">122<small></small></button>
-            <button class="chip" aria-pressed="false" data-size="128" data-age="8">128<small></small></button>
-            <button class="chip" aria-pressed="false" data-size="134" data-age="9">134<small></small></button>
+          <div class="btn-row">
+            <a class="btn btn-primary" id="tryGarment" href="#atelierLook" data-i18n="line.try">Примерить в ателье</a>
           </div>
-          <p class="caption" style="margin:12px 0 0"><span data-i18n="shop.note">Размер соответствует росту — так отмечают 100% покупателей. Зачёркнутые размеры этого цвета закончились на Ozon — на сайте их можно заказать, наличие проверит менеджер.</span> (<span data-ozon="checked">29.10.2026</span>)</p>
+          <a class="text-link shop-ask" href="https://www.instagram.com/e.d.n_shop/" target="_blank" rel="noopener"><span data-i18n="shop.ask">Спросить в Instagram</span> <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="shop-details" id="shopDetails">
+          <h2 class="heading-lg" data-i18n="shop.title">Интерактивный лонгслив</h2>
+          <a class="rating" data-ozon="source" href="https://www.ozon.ru/product/longsliv-e-d-n-5747080780/reviews/" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#0d0d0d"/></svg>
+            <span><b data-ozon="rating">4,9</b> · <span data-ozon="reviews">22 отзыва</span> <span data-i18n="shop.onOzon">на Ozon</span> ↗</span>
+          </a>
+          <span class="src"><span data-i18n="shop.src">по данным Ozon на</span> <span data-ozon="checked">29.10.2026</span></span>
+          <div class="shop-price"><b id="priceNow">1 965 ₽</b><span><span data-i18n="price.note">цена как на Ozon при оплате картой любого банка, на</span> <span data-ozon="priceDate">30.10.2026</span></span></div>
 
-        <div class="btn-row">
-          <a class="btn btn-primary" id="orderBtn" href="#order" data-i18n="shop.order">Заказать на сайте</a>
-          <a class="btn btn-secondary btn-brand btn-ozon" id="buyBtn" href="https://www.ozon.ru/product/longsliv-e-d-n-5747080780/" target="_blank" rel="noopener">Ozon</a>
-          <a class="btn btn-secondary btn-brand btn-wb" href="https://www.wildberries.ru/seller/250201809" target="_blank" rel="noopener">Wildberries</a>
+          <div class="field">
+            <div class="field-label"><span data-i18n="shop.colour">Цвет</span><b id="colorName">Чёрный</b></div>
+            <div class="swatches" role="group" aria-label="Цвет">
+              <button class="swatch" aria-pressed="true" data-colour="black" data-img="assets/oz-15057978704-1000.webp"><img src="assets/oz-15057978704-200.webp" alt="Чёрный"></button>
+              <button class="swatch" aria-pressed="false" data-colour="anthracite" data-img="assets/oz-15057829151-1000.webp"><img src="assets/oz-15057829151-200.webp" alt="Антрацит"></button>
+              <button class="swatch" aria-pressed="false" data-colour="mint" data-img="assets/oz-15058072736-1000.webp"><img src="assets/oz-15058072736-200.webp" alt="Ментол"></button>
+              <button class="swatch" aria-pressed="false" data-colour="pink" data-img="assets/oz-15057863563-1000.webp"><img src="assets/oz-15057863563-200.webp" alt="Розовый"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span data-i18n="shop.size">Размер (рост)</span><b id="sizeName">122 · 7 лет</b></div>
+            <div class="chips" role="group" aria-label="Размер">
+              <button class="chip" aria-pressed="false" data-size="98" data-age="3">98<small></small></button>
+              <button class="chip" aria-pressed="false" data-size="110" data-age="5">110<small></small></button>
+              <button class="chip" aria-pressed="false" data-size="116" data-age="6">116<small></small></button>
+              <button class="chip" aria-pressed="true" data-size="122" data-age="7">122<small></small></button>
+              <button class="chip" aria-pressed="false" data-size="128" data-age="8">128<small></small></button>
+              <button class="chip" aria-pressed="false" data-size="134" data-age="9">134<small></small></button>
+            </div>
+            <p class="caption" style="margin:12px 0 0"><span data-i18n="shop.note">Размер соответствует росту — так отмечают 100% покупателей. Зачёркнутые размеры этого цвета закончились на Ozon — на сайте их можно заказать, наличие проверит менеджер.</span> (<span data-ozon="checked">29.10.2026</span>)</p>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" id="orderBtn" href="#order" data-i18n="shop.order">Заказать на сайте</a>
+            <a class="btn btn-secondary btn-brand btn-ozon" id="buyBtn" href="https://www.ozon.ru/product/longsliv-e-d-n-5747080780/" target="_blank" rel="noopener">Ozon</a>
+            <a class="btn btn-secondary btn-brand btn-wb" href="https://www.wildberries.ru/seller/250201809" target="_blank" rel="noopener">Wildberries</a>
+          </div>
+          <div class="shop-help">
+            <a class="text-link shop-ask" id="tryLongsleeve" href="#atelierLook"><span data-i18n="line.try">Примерить в ателье</span> <span aria-hidden="true">↗</span></a>
+            <a class="text-link shop-ask" href="https://www.instagram.com/e.d.n_shop/" target="_blank" rel="noopener"><span data-i18n="shop.ask">Спросить в Instagram</span> <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ul class="specs">
+            <li><span data-i18n="spec.k1">Состав</span><span data-i18n="hero.note1">100% хлопок</span></li>
+            <li><span data-i18n="spec.k2">В комплекте</span><span data-i18n="spec.v2">лонгслив, куколка, дополнительный наряд</span></li>
+            <li><span data-i18n="spec.k3">Уход</span><span data-i18n="spec.v3">деликатная стирка 30°</span></li>
+            <li><span data-i18n="spec.k4">Производство</span><span data-i18n="spec.v4">Узбекистан</span></li>
+            <li><span data-i18n="spec.k5">Где купить</span><span data-i18n="spec.v5">на сайте с доставкой по России и СНГ, Ozon, Wildberries</span></li>
+          </ul>
         </div>
-        <a class="text-link shop-ask" href="https://www.instagram.com/e.d.n_shop/" target="_blank" rel="noopener"><span data-i18n="shop.ask">Спросить в Instagram</span> <span aria-hidden="true">↗</span></a>
-
-        <ul class="specs">
-          <li><span data-i18n="spec.k1">Состав</span><span data-i18n="hero.note1">100% хлопок</span></li>
-          <li><span data-i18n="spec.k2">В комплекте</span><span data-i18n="spec.v2">лонгслив, куколка, дополнительный наряд</span></li>
-          <li><span data-i18n="spec.k3">Уход</span><span data-i18n="spec.v3">деликатная стирка 30°</span></li>
-          <li><span data-i18n="spec.k4">Производство</span><span data-i18n="spec.v4">Узбекистан</span></li>
-          <li><span data-i18n="spec.k5">Где купить</span><span data-i18n="spec.v5">на сайте с доставкой по России и СНГ, Ozon, Wildberries</span></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -1649,7 +1841,7 @@
     <p class="o-lead" data-i18n="ord.sub">Без маркетплейсов: заполните контакты и выберите доставку — менеджер подтвердит заказ, стоимость и срок.</p>
     <form class="order-form" id="orderForm" novalidate>
       <fieldset class="o-step" style="--k:0">
-        <legend><b>1</b><span data-i18n="ord.s1">Товары</span></legend>
+        <legend><b>1</b><span data-i18n="line.longsleeves">Лонгсливы</span></legend>
         <div class="o-items" id="oItems"></div>
         <button type="button" class="o-add" id="oAdd" data-i18n="ord.add">+ Добавить ещё лонгслив</button>
       </fieldset>
@@ -1818,14 +2010,15 @@
     }, { passive: false });
     // scrolled another way (keys, scrollbar drag): pick up from there
     addEventListener('scroll', () => { if (!gliding) target = current = scrollY; }, { passive: true });
-    // menu links and "skip" buttons glide with the same easing
+    // menu links and section links glide with the same easing
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
       const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
       if (!el) return;
       e.preventDefault();
-      glideTo(el.getBoundingClientRect().top + scrollY - (id === 'top' ? 0 : 96));
+      const offset = id === 'top' ? 0 : 96 + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      glideTo(el.getBoundingClientRect().top + scrollY - offset);
       history.replaceState(null, '', '#' + id);
     });
   })();
@@ -1939,7 +2132,7 @@
     el.classList.add('rv', cls);
     if (cls === 'rv-words') splitWords(el);
   }));
-  document.querySelectorAll('.ed-topline, .recede, .recede-stage, .cz-deco').forEach(el => el.classList.add('rv'));
+  document.querySelectorAll('.ed-topline, .recede, .cz-deco').forEach(el => el.classList.add('rv'));
   // the rating counts up from zero when the reviews come into view
   function countUp(el) {
     const end = parseFloat(el.textContent.replace(',', '.'));
@@ -2020,33 +2213,7 @@
     spinner.appendChild(img);
     return img;
   });
-  // load and decode all frames a screen and a half before the studio, so a frame never paints blank when shown
-  function loadFrames() {
-    frames.forEach(f => { if (!f.getAttribute('src')) { f.src = f.dataset.src; if (f.decode) f.decode().catch(() => {}); } });
-  }
-  // The two frames around an angle and how far we are between them (wraps 330° → 360°/0°)
-  function framePair(a) {
-    const norm = ((a % 360) + 360) % 360;
-    let i = FRAME_ANGLES.length - 1;
-    while (i > 0 && FRAME_ANGLES[i] > norm) i--;
-    const j = (i + 1) % FRAME_ANGLES.length;
-    const from = FRAME_ANGLES[i], to = j === 0 ? 360 : FRAME_ANGLES[j];
-    return { i, j, t: (norm - from) / (to - from) };
-  }
-  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
-  let lastPair = '';
-
-  const deg = document.getElementById('deg');
-  const sideLabel = document.getElementById('sideLabel');
-  const views = [...document.querySelectorAll('#views span')];
-  const floor = document.getElementById('floor');
-  const hotspots = [...document.querySelectorAll('.hotspot')];
   const spinSection = document.getElementById('spin');
-  new IntersectionObserver((entries, obs) => {
-    if (entries.some(e => e.isIntersecting)) { loadFrames(); obs.disconnect(); }
-  }, { rootMargin: '150% 0px' }).observe(spinSection);
-  let angle = 0, targetAngle = 0;
-
   /* A real 3D model can replace the photos: put assets/model.glb next to the page and set HAS_3D to true
      (off for now, so visitors' browsers don't ask the server for a file that isn't there) */
   const HAS_3D = false;
@@ -2059,53 +2226,149 @@
     s.src = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
     s.onload = async () => {
       await customElements.whenDefined('model-viewer');
-      mv.addEventListener('load', () => { use3d = true; document.getElementById('stage').classList.add('is-3d'); }, { once: true });
+      mv.addEventListener('load', () => { use3d = true; document.getElementById('stage').classList.add('is-3d'); mv.cameraOrbit = document.getElementById('stage').getAttribute('aria-valuenow') + 'deg 82deg auto'; }, { once: true });
       mv.hidden = false;
       mv.setAttribute('src', 'assets/model.glb');
     };
     document.head.appendChild(s);
   }).catch(() => {});
 
-  function viewIndex(a) { return Math.round((((a % 360) + 360) % 360) / 90) % 4; }
-  function renderSpin() {
-    const rad = angle * Math.PI / 180;
-    const c = Math.cos(rad), s = Math.sin(rad);
-    if (use3d) {
-      // Scroll drives the camera; dragging still works between scroll steps
-      const orbit = Math.round(angle * 4) / 4;
-      if (orbit !== lastOrbit) { mv.cameraOrbit = `${orbit}deg 82deg auto`; lastOrbit = orbit; }
+  (() => {
+    const TURN_MS = 7000;
+    const stage = document.getElementById('stage');
+    const toggle = document.getElementById('spinToggle');
+    const progress = toggle.querySelector('.spin-progress');
+    const degrees = document.getElementById('deg');
+    const views = [...spinSection.querySelectorAll('#views button')];
+    const hotspots = [...spinSection.querySelectorAll('.hotspot')];
+    let angle = 0, shown = 0, face = '', ready = false, inView = false;
+    let playing = !reduced, raf = 0, previousTime = null, drag = null;
+
+    function updateControl() {
+      const mode = playing ? 'pause' : angle === 360 ? 'play' : 'resume';
+      const label = t('spin.' + mode);
+      if (toggle.dataset.mode === mode && toggle.title === label) return;
+      toggle.dataset.mode = mode;
+      toggle.title = label;
+      toggle.setAttribute('aria-label', toggle.title);
     }
-    // Neighbouring photos have different poses, so showing two at once reads as a double image.
-    // Each 30° step shows one whole frame; the hand-over happens in a narrow window mid-step
-    // (next frame fades in, then the previous one fades out), and at rest it always lands on one frame.
-    const { i, j, t: step } = framePair(angle);
-    const key = i + ':' + j;
-    if (key !== lastPair) {
-      frames.forEach((f, k) => {
-        f.style.zIndex = k === i ? 1 : k === j ? 2 : 0;
-        if (k !== i && k !== j) f.style.opacity = 0;
+    function render() {
+      // The angles of the studio photographs are unevenly spaced.
+      let nearest = -1, closest = Infinity;
+      FRAME_ANGLES.forEach((value, i) => {
+        if (!frames[i].naturalWidth) return;
+        const distance = Math.abs(angle - value);
+        const delta = Math.min(distance, 360 - distance);
+        if (delta < closest) { nearest = i; closest = delta; }
       });
-      lastPair = key;
+      if (shown !== nearest) {
+        if (shown >= 0) frames[shown].style.opacity = 0;
+        if (nearest >= 0) frames[nearest].style.opacity = 1;
+        shown = nearest;
+      }
+      if (use3d) {
+        const orbit = Math.round(angle * 4) / 4;
+        if (orbit !== lastOrbit) { mv.cameraOrbit = orbit + 'deg 82deg auto'; lastOrbit = orbit; }
+      }
+      const value = Math.round(angle);
+      if (stage.getAttribute('aria-valuenow') !== String(value)) {
+        degrees.textContent = value + '°';
+        stage.setAttribute('aria-valuenow', value);
+        progress.setAttribute('stroke-dashoffset', 360 - value);
+      }
+      const next = ['front', 'side', 'back', 'side', 'front'][Math.round(angle / 90)];
+      if (face !== next) {
+        face = next;
+        views.forEach(b => b.setAttribute('aria-pressed', b.dataset.face === face));
+        hotspots.forEach(h => h.classList.toggle('show', h.dataset.face === face));
+      }
     }
-    const settled = Math.abs(targetAngle - angle) < 0.6;
-    const tt = settled ? (step < 0.5 ? 0 : 1) : step;
-    const b = smooth(0.44, 0.56, tt);                 // 0 → 1 across the hand-over window
-    frames[j].style.opacity = clamp(b * 2).toFixed(3);      // next frame comes in first…
-    frames[i].style.opacity = clamp(2 - b * 2).toFixed(3);  // …then the previous one leaves
-    spinner.style.transform = `perspective(900px) rotateY(${((0.5 - tt) * 4).toFixed(2)}deg)`;
-    floor.style.setProperty('--fs', (0.55 + 0.45 * Math.abs(c)).toFixed(3));
-    const shown = Math.round(((angle % 360) + 360) % 360);
-    deg.textContent = shown + '°';
-    const vi = viewIndex(angle);
-    const side = t(['side.front', 'side.side', 'side.back', 'side.side'][vi]);
-    if (sideLabel.textContent !== side) sideLabel.textContent = side;
-    views.forEach((v, i) => v.classList.toggle('on', i === vi));
-    hotspots.forEach(h => {
-      const f = h.dataset.face;
-      const on = (f === 'front' && c > 0.6) || (f === 'back' && c < -0.6) || (f === 'side' && Math.abs(c) < 0.5);
-      h.classList.toggle('show', on);
+
+    // Only visible playback time counts. Leaving the studio never resets the turn.
+    function tick(now) {
+      if (previousTime !== null) angle = Math.min(360, angle + (now - previousTime) * 360 / TURN_MS);
+      previousTime = now;
+      render();
+      if (angle >= 360) { playing = false; raf = 0; updateControl(); }
+      else raf = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(raf);
+      previousTime = null;
+      if (playing && ready && inView && !document.hidden && !drag) raf = requestAnimationFrame(tick);
+      updateControl();
+    }
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      let pending = frames.length;
+      frames.forEach(img => {
+        img.onload = img.onerror = async () => {
+          if (img.naturalWidth && img.decode) await img.decode().catch(() => {});
+          render();
+          if (--pending === 0) { ready = true; sync(); }
+        };
+        img.src = img.dataset.src;
+      });
+    }, { rootMargin: '150% 0px' }).observe(spinSection);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.55;
+      sync();
+    }, { threshold: 0.55 }).observe(stage);
+    document.addEventListener('visibilitychange', sync);
+    addEventListener('edn:lang', updateControl);
+
+    toggle.addEventListener('click', () => {
+      if (angle === 360) { angle = 0; render(); }
+      playing = !playing;
+      sync();
     });
-  }
+    function select(value) {
+      playing = false;
+      angle = value;
+      render();
+      sync();
+    }
+    views.forEach(button => button.addEventListener('click', () => {
+      const side = angle > 180 && angle < 360 ? 270 : 90;
+      select({front: 0, side, back: 180}[button.dataset.face]);
+    }));
+    stage.addEventListener('keydown', e => {
+      const next = FRAME_ANGLES.find(a => a > angle) ?? (angle === 360 ? FRAME_ANGLES[1] : 360);
+      const prev = [...FRAME_ANGLES].reverse().find(a => a < angle) ?? FRAME_ANGLES[FRAME_ANGLES.length - 1];
+      const keys = { ArrowRight: next, ArrowUp: next, ArrowLeft: prev, ArrowDown: prev, Home: 0, End: 360 };
+      if (typeof keys[e.key] !== 'number') return;
+      e.preventDefault();
+      select(keys[e.key]);
+    });
+
+    // A tap pauses. A vertical swipe belongs to the page (native pan-y).
+    stage.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: angle, width: stage.clientWidth, moving: false };
+      stage.setPointerCapture(e.pointerId);
+      sync();
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moving && (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(e.clientY - drag.y))) return;
+      drag.moving = true;
+      stage.classList.add('dragging');
+      const value = drag.start - dx * 360 / drag.width;
+      select(((value % 360) + 360) % 360);
+    });
+    function release(e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (e.type === 'pointerup') playing = false;
+      drag = null;
+      stage.classList.remove('dragging');
+      sync();
+    }
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(evt => stage.addEventListener(evt, release));
+    render();
+    sync();
+  })();
 
   /* ---- Scroll loop ---- */
   const nav = document.querySelector('.nav');
@@ -2119,30 +2382,24 @@
       z.style.transform = `translateY(${(p * -34).toFixed(1)}px)`;
     });
   }
-  // back to top: shows after the first screen, lifts above the studio's "Skip" button, turns smoky over dark blocks
+  // Keep the floating control clear of the studio link on small screens.
+  const studioLink = spinSection.querySelector('.spin-cta');
   const toTop = document.getElementById('toTop');
-  const darkZones = [spinSection, document.querySelector('.gift'), document.querySelector('footer.site'), document.querySelector('.ed-ribbon')];
+  const darkZones = [spinSection, document.querySelector('#film .film'), document.querySelector('.gift'), document.querySelector('footer.site'), document.querySelector('.ed-ribbon')];
   toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
+  const mobileControls = [studioLink, ...document.querySelectorAll('.cz-panel, .shop-panel .field, .shop-panel .btn-row, .shop-help, #shopLines')];
   function placeToTop() {
     toTop.classList.toggle('show', scrollY > innerHeight * 0.9);
-    const y = innerHeight - 50, s = spinSection.getBoundingClientRect();
+    const y = innerHeight - 50;
     toTop.classList.toggle('dark', darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
-    toTop.classList.toggle('raise', s.top <= 0 && s.bottom >= innerHeight);
-  }
-  const SPIN_REST = 0.06;
-  const touch = matchMedia('(pointer: coarse)').matches;
-  function sectionProgress(el) {
-    const r = el.getBoundingClientRect();
-    return clamp(-r.top / (r.height - innerHeight));
+    if (innerWidth <= 860) {
+      toTop.classList.toggle('over-cta', mobileControls.some(el => {
+        const r = el.getBoundingClientRect();
+        return r.right > innerWidth - 68 && r.top < innerHeight - 8 && r.bottom > innerHeight - 70;
+      }));
+    }
   }
   function frame() {
-    // a short rest on the front view as the studio pins and before it leaves, the turn in between
-    targetAngle = clamp((sectionProgress(spinSection) - SPIN_REST) / (1 - 2 * SPIN_REST)) * 360;
-    // on touch screens the model trails the swipe a little more, so a quick flick doesn't snap it round
-    angle += (targetAngle - angle) * (reduced ? 1 : touch ? 0.055 : 0.09);
-    // the turntable is only drawn while the studio is on (or next to) the screen
-    const sr = spinSection.getBoundingClientRect();
-    if (sr.bottom > -innerHeight && sr.top < innerHeight * 2) renderSpin();
     const doc = document.documentElement;
     nav.style.setProperty('--sp', (scrollY / (doc.scrollHeight - innerHeight)).toFixed(4));
     nav.classList.toggle('scrolled', scrollY > 40);
@@ -2154,41 +2411,186 @@
 
   /* ---- Doll constructor ---- */
   (() => {
-    const SHIRTS = [
-      { id: 'black', thumb: 'assets/t-shirt-black.webp' },
-      { id: 'anthracite', thumb: 'assets/t-shirt-anthracite.webp' },
-      { id: 'mint', thumb: 'assets/t-shirt-mint.webp' },
-      { id: 'pink', thumb: 'assets/t-shirt-pink.webp' }
-    ];
-    // each wearable part: its options ('on' = the one variant we have so far) + "none"
-    const PARTS = {
-      hair: { label: 'cz.hairL', thumb: 'assets/t-hair.webp' },
-      dress: { label: 'cz.dressL', thumb: 'assets/t-dress.webp' },
-      shoes: { label: 'cz.shoesL', thumb: 'assets/t-shoes.webp' }
+    // Add a data-line image to #czCanvas to enable a new colour in both views.
+    // Product IDs, prices and sizes currently belong to the longsleeve line only.
+    const lines = {
+      sweatshirts: { title: 'line.sweatshirts' },
+      longsleeves: { title: 'line.longsleeves', orderable: true },
+      dresses: { title: 'line.dresses' }
     };
-    // starts dressed, like the sample doll; guests then change what they like
-    const state = { shirt: 'black', hair: true, crown: true, dress: true, shoes: true };
+    for (const [id, line] of Object.entries(lines)) {
+      line.items = [...document.querySelectorAll('#czCanvas .cz-shirt[data-line="' + id + '"]')];
+    }
+    const colours = line => lines[line].items;
+    const findBase = (line, colour) => colours(line).find(el => el.dataset.shirt === colour) || colours(line)[0];
+    const czLines = document.getElementById('czLines');
+    const shopLines = document.getElementById('shopLines');
+    const heroLines = document.getElementById('heroLines');
+
+    function drawLineMenu(group, select) {
+      group.replaceChildren();
+      group.setAttribute('aria-label', t('nav.collection'));
+      for (const [key, line] of Object.entries(lines)) {
+        const available = !!line.items.length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.line = key;
+        btn.textContent = t(line.title);
+        btn.disabled = !available;
+        if (available) btn.addEventListener('click', () => select(key));
+        else {
+          const note = document.createElement('small');
+          note.textContent = t('line.soon');
+          btn.append(' ', note);
+        }
+        group.append(btn);
+      }
+    }
+    function markLine(group, key) {
+      for (const b of group.children) b.setAttribute('aria-pressed', b.dataset.line === key);
+    }
+    // Each option controls all of its layers, including its attached accessories.
+    const PARTS = {
+      hair: [
+        { id: 'pink', label: 'cz.hairL', sub: 'cz.withCrown', thumb: 'assets/t-hair-pink-crown.webp' },
+        { id: 'blue', label: 'cz.hairBlue', sub: 'cz.glasses', thumb: 'assets/t-hair-blue.webp' },
+        { id: 'blonde', label: 'cz.blonde', sub: 'cz.kokoshnik', thumb: 'assets/t-hair-blonde.webp' }
+      ],
+      dress: [
+        { id: 'tutu', label: 'cz.dressL', thumb: 'assets/t-dress.webp' },
+        { id: 'heart', label: 'cz.heart', thumb: 'assets/t-dress-heart.webp' },
+        { id: 'ruby', label: 'cz.rubyDress', thumb: 'assets/t-dress-ruby.webp' }
+      ],
+      shoes: [
+        { id: 'glitter', label: 'cz.shoesL', thumb: 'assets/t-shoes.webp' },
+        { id: 'boots', label: 'cz.boots', thumb: 'assets/t-boots-black.webp' },
+        { id: 'ruby', label: 'cz.rubyBoots', thumb: 'assets/t-boots-ruby.webp' }
+      ]
+    };
+    const state = { line: 'sweatshirts', shirt: 'black', hair: 'pink', dress: 'tutu', shoes: 'glitter' };
+    const doll = document.getElementById('czDoll');
     let tab = 'shirt';
-    const layers = [...document.querySelectorAll('#czDoll [data-part]')]; // hair has two layers: behind the body and on the head
-    const shirts = [...document.querySelectorAll('.cz-shirt')];
+    const layers = [...document.querySelectorAll('#czDoll [data-part]')];
+    const shirts = [...document.querySelectorAll('#czCanvas .cz-shirt')];
     const opts = document.getElementById('czOpts');
-    const note = document.getElementById('czNote');
     // the doll's layers load as lazy images; once the atelier is near, decode them so a change never flickers
     new IntersectionObserver((entries, obs) => {
       if (!entries.some(e => e.isIntersecting)) return;
-      [...document.querySelectorAll('#czDoll img, .cz-shirt')].forEach(i => { i.loading = 'eager'; if (i.decode) i.decode().catch(() => {}); });
+      [...document.querySelectorAll('#czCanvas img')].forEach(i => { i.loading = 'eager'; if (i.decode) i.decode().catch(() => {}); });
       obs.disconnect();
     }, { rootMargin: '120% 0px' }).observe(document.getElementById('constructor'));
 
     const czBuy = document.getElementById('czBuy');
     const czOrder = document.getElementById('czOrder');
+    const czShop = document.getElementById('czShop');
+    const sampleBox = document.getElementById('shopPreview');
+    const sampleImage = document.getElementById('sampleImage');
+    const sampleDoll = doll.cloneNode(true);
+    sampleDoll.removeAttribute('id');
+    sampleDoll.removeAttribute('role');
+    sampleDoll.removeAttribute('aria-label');
+    sampleDoll.setAttribute('aria-hidden', 'true');
+    sampleImage.after(sampleDoll);
+    const sampleLayers = [...sampleDoll.querySelectorAll('[data-part]')];
+    const fitting = document.getElementById('shopFitting');
+    const fittingColours = document.getElementById('fittingColours');
+    const shopDetails = document.getElementById('shopDetails');
+    const productMedia = document.querySelector('#shop .shop-media');
+    let shopLine = 'longsleeves';
+    let sampleColour = 'black';
+
+    // Both views use the same selected doll. Changing the garment never resets her outfit.
+    function dressDoll(view, parts, line) {
+      view.dataset.line = line;
+      view.classList.toggle('wears-boots', state.shoes === 'boots' || state.shoes === 'ruby');
+      for (const layer of parts) {
+        const { part, option } = layer.dataset;
+        layer.classList.toggle('on', state[part] === option);
+      }
+    }
+    function selectSample(base) {
+      sampleColour = base.dataset.shirt;
+      sampleImage.src = base.src;
+      sampleImage.alt = t(lines[shopLine].title) + ' · ' + t('col.' + sampleColour);
+      document.getElementById('fittingColour').textContent = t('col.' + sampleColour);
+      for (const b of fittingColours.children) b.setAttribute('aria-pressed', b.dataset.colour === sampleColour);
+    }
+    function showLine(key, colour = sampleColour) {
+      if (!colours(key).length) return;
+      shopLine = key;
+      markLine(shopLines, key);
+      const direct = !!lines[key].orderable;
+      productMedia.hidden = shopDetails.hidden = !direct;
+      sampleBox.hidden = fitting.hidden = direct;
+      if (direct) return;
+      document.getElementById('fittingTitle').textContent = t(lines[key].title);
+      fittingColours.replaceChildren();
+      fittingColours.setAttribute('aria-label', t('shop.colour'));
+      for (const base of colours(key)) {
+        const b = document.createElement('button'), img = new Image();
+        b.type = 'button';
+        b.dataset.colour = base.dataset.shirt;
+        img.src = base.dataset.thumb;
+        img.alt = t('col.' + base.dataset.shirt);
+        b.append(img);
+        b.addEventListener('click', () => selectSample(base));
+        fittingColours.append(b);
+      }
+      dressDoll(sampleDoll, sampleLayers, key);
+      selectSample(findBase(key, colour));
+    }
+    function chooseLine(key, colour = state.shirt) {
+      if (!colours(key).length) return;
+      queue.forEach(clearTimeout);
+      state.line = key;
+      state.shirt = findBase(key, colour).dataset.shirt;
+      tab = 'shirt';
+      for (const btn of document.querySelectorAll('#czTabs .cz-tab')) btn.setAttribute('aria-selected', btn.dataset.tab === tab);
+      apply(); renderOpts(); shoot();
+    }
+    function setupMenus() {
+      drawLineMenu(czLines, chooseLine);
+      drawLineMenu(shopLines, key => {
+        if (key !== shopLine) showLine(key);
+      });
+      heroLines.replaceChildren();
+      for (const [key, line] of Object.entries(lines)) {
+        const item = document.createElement('span');
+        if (line.items.length) {
+          const link = document.createElement('a');
+          link.href = '#shop';
+          link.textContent = t(line.title);
+          link.addEventListener('click', () => showLine(key, state.line === key ? state.shirt : sampleColour));
+          item.append(link);
+        } else {
+          const soon = document.createElement('small');
+          soon.textContent = t('line.soon');
+          item.append(t(line.title), ' ', soon);
+        }
+        heroLines.append(item);
+      }
+      showLine(shopLine);
+    }
+    czShop.addEventListener('click', () => showLine(state.line, state.shirt));
+    document.getElementById('tryGarment').addEventListener('click', () => chooseLine(shopLine, sampleColour));
+    document.getElementById('tryLongsleeve').addEventListener('click', () => chooseLine('longsleeves', pick.colour));
     function apply() {
-      shirts.forEach(s => s.classList.toggle('on', s.dataset.shirt === state.shirt));
-      layers.forEach(l => l.classList.toggle('on', !!state[l.dataset.part]));
-      // the buy links follow the chosen longsleeve colour
-      czBuy.href = ozonLink(state.shirt);
-      czBuy.textContent = t('cz.buy', { c: t('col.' + state.shirt).toLocaleLowerCase(lang) });
-      czOrder.dataset.colour = state.shirt;
+      const current = findBase(state.line, state.shirt);
+      shirts.forEach(s => s.classList.toggle('on', s === current));
+      markLine(czLines, state.line);
+      dressDoll(doll, layers, state.line);
+      if (!sampleBox.hidden) dressDoll(sampleDoll, sampleLayers, shopLine);
+      const listed = !!lines[state.line].orderable && !!OZON.variants[state.shirt];
+      czOrder.hidden = czBuy.hidden = !listed;
+      czShop.hidden = listed;
+      if (listed) {
+        czBuy.href = ozonLink(state.shirt);
+        czBuy.textContent = t('cz.buy', { c: t('col.' + state.shirt).toLocaleLowerCase(lang) });
+        czOrder.dataset.colour = state.shirt;
+      } else {
+        czBuy.removeAttribute('href');
+        delete czOrder.dataset.colour;
+      }
     }
     // photo shoot: every change is a new shot — a soft flash, the viewfinder blinks, the counter moves on
     const czStage = document.getElementById('czStage'), czShot = document.getElementById('czShot');
@@ -2217,12 +2619,13 @@
       addEventListener('scroll', drift, { passive: true }); drift();
     }
     function set(part, value) {
-      if (part === 'crown' && value && !state.hair) { note.textContent = t('cz.noteCrown'); return; }
+      // A manual selection takes priority over an unfinished automatic outfit.
+      queue.forEach(clearTimeout);
       shoot();
       state[part] = value;
-      if (part === 'hair' && !value && state.crown) { state.crown = false; note.textContent = t('cz.noteCrownOff'); }
-      else note.textContent = '';
+      const selected = Array.from(opts.children).indexOf(document.activeElement);
       apply(); renderOpts();
+      if (selected >= 0) opts.children[selected]?.focus({ preventScroll: true });
     }
     const opt = ({ label, sub = '', thumb, pressed, disabled, onClick }) => {
       const b = document.createElement('button');
@@ -2234,24 +2637,30 @@
       return b;
     };
     function renderOpts() {
+      opts.dataset.tab = tab;
       opts.innerHTML = '';
       if (tab === 'shirt') {
-        SHIRTS.forEach(s => opts.append(opt({ label: t('col.' + s.id), thumb: s.thumb, pressed: state.shirt === s.id, onClick: () => set('shirt', s.id) })));
+        const available = colours(state.line);
+        opts.style.setProperty('--colours', available.length);
+        for (const base of available) {
+          const id = base.dataset.shirt;
+          opts.append(opt({ label: t('col.' + id), thumb: base.dataset.thumb, pressed: state.shirt === id, onClick: () => set('shirt', id) }));
+        }
       } else if (tab === 'jewelry') {
-        opts.append(opt({ label: t('cz.crown'), sub: t(state.hair ? 'cz.onHair' : 'cz.needHair'), thumb: 'assets/t-crown.webp', pressed: state.crown,
-          onClick: () => set('crown', !state.crown) }));
         opts.append(opt({ label: t('cz.earrings'), sub: t('cz.always'), thumb: 'assets/t-earrings.webp', pressed: true, disabled: true }));
       } else {
-        const p = PARTS[tab];
-        opts.append(opt({ label: t('cz.none'), pressed: !state[tab], onClick: () => set(tab, false) }));
-        opts.append(opt({ label: t(p.label), thumb: p.thumb, pressed: state[tab], onClick: () => set(tab, true) }));
+        const part = tab;
+        opts.append(opt({ label: t('cz.none'), pressed: !state[part], onClick: () => set(part, null) }));
+        PARTS[part].forEach(item => opts.append(opt({
+          label: t(item.label), sub: item.sub ? t(item.sub) : '', thumb: item.thumb,
+          pressed: state[part] === item.id, onClick: () => set(part, item.id)
+        })));
       }
     }
-    addEventListener('edn:lang', () => { note.textContent = ''; apply(); renderOpts(); });
+    addEventListener('edn:lang', () => { setupMenus(); apply(); renderOpts(); });
     document.querySelectorAll('.cz-tab').forEach(t => t.addEventListener('click', () => {
       tab = t.dataset.tab;
       document.querySelectorAll('.cz-tab').forEach(x => x.setAttribute('aria-selected', x === t ? 'true' : 'false'));
-      note.textContent = '';
       renderOpts();
     }));
 
@@ -2259,27 +2668,36 @@
     let queue = [];
     function sequence(steps, gap = 220) {
       queue.forEach(clearTimeout);
-      queue = steps.map(([part, value], i) => setTimeout(() => { state[part] = value; apply(); renderOpts(); if (i === steps.length - 1) shoot(); }, i * gap));
+      queue = steps.map(([part, value], i) => setTimeout(() => {
+        state[part] = value;
+        apply(); renderOpts();
+        if (i === steps.length - 1) shoot();
+      }, i * gap));
     }
-    // the full look on the longsleeve colour the guest has already chosen
+    // Complete a look on the selected garment
     document.getElementById('czLook').addEventListener('click', () => {
-      note.textContent = '';
-      sequence([['shoes', true], ['dress', true], ['hair', true], ['crown', true]]);
+      // Complete missing pieces without replacing the user's choices.
+      const rock = state.dress === 'heart' || state.shoes === 'boots' || state.hair === 'blue';
+      const ruby = state.dress === 'ruby' || state.shoes === 'ruby' || state.hair === 'blonde';
+      const empty = !state.dress && !state.shoes && !state.hair;
+      const defaults = ruby || (empty && state.shirt === 'cream')
+        ? { hair: 'blonde', dress: 'ruby', shoes: 'ruby' }
+        : rock ? { hair: 'blue', dress: 'heart', shoes: 'boots' }
+               : { hair: 'pink', dress: 'tutu', shoes: 'glitter' };
+      sequence(['shoes','dress','hair'].map(part => [part, state[part] || defaults[part]]));
     });
     document.getElementById('czReset').addEventListener('click', () => {
-      note.textContent = '';
-      sequence([['crown', false], ['hair', false], ['dress', false], ['shoes', false]], 160);
+      sequence([['hair', null], ['dress', null], ['shoes', null]], 160);
     });
     document.getElementById('czRandom').addEventListener('click', () => {
-      note.textContent = '';
-      const r = () => Math.random() < 0.6;
-      const hair = r();
+      const sample = items => items[Math.floor(Math.random() * items.length)];
+      const randomPart = part => Math.random() < .6 ? sample(PARTS[part]).id : null;
       sequence([
-        ['shirt', SHIRTS[Math.floor(Math.random() * SHIRTS.length)].id],
-        ['shoes', r()], ['dress', r()], ['hair', hair], ['crown', hair && r()]
+        ['shirt', sample(colours(state.line)).dataset.shirt],
+        ['shoes', randomPart('shoes')], ['dress', randomPart('dress')], ['hair', randomPart('hair')]
       ], 180);
     });
-    apply(); renderOpts();
+    setupMenus(); apply(); renderOpts();
   })();
 
   /* ---- Color + size pickers → the exact Ozon card for that colour and size ---- */
@@ -2346,6 +2764,51 @@
   });
   renderPick();
 
+  /* ---- Short vertical film. User-initiated playback keeps the original soundtrack. ---- */
+  (() => {
+    const video = document.getElementById('styleFilm');
+    const toggle = document.querySelector('#film .film-toggle');
+    const labels = toggle.querySelectorAll('[data-i18n]');
+    function status(action) {
+      labels.forEach(label => { label.hidden = label.dataset.i18n !== 'film.' + action; });
+      toggle.classList.toggle('is-playing', action === 'pause');
+    }
+    function start() {
+      const rect = video.getBoundingClientRect();
+      if (rect.top < nav.getBoundingClientRect().bottom || rect.bottom > innerHeight) {
+        video.scrollIntoView({ block: 'center', behavior: reduced ? 'instant' : 'smooth' });
+      }
+      video.play().catch(err => {
+        if (err.name !== 'AbortError') {
+          video.controls = true;
+          status('play');
+        }
+      });
+    }
+    // On first load and after the last frame the poster itself is clickable.
+    video.controls = false;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => video.paused ? start() : video.pause());
+    video.addEventListener('click', () => { if (!video.controls) start(); });
+    video.addEventListener('play', () => {
+      video.controls = true;
+      status('pause');
+    });
+    video.addEventListener('pause', () => { if (!video.ended && video.controls) status('resume'); });
+    video.addEventListener('ended', () => {
+      video.controls = false;
+      video.load();
+      status('replay');
+    });
+    function pauseOffscreen() {
+      if (!video.paused && document.pictureInPictureElement !== video && !video.webkitDisplayingFullscreen) video.pause();
+    }
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pauseOffscreen();
+    }).observe(video);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseOffscreen(); });
+  })();
+
   /* ---- Alpha player: the video file holds two pictures side by side — the colour on the left, the transparency
      (white = the girl, black = nothing) on the right. Per frame the graphics card joins them and draws the girl
      on a transparent canvas, so she stands right on the page. Returns null where WebGL is unavailable —
@@ -2404,7 +2867,7 @@
   let shopVisible = false;
   const player = makeAlphaPlayer(shopVideo, document.getElementById('shopCut'));
   function playShopVideo() {
-    const on = !!player && shopMedia.classList.contains('has-video') && shopVisible && !reduced && !shopVideo.ended;
+    const on = !shopMedia.hidden && !!player && shopMedia.classList.contains('has-video') && shopVisible && !reduced && !shopVideo.ended;
     if (on) { const p = shopVideo.play(); if (p) p.catch(() => {}); } else shopVideo.pause();
     if (player) player.run(on);
   }
@@ -2485,7 +2948,10 @@
       e.preventDefault();
       if (isOpen()) { closeOrder(); return; }
       if (a.id === 'orderBtn') prefill(pick.colour, pick.size);
-      else if (a.id === 'czOrder') prefill(a.dataset.colour || 'black');
+      else if (a.id === 'czOrder') {
+        if (a.hidden || !a.dataset.colour) return;
+        prefill(a.dataset.colour);
+      }
       openOrder();
     });
     $('oClose').addEventListener('click', closeOrder);
