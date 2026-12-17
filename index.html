@@ -2957,33 +2957,43 @@ if (location.hash === '#shop') {
         q.push=Math.max(0,(q.width-.32*L)*.5)+t*(.19*L-gap*.5);
        }
        const motionTime=Math.min(dt,34);
+       const damping=Math.exp(-motionTime/3*(tactile ? .0078 : .018));
        for(const q of garments){
         let x=W/2+q.offset*gap;
         for(const other of garments)if(other.push>0)x+=Math.sign(q.offset-other.offset)*other.push;
-        const dx=x-q.x,t=q.turn.value;
-        if(!layoutOnly&&!reduced.matches&&!tactile&&Math.abs(dx)<W/2){
-         q.kick+=limit(dx,-15,15)*opts.sway*.00025;
+        const dx=x-q.x,t=q.turn.value,previousSwing=q.swing;
+        if(!layoutOnly&&!reduced.matches&&Math.abs(dx)<W/2){
+         // Let the fabric lag behind the hook. A quick reversal changes its
+         // momentum immediately, without starting a second animation.
+         q.kick+=opts.sway*(tactile ? limit(dx,-36,36)*.00036 : limit(dx,-15,15)*.00025);
          for(let i=0;i<3;i++){
           q.kick-=q.swing*.000155*motionTime/3;
-          q.kick*=Math.exp(-motionTime*.006);
+          q.kick*=damping;
           q.swing=limit(q.swing+q.kick*motionTime/3,-1.7,1.7);
          }
-         if(Math.abs(q.swing)>.018||Math.abs(q.kick)>.0005)active=true;
+         if(Math.abs(q.swing)>(tactile ? .045 : .018)||Math.abs(q.kick)>.0005)active=true;
          else q.swing=q.kick=0;
         }else q.swing=q.kick=0;
         q.x=x;q.y=yAt(x);
-        const a=limit((x-W/2)/W,-.5,.5)*.8*(1-t)+q.swing;
-        q.tilt=a;
+        const tilt=limit((x-W/2)/W,-.5,.5)*.8*(1-t);
+        q.tilt=tilt+q.swing;
+        const a=tactile?tilt:q.tilt;
         const visible=x+q.width*.62>=-8&&x-q.width*.62<=W+8;
         if(q.visible!==visible){
          for(const node of [q.b,q.hook.front,q.hook.rear,q.hook.contact])node.style.visibility=visible?'visible':'hidden';
          q.visible=visible;
         }
         if(!visible)continue;
+        const depth=Math.round(q.offset)+10+(t>.02?20:0)+(q.i===chosen?30:0);
+        // On touch, pivot the wood at its metal socket. Once the rail stops,
+        // settling needs only a transform, no SVG or canvas work.
+        const settling=tactile&&!layoutOnly&&dx===0&&q.pose===q.yaw&&q.depth===depth;
+        if(settling&&previousSwing===q.swing)continue;
         const targetW=Math.max(44,t===1?q.width:gap);
         if(q.targetW!==targetW){q.b.style.width=targetW+'px';q.targetW=targetW}
-        q.b.style.transform='translate3d('+(x-targetW/2)+'px,'+q.y+'px,0) rotate('+a+'deg)';
-        const depth=Math.round(q.offset)+10+(t>.02?20:0)+(q.i===chosen?30:0);
+        const pivot=tactile&&q.swing?' translateY(8.8%) rotate('+q.swing+'deg) translateY(-8.8%)':'';
+        q.b.style.transform='translate3d('+(x-targetW/2)+'px,'+q.y+'px,0) rotate('+a+'deg)'+pivot;
+        if(settling)continue;
         if(depth!==q.depth){q.depth=depth;q.b.style.zIndex=String(depth)}
         q.b.classList.toggle('front',t>.25);
         if(q.pose!==q.yaw){
@@ -2993,7 +3003,7 @@ if (location.hash === '#shop') {
         hang(q,x,q.y,a);
         const ticket=String(1-limit(t*2.35,0,1));
         if(q.ticket.style.opacity!==ticket)q.ticket.style.opacity=q.cord.style.opacity=ticket;
-        q.ticket.style.transform='translate('+(-3-L*.016)+'px,0) rotate('+((q.i%4)*4-10-q.swing*1.25)+'deg)';
+        q.ticket.style.transform='translate('+(-3-L*.016)+'px,0) rotate('+((q.i%4)*4-10-(tactile?0:q.swing*1.25))+'deg)';
        }
        if(active)request();
       }
@@ -3033,6 +3043,11 @@ if (location.hash === '#shop') {
       }
       function pin(i){
        stopPreview();
+       // A centre tap turns the garment without sliding its hook.
+       if(tactile&&!reduced.matches&&i>=0&&i!==chosen&&Math.abs(offset(i,track.value))<.2){
+        const q=garments[i];
+        if(Math.abs(q.swing)<.25&&Math.abs(q.kick)<.005)q.kick=(offset(i,selected)>0?-1:1)*opts.sway*.017;
+       }
        commit(i);
        pinned=i;
        if(i>=0)rest=Math.round(track.value+offset(i,track.value));
@@ -3044,7 +3059,8 @@ if (location.hash === '#shop') {
        if(closest)pin(closest.i);
       }
       function load(bases,base){
-       const sameLine=garments[mid].base?.dataset.line===base.dataset.line;
+       const previousLine=garments[mid].base?.dataset.line;
+       const sameLine=previousLine===base.dataset.line;
        const expanded=sameLine&&pinned>=0;
        stopPreview();drag=null;
        const start=bases.indexOf(base);
@@ -3071,6 +3087,11 @@ if (location.hash === '#shop') {
         q.turn.value=Number(q.i===chosen);q.turn.elapsed=q.kick=q.swing=0;q.pose=-1;
        }
        selectSample(base);label();prepareLine(bases);layout();
+       if(ready&&previousLine&&!sameLine&&tactile&&!reduced.matches){
+        const impulse=(shopLine==='sweatshirts'?1:-1)*opts.sway*.017;
+        for(const q of garments)q.kick=impulse/(1+.24*Math.abs(q.i-mid));
+        request();
+       }
       }
       function refresh(){
        if(!ready)return;
