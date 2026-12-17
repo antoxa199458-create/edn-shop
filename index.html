@@ -1291,49 +1291,77 @@
     .cz-opts[data-tab="shirt"] .ph { width: 56px; }
   }
   #edn-rail {container-type:inline-size}
-  #edn-rail .edn-shop{--paper:#f7f4ef;--ink:#221e1c;--quiet:#685f55;--edge:#d5cec2;--shine:#fffdfa;--shade:#54443938;--tag:#fffefb;--letter:#38312a;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.35 var(--font-text)}
-  #edn-rail .edn-bottom,#edn-rail .edn-nav{display:flex;align-items:center}
+  #edn-rail .edn-shop{
+   --paper:#f7f4ef;--ink:#231f1e;--quiet:#685f55;--edge:#d5cec2;
+   --shine:#fffdfa;--shade:#49322540;--tag:#fffefb;--letter:#302921;
+   --rose:#a45166;--hot:#95465c;--tip:#fffaf4;--tip-ink:#27211e;
+   position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.35 var(--font-text);
+  }
+  #edn-rail .edn-bottom,#edn-rail .edn-nav,#edn-rail .edn-palette{display:flex;align-items:center}
   #edn-rail .edn-caption span{color:var(--quiet);font-size:11px;letter-spacing:.17em;text-transform:uppercase}
-  #edn-rail .edn-stage{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;cursor:grab;background:radial-gradient(ellipse at 50% 49%,var(--shine),transparent 75%)}
-  #edn-rail .edn-stage.edn-moving{cursor:grabbing}
-  #edn-rail .edn-bar{position:absolute;inset:0;pointer-events:none;z-index:25;--edn-steel-edge:#5c5b59;--edn-glint:#fffefa;--edn-wire:#494744;--edn-wire-mid:#9e9a94;--edn-contact:#37322d}
+  #edn-rail .edn-stage{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;height:clamp(280px,min(47cqw,56svh),540px);background:radial-gradient(ellipse at 50% 49%,var(--shine),transparent 75%)}
+  #edn-rail .edn-bar{position:absolute;inset:0;pointer-events:none;z-index:90;--edn-steel-edge:#5c5b59;--edn-glint:#fffefa;--edn-wire:#494744;--edn-wire-mid:#9e9a94;--edn-contact:#37322d}
   #edn-rail .edn-steel-lo{stop-color:#8a8886}
   #edn-rail .edn-steel-hi{stop-color:#d2cfcb}
-  #edn-rail .edn-hanger{position:absolute;left:0;top:0;transform-origin:50% 0%;background:none;box-shadow:none;padding:0;border:0;border-radius:4px;cursor:inherit;will-change:transform;overflow:visible}
-  #edn-rail .edn-hanger .edn-profile{position:absolute;max-width:none;pointer-events:none;user-select:none}
-  #edn-rail .edn-cut{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(1px 5px 4px var(--shade))}
-  #edn-rail .edn-ticket{position:absolute;top:13%;left:50%;font:italic 10px/1 Georgia,serif;letter-spacing:-.04em;color:var(--letter);background:var(--tag);padding:4px 5px 4px 6px;border-radius:2px;box-shadow:0 2px 3px var(--shade);transform-origin:15% 50%;pointer-events:none}
-  #edn-rail .edn-loop{position:absolute;top:8.8%;height:5.7%;width:1px;left:50%;background:var(--quiet);transform-origin:50% 0;transform:rotate(19deg);pointer-events:none}
+  #edn-rail button{cursor:pointer;appearance:none;box-sizing:border-box;font:inherit;color:inherit;background:transparent;box-shadow:none;padding:0;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #edn-rail .edn-hanger{position:absolute;left:0;top:0;transform-origin:50% 0;cursor:inherit;will-change:transform;overflow:visible;touch-action:pan-y;border-radius:4px}
+  #edn-rail .edn-hanger canvas{position:absolute;left:50%;top:8.8%;height:89%;width:89%;max-width:none;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(2px 6px 5px var(--shade));transition:filter .25s ease}
+  #edn-rail .edn-hanger.front canvas{filter:drop-shadow(1px 9px 7px var(--shade))}
+  #edn-rail .edn-ticket{position:absolute;top:17.2%;left:50%;font:italic 10px/1 Georgia,serif;letter-spacing:-.04em;color:var(--letter);background:var(--tag);padding:4px 5px 4px 6px;border-radius:2px;box-shadow:0 2px 3px var(--shade);transform-origin:15% 50%;pointer-events:none;transition:background .16s,color .16s}
   #edn-rail .edn-ticket:before{content:"";position:absolute;top:3px;left:3px;width:2px;height:2px;background:var(--edge);border-radius:50%}
-  #edn-rail .edn-bottom{justify-content:space-between;margin:0 5%;min-height:80px;gap:6px;border-top:1px solid var(--edge)}
-  #edn-rail .edn-caption{display:grid;gap:3px}
-  #edn-rail .edn-caption strong{font:normal clamp(17px,3.8cqw,26px)/1.1 Georgia,serif;letter-spacing:-.035em}
-  #edn-rail .edn-nav{gap:6px}
-  #edn-rail .edn-nav button{color:var(--ink);background:transparent;font:inherit;display:grid;place-items:center;min-width:44px;height:44px;border-radius:30px;border:1px solid var(--edge);padding:0}
-  #edn-rail .edn-nav .edn-row{padding:0 15px;white-space:nowrap;margin-right:5px}
-  #edn-rail .edn-nav button:hover{background:var(--shine)}
+  #edn-rail .hot .edn-ticket{background:var(--hot);color:var(--tip)}
+  #edn-rail .edn-loop{position:absolute;top:8.8%;height:10%;width:1px;left:50%;background:#a88761;transform-origin:50% 0;transform:rotate(15deg);pointer-events:none}
+  #edn-rail .edn-bottom{justify-content:space-between;margin:0 3.5%;min-height:84px;gap:8px;border-top:1px solid var(--edge)}
+  #edn-rail .edn-caption{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
+  #edn-rail .edn-caption strong{font:normal clamp(18px,3.8cqw,26px)/1.1 var(--font-display);letter-spacing:-.035em}
+  #edn-rail .edn-nav{gap:6px;flex:1;justify-content:flex-end}
+  #edn-rail .edn-nav button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:30px;border:1px solid var(--edge);transition:background .22s,opacity .22s}
+  #edn-rail .edn-nav .edn-row{padding:0 12px;min-width:100px;white-space:nowrap;margin-right:5px}
+  #edn-rail .edn-nav button:not(:disabled):hover{background:var(--shine)}
   #edn-rail .edn-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+  #edn-rail .edn-palette button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+  #edn-rail .edn-palette button:before{box-sizing:border-box;content:"";width:25px;height:25px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--fabric);border-radius:50%;outline-offset:3px;outline:1.5px solid transparent;transition:transform .2s ease,outline-color .18s ease}
+  #edn-rail .edn-palette button:hover:before{transform:scale(1.09)}
+  #edn-rail .edn-palette button[aria-pressed=true]:before{outline-color:var(--ink)}
   #edn-rail .edn-access{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  @container (max-width:395px){#edn-rail .edn-bottom{margin:0 3%}#edn-rail .edn-caption strong{max-width:110px}#edn-rail .edn-nav{gap:3px}#edn-rail .edn-nav .edn-row{font-size:12px;padding:0 8px;margin-right:0}}
+  #edn-rail .edn-aim{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:99;width:36px;height:36px;margin:-18px 0 0 -18px;opacity:0}
+  #edn-rail .edn-aim svg{display:block;width:100%;height:100%;border-radius:50%;color:var(--tip-ink);background:var(--tip);box-shadow:0 2px 12px var(--shade),0 0 0 1px var(--shade);transform:scale(.62);transition:transform .15s ease-out;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+  #edn-rail .edn-aim path{opacity:0;transition:opacity .12s}
+  #edn-rail .edn-aim .edn-timer{stroke:var(--rose);stroke-width:2.6;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:center}
+  #edn-rail .edn-stage[data-cursor],#edn-rail .edn-stage[data-cursor] .edn-hanger{cursor:none}
+  #edn-rail [data-cursor] .edn-aim{opacity:1}
+  #edn-rail [data-cursor] .edn-aim svg{transform:scale(1)}
+  #edn-rail [data-cursor=ready] .plus,#edn-rail [data-cursor=view] .arrows,#edn-rail [data-cursor=held] .tick,#edn-rail [data-cursor=drag] .arrows{opacity:1}
+  #edn-rail [data-cursor=drag] .edn-aim svg{transform:scale(.82);color:var(--tip);background:var(--tip-ink)}
+  #edn-rail [data-cursor=view] .edn-aim svg{transform:scale(.92)}
+  #edn-rail [data-cursor=held] .edn-aim svg{transform:scale(.84);background:var(--hot);color:var(--tip)}
+  @container(max-width:680px){
+   #edn-rail .edn-bottom{display:grid;grid-template-columns:1fr auto;padding:13px 0;gap:10px 0}
+   #edn-rail .edn-nav{grid-column:1/-1;justify-content:center}
+   #edn-rail .edn-nav .edn-row{flex:auto}
+   #edn-rail .edn-caption strong{font-size:clamp(17px,4.7cqw,21px)}
+   #edn-rail .edn-caption span{font-size:10px}
+   #edn-rail .edn-palette button:before{width:23px;height:23px}
+  }
+  @media(prefers-reduced-motion:reduce){#edn-rail *{transition:none!important}}
+
+  #edn-rail .edn-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2%;pointer-events:none}
+  #edn-rail .edn-placeholder img{width:29%;max-width:260px;max-height:80%;object-fit:contain}
+  #edn-rail.edn-ready .edn-placeholder,#edn-rail:not(.edn-ready) .edn-hanger{display:none}
+  #edn-rail button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+  #edn-rail .edn-caption span{overflow-wrap:anywhere}
+  @container(max-width:350px){
+   #edn-rail .edn-palette button{width:38px}
+   #edn-rail .edn-nav .edn-row{min-width:0;padding:0 6px;margin:0;font-size:13px}
+  }
+  .cz-braids img{grid-area:1/1}
+  .cz-braids img,.cz-layer[data-option="blonde"]{clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% 17.5%,0 17.5%)}
+  .cz-braids img.cz-reflection,.cz-layer.cz-reflection{clip-path:inset(17.5% 0 0 50%);scale:-1 1}
 
   /* 06 · Collection */
   .rail-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; margin-bottom:18px }
   .rail-heading .eyebrow, #shopLines { margin:0 }
   #shopLines button { padding:8px 0 }
-  #edn-rail .edn-shop { background:#f6f3ee; color:var(--color-ink-black) }
-  #edn-rail .edn-caption strong { font-family:var(--font-display); font-weight:400 }
-  #edn-rail .edn-stage { height:clamp(280px,min(47cqw,56svh),540px) }
-  #edn-rail .edn-bottom { margin:0 3.5%; padding:14px 0; gap:12px }
-  #edn-rail .edn-nav button { cursor:pointer; transition:background .22s }
-  #edn-rail .edn-nav button:focus-visible, #edn-rail .edn-hanger:focus-visible { outline:2px solid var(--rose); outline-offset:2px }
-  #edn-rail .edn-front { position:absolute; left:50%; top:8.6%; height:89%; transform-origin:center; pointer-events:none; opacity:0 }
-  #edn-rail .edn-front:before { content:""; position:absolute; top:0; width:45%; height:23%; left:27.5%; background:repeating-linear-gradient(175deg,transparent 0 2px,#7b4e2520 3px,transparent 4px),linear-gradient(120deg,#975533 10%,#e0a874 32%,#f4c593 49%,#cf8850 75%,#70391e); clip-path:polygon(0 76%,41% 5%,45% 1%,48% 0,52% 0,55% 1%,59% 5%,100% 76%,100% 97%,55% 34%,50% 32%,45% 34%,0 97%) }
-  #edn-rail .edn-look { position:absolute; inset:3% 0 auto; display:block; width:100% }
-  #edn-rail .edn-look .cz-layer { transition:none; will-change:auto }
-  #edn-rail .edn-hanger[data-colour="pink"] .edn-profile { filter:url(#rail-pink) }
-  #edn-rail .edn-hanger[data-colour="cream"] .edn-profile { filter:url(#rail-cream) }
-  #edn-rail .edn-hanger[data-colour="mint"] .edn-profile { filter:url(#rail-mint) }
-  #edn-rail .edn-hanger[data-colour="anthracite"] .edn-profile { filter:url(#rail-anthracite) }
   .shop-panel .field:first-child { margin-top:0 }
   .shop-fitting, .shop-details { display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr); gap:clamp(30px,5vw,85px) }
   .shop-fitting { align-items:center }
@@ -1342,7 +1370,6 @@
   .shop-fitting .shop-ask { margin-top:0 }
   .shop-help { margin-top:20px; row-gap:18px }
   .shop-help .shop-ask { margin-top:0 }
-  #edn-rail .edn-look:has([data-line="sweatshirts"]) { transform:scale(.94,1.08); transform-origin:50% 10% }
   .shop-panel .heading-lg { font-size:clamp(34px,3.8vw,56px); overflow-wrap:anywhere }
   .shop-panel .specs { grid-column:1; grid-row:2; margin-top:0 }
   .shop-details { row-gap:26px }
@@ -1355,13 +1382,6 @@
     .shop-fitting .btn-row { margin-top:16px }
     .shop-fitting p { font-size:15px; max-width:none }
     #edn-rail .edn-stage { height:clamp(266px,78cqw,395px) }
-    #edn-rail .edn-bottom { min-height:70px }
-    #edn-rail .edn-caption { min-width:0; overflow-wrap:anywhere }
-  }
-  @container(max-width:345px){
-    #edn-rail .edn-bottom { flex-wrap:wrap; justify-content:center; padding:10px 0 14px; gap:9px }
-    #edn-rail .edn-caption { display:flex; width:100%; align-items:baseline; justify-content:center; gap:10px }
-    #edn-rail .edn-caption strong { max-width:none }
   }
 </style>
 </head>
@@ -1540,7 +1560,9 @@
             <img class="cz-layer" loading="lazy" data-part="shoes" data-option="boots" src="assets/c-boots-black.webp" alt="">
             <img class="cz-layer" loading="lazy" data-part="shoes" data-option="ruby" src="assets/c-boots-ruby.webp" alt="">
             <img class="cz-layer" loading="lazy" data-part="hair" data-option="blonde" src="assets/c-hair-blonde-contact.webp" alt="">
+            <img class="cz-layer cz-reflection" loading="lazy" data-part="hair" data-option="blonde" src="assets/c-hair-blonde-contact.webp" alt="">
             <img class="cz-layer" loading="lazy" data-part="hair" data-option="blonde" src="assets/c-hair-blonde-full.webp" alt="">
+            <img class="cz-layer cz-reflection" loading="lazy" data-part="hair" data-option="blonde" src="assets/c-hair-blonde-full.webp" alt="">
             <img class="cz-layer" loading="lazy" data-part="dress" data-option="ruby" src="assets/c-dress-ruby.webp" alt="">
             <img class="cz-layer" loading="lazy" data-part="dress" data-option="tutu" src="assets/c-skirt.webp" alt="">
             <img class="cz-layer" loading="lazy" data-part="dress" data-option="tutu" src="assets/c-top.webp" alt="">
@@ -1662,7 +1684,7 @@
       </div>
       <div id="edn-rail">
         <div class="edn-shop">
-          <div class="edn-stage" role="group" aria-label="Чёрный свитшот на вешалках">
+          <div class="edn-stage" role="group">
             <svg class="edn-bar" aria-hidden="true" width="100%" height="100%">
               <defs>
                 <linearGradient id="edn-steel" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="750" y2="0">
@@ -1670,10 +1692,6 @@
                   <stop class="edn-steel-lo" offset="43%"/><stop class="edn-steel-hi" offset="73%"/><stop class="edn-steel-lo" offset="100%"/>
                 </linearGradient>
                 <clipPath id="edn-contact"><path/></clipPath>
-                <filter id="rail-pink" color-interpolation-filters="sRGB"><feColorMatrix y="18.7%" height="81.3%" values=".54 1.08 .18 0 0.875 .54 1.08 .18 0 0.656 .54 1.08 .18 0 0.732 0 0 0 1 0" result="fabric"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fabric"/></feMerge></filter>
-                <filter id="rail-cream" color-interpolation-filters="sRGB"><feColorMatrix y="18.7%" height="81.3%" values=".54 1.08 .18 0 0.866 .54 1.08 .18 0 0.786 .54 1.08 .18 0 0.624 0 0 0 1 0" result="fabric"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fabric"/></feMerge></filter>
-                <filter id="rail-mint" color-interpolation-filters="sRGB"><feColorMatrix y="18.7%" height="81.3%" values=".54 1.08 .18 0 0.438 .54 1.08 .18 0 0.734 .54 1.08 .18 0 0.706 0 0 0 1 0" result="fabric"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fabric"/></feMerge></filter>
-                <filter id="rail-anthracite" color-interpolation-filters="sRGB"><feColorMatrix y="18.7%" height="81.3%" values=".54 1.08 .18 0 0.112 .54 1.08 .18 0 0.115 .54 1.08 .18 0 0.134 0 0 0 1 0" result="fabric"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fabric"/></feMerge></filter>
               </defs>
               <g class="edn-behind" fill="none" stroke-linecap="round"/>
               <g class="edn-tube" fill="none">
@@ -1688,17 +1706,28 @@
               </g>
               <g class="edn-pressure" clip-path="url(#edn-contact)" fill="none" stroke-linecap="round"/>
               <g class="edn-forward" fill="none" stroke-linecap="round"/>
-            </svg>
+                        </svg>
+            <div class="edn-aim" aria-hidden="true">
+                <svg viewBox="0 0 42 42">
+                  <circle class="edn-timer" cx="21" cy="21" r="19.3" pathLength="100"/>
+                  <path class="plus" d="M14 21h14M21 14v14"/>
+                  <path class="arrows" d="M16 16l-5 5 5 5m10-10 5 5-5 5m-15-5h20"/>
+                  <path class="tick" d="m13 21 5 5 11-11"/>
+                </svg>
+               </div>
+            <div class="edn-placeholder" aria-hidden="true"><img src="assets/t-shirt-sweat-black.webp" alt=""><img src="assets/t-shirt-sweat-pink.webp" alt=""><img src="assets/t-shirt-cream.webp" alt=""></div>
           </div>
           <div class="edn-bottom">
-            <div class="edn-caption"><span>Свитшот</span><strong>Глубокий чёрный</strong></div>
-            <div class="edn-nav">
-              <button type="button" class="edn-row">Весь ряд</button>
-              <button type="button" class="edn-prev" aria-label="Предыдущая вешалка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-              <button type="button" class="edn-next" aria-label="Следующая вешалка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+             <div class="edn-caption"><span>Коллекция</span><strong>Свитшоты</strong></div>
+             <div class="edn-palette" role="group" aria-label="Цвет свитшота">
+             </div>
+             <div class="edn-nav">
+              <button type="button" class="edn-row">Развернуть</button>
+              <button type="button" class="edn-prev" aria-label="Предыдущий свитшот"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+              <button type="button" class="edn-next" aria-label="Следующий свитшот"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+             </div>
             </div>
-          </div>
-          <span class="edn-access" aria-live="polite"></span>
+            <span class="edn-access" aria-live="polite"></span>
         </div>
       </div>
       <div class="shop-panel">
@@ -2617,23 +2646,6 @@
       }
     }
 
-    // Only the black sweatshirt has a full turn. The other fronts use the actual atelier layers.
-    function makeFront(base) {
-      const canvas = document.createElement('span');
-      canvas.className = 'edn-look cz-canvas';
-      const garment = new Image();
-      garment.className = 'cz-shirt on';
-      garment.src = base.src;
-      garment.alt = '';
-      const model = doll.cloneNode(true);
-      model.removeAttribute('id');
-      const parts = [...model.querySelectorAll('[data-part]')];
-      dressDoll(model, parts, base.dataset.line, lookFor(base));
-      for (const layer of parts) if (!layer.classList.contains('on')) layer.remove();
-      for (const img of model.querySelectorAll('img')) img.loading = 'eager';
-      canvas.append(garment, model);
-      return canvas;
-    }
     function selectSample(base) {
       sampleColour = base.dataset.shirt;
       if (lines[shopLine].orderable) {
@@ -2684,23 +2696,14 @@
     function mountRail() {
       const root=document.getElementById('edn-rail');
       const find=s=>root.querySelector(s), stage=find('.edn-stage');
-      const pics=[
-        {"src":"assets/rail-black-000.svg","w":1122,"h":1402,"bottom":1368,"frac":0.825075075075075},
-        {"src":"assets/rail-black-015.svg","w":1122,"h":1402,"bottom":1362,"frac":0.7835595776772247},
-        {"src":"assets/rail-black-030.svg","w":1122,"h":1402,"bottom":1362,"frac":0.6809309309309309},
-        {"src":"assets/rail-black-045.svg","w":1122,"h":1402,"bottom":1374,"frac":0.4940209267563528},
-        {"src":"assets/rail-black-060.svg","w":1122,"h":1402,"bottom":1374,"frac":0.3146487294469357},
-        {"src":"assets/rail-black-075.svg","w":1072,"h":1467,"bottom":1440,"frac":0.21773049645390072},
-        {"src":"assets/rail-black-090.svg","w":1122,"h":1402,"bottom":1362,"frac":0.19532428355957768}
-      ];
+      const opts={space:26,depth:6,hover:170,speed:560,sway:1.4};
       const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-      const state={spacing:29,depth:8,sway:2};
-      const count=12,mid=count/2;
-      const index=i=>((i%count)+count)%count;
-      const distance=(i,from)=>index(i-from+mid)-mid;
-      let W,H,L,gap,bow,focus=mid,origin=mid,camera=mid,drag=null,ignore=false,cycle=0,last=0;
       const limit=(v,a,b)=>Math.max(a,Math.min(v,b));
-      const seats=[[267,92],[261,93],[258,92],[265,94],[262,93],[238,94],[259,91]];
+      const mix=(a,b,t)=>a+(b-a)*t;
+      const smooth=t=>t*t*(3-2*t);
+      const count=12,mid=6;
+      let W,H,L,gap,bow;
+
       const tube=find('.edn-tube'),behind=find('.edn-behind'),pressure=find('.edn-pressure'),forward=find('.edn-forward');
       const el=(tag,parent,attrs={})=>{
        const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -2743,235 +2746,711 @@
        h.shadow.forEach(p=>p.setAttribute('d',neck));
        h.base.setAttribute('transform','translate('+tx+' '+ty+') rotate('+angle+')');
       }
-      const hangers=Array.from({length:count},(_,i)=>{
-       const b=document.createElement('button'),img=new Image(),tag=document.createElement('span');
-       const cut=document.createElement('span'),loop=document.createElement('span');
-       cut.className='edn-cut';loop.className='edn-loop';const front=document.createElement('span');front.className='edn-front';front.setAttribute('aria-hidden','true');
-       img.className='edn-profile';img.loading='lazy';cut.append(img,front);
+
+
+      // All five camera views share the same hook socket. The shirt surface and the
+      // printed artwork have separate guides so that the shoulders stay on the wood.
+      const poses=[
+       {x:267,y:92,end:645,span:522,doll:263,print:171,top:243,bottom:556},
+       {x:261,y:93,end:644,span:491,doll:232,print:153,top:243,bottom:551},
+       {x:258,y:92,end:642,span:430,doll:223,print:122,top:244,bottom:543},
+       {x:265,y:94,end:649,span:316,doll:218,print:96,top:244,bottom:534},
+       {x:262,y:93,end:649,span:201,doll:212,print:45,top:245,bottom:532}
+      ];
+      const dye=[null,[247,191,209],[243,225,182]];
+      const S=matchMedia('(max-width: 600px)').matches?512:704,half=S/2;
+      const sheet=(w=S,h=S)=>{const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;return canvas};
+      const image=async src=>{const img=new Image();img.src=src;await img.decode();return img};
+      const atlas=poses.map(()=>[]), maps=[], texels=poses.map(()=>[]);
+      const neckline=(v,x,y)=>{
+       if(y>199||y<85)return false;
+       return Math.abs(x-v.x)<85;
+      };
+      function prepareView(j,img){
+       const meta=poses[j],k=S/(meta.end-meta.y);
+       const frame=sheet(),ctx=frame.getContext('2d',{willReadFrequently:true});
+       const imgScale=660/img.naturalHeight*k;
+       ctx.drawImage(img,half-meta.x*k,-meta.y*k,img.naturalWidth*imgScale,img.naturalHeight*imgScale);
+       atlas[j][0]=frame;
+       const surface=ctx.getImageData(0,0,S,S),src=surface.data;
+       const tinted=Array.from({length:3},()=>ctx.createImageData(S,S));
+       const mask=new Uint8Array(S*S);
+       const bounds=Array.from({length:S},()=>[S,0]);
+       const p=dye[1],c=dye[2],f=tinted[0].data,g=tinted[1].data;
+       const dark=tinted[2].data;dark.set(src);
+       const L=4*S;
+       for(let row=0;row<S;row++){
+        const y=meta.y+row/k;
+        for(let col=0;col<S;col++){
+         const ix=row*S+col,o=4*ix,a=src[o+3];if(!a)continue;
+         const x=(col-half)/k+meta.x;
+         if(a>82){mask[ix]=1;bounds[row][0]=Math.min(col,bounds[row][0]);bounds[row][1]=Math.max(col,bounds[row][1])}
+         f[o+3]=g[o+3]=a;
+         const r=src[o],b=src[o+2],green=src[o+1];
+         const peak=Math.max(r,green,b);
+         // Wood, inner size label and lilac bias binding stay in the same camera pass.
+         const wood=y<168&&r>green+12&&r>74;
+         const lining=y>=146&&y<181&&b>r+6&&b>69;
+         const label=y>163&&y<195&&peak>55&&Math.abs(x-[264,245,242,244,241][j])<[16,15,14,12,10][j];
+         if(neckline(meta,x,y)&&(y<123||wood||lining||label)){
+          f[o]=g[o]=r;f[o+1]=g[o+1]=green;f[o+2]=g[o+2]=b;
+          continue;
+         }
+         let lum=green;
+         if(row>0&&row<S-1&&col>0&&col<S-1){
+          lum=(green*4+src[o+5]+src[o-3]+src[o+1-L]+src[o+1+L])/8;
+         }
+         const dx=Math.abs(x-meta.doll)/(meta.print*.5);
+         const patch=limit(Math.min((1.21-dx)*6,(y-meta.top+15)*.09,(meta.bottom+15-y)*.09),0,1);
+         const light=10.4-1.6*dx*dx+.22*Math.sin(y*.055+x*.02)+.13*Math.sin(.31*y);
+         lum=mix(lum,light,patch);
+         if(patch>0){for(let h=0;h<3;h++)dark[o+h]=mix(src[o+h],light,patch)}
+         const shade=lum<10?1-.186*Math.pow(1-lum/10,1.13):1;
+         const gloss=limit((lum-10)*.0053,0,.115);
+         for(let h=0;h<3;h++){
+          f[o+h]=p[h]*shade+gloss*(286-p[h]*.55);
+          g[o+h]=c[h]*shade+gloss*(286-c[h]*.55);
+         }
+        }
+       }
+       maps[j]={mask,bounds};
+       texels[j][0]=src;
+       for(let style=1;style<=3;style++){
+        const shirt=sheet(),paint=shirt.getContext('2d',{willReadFrequently:true});
+        paint.putImageData(tinted[style-1],0,0);
+        atlas[j][style]=shirt;
+        texels[j][style]=paint.getImageData(0,0,S,S).data;
+       }
+      }
+      // In each view the sleeve seams, print, shoulder and hem are registered
+      // separately. The silhouette is projected only once, even between exposures.
+      const N=448,buffer=sheet(N,N).getContext('2d'),out=buffer.createImageData(N,N),rays=[];
+      const measurements=[
+       [266,80,440,92,423,595,630,645],
+       [247,99,396,96,403,594,632,644],
+       [242,125,364,124,375,590,641,642],
+       [244,155,313,149,322,578,646,633],
+       [241,190,258,181,266,575,646,631]
+      ];
+      function buildRails(){
+       for(const [j,p] of poses.entries()){
+        const [label,sl,sr,cl,cr,waist,hem,body]=measurements[j];
+        const k=S/(p.end-p.y),X=x=>half+(x-p.x)*k;
+        const levels=[[0,p.y],[.065,129],[.14,169],[.275,p.top],[.83,p.bottom],[.905,waist],[1,p.end]];
+        const rows=[];
+        for(let n=0;n<N;n++){
+         const h=(n+.5)/N;
+         let r=0;
+         while(h>levels[r+1][0])r++;
+         const [u,y0]=levels[r],[v,y1]=levels[r+1];
+         const y=mix(y0,y1,(h-u)/(v-u));
+         const Y=limit(Math.floor((y-p.y)*k),0,S-1);
+         const env=maps[j].bounds[Math.min(Y,Math.round((554-p.y)*k))];
+         const l=env[0]-3,right=env[1]+4;
+         if(l>=right){rows.push({y:Y,x:[half-4,half-3,half-2,half+2,half+3,half+4]});continue}
+         const shoulders=smooth(limit((y-120)/36,0,1));
+         const chest=smooth(limit((y-175)/65,0,1));
+         const sleeve=smooth(limit((y-186)/107,0,1));
+         const cuffs=smooth(limit((y-275)/290,0,1));
+         const cx=mix((l+right)/2,mix(X(label),X(p.doll),chest),shoulders);
+         const radius=mix((right-l)*.29,mix([33,32,28,24,16][j]*k,p.print*.55*k,chest),shoulders);
+         const a=limit(cx-radius,l+3,right-6),b=limit(cx+radius,a+2,right-3);
+         const leftArm=limit(mix(mix(l,a,.42),X(mix(sl,cl,cuffs)),sleeve),l+1,a-1);
+         const rightArm=limit(mix(mix(b,right,.6),X(mix(sr,cr,cuffs)),sleeve),b+1,right-1);
+         rows.push({y:Y,x:[l,leftArm,a,b,rightArm,right]});
+        }
+        rays.push(rows);
+       }
+      }
+      function drawShirt(q,angle,style){
+       const n=Math.floor(angle),t=angle-n,hi=Math.min(n+1,4),ctx=q.ctx;
+       ctx.clearRect(0,0,S,S);
+       if(t<.002||t>.998||n===4){
+        const pose=Math.round(angle);
+        q.mask=maps[pose].mask;q.resolution=S;
+        ctx.putImageData(new ImageData(texels[pose][style],S,S),0,0);return
+       }
+       const a=texels[n][style],b=texels[hi][style],A=rays[n],B=rays[hi];
+       const first=maps[n].mask,second=maps[hi].mask;
+       q.dynamicMask??=new Uint8Array(N*N);
+       const mask=q.dynamicMask;
+       mask.fill(0);q.mask=mask;q.resolution=N;
+       const f=out.data,power=smooth(t),base=1-power,scale=N/S;
+       f.fill(0);
+       let row=0;
+       for(let y=0;y<N;y++){
+        const raw=(y+.5)/scale;
+        while(row<N-1&&mix(A[row].y,B[row].y,t)<raw-.65)row++;
+        const m=A[row],p=B[row],left=m.x,right=p.x;
+        const ay=limit(Math.floor(raw+(m.y-p.y)*t),0,S-1)*S;
+        const by=limit(Math.floor(raw+(p.y-m.y)*(1-t)),0,S-1)*S;
+        let start=mix(left[0],right[0],t)*scale;
+        for(let section=0;section<5;section++){
+         const i=section;
+         const end=mix(left[i+1],right[i+1],t)*scale;
+         const x0=Math.max(0,Math.round(start)),x1=Math.min(N,Math.round(end));
+         const da=(left[i+1]-left[i])/(end-start),db=(right[i+1]-right[i])/(end-start);
+         let ax=left[i]+da*(x0+.5-start),bx=right[i]+db*(x0+.5-start);
+         let index=(y*N+x0)*4;
+         for(let x=x0;x<x1;x++,ax+=da,bx+=db,index+=4){
+          const U=(ay+(ax|0))*4,V=(by+(bx|0))*4;
+          const alpha=a[U+3]*base+b[V+3]*power;
+          if(alpha<1)continue;
+          if(alpha>82)mask[index>>2]=first[U>>2]*base+second[V>>2]*power>.42?1:0;
+          const wb=b[V+3]*power/alpha,wa=1-wb;
+          f[index]=a[U]*wa+b[V]*wb;f[index+1]=a[U+1]*wa+b[V+1]*wb;
+          f[index+2]=a[U+2]*wa+b[V+2]*wb;f[index+3]=alpha;
+         }
+         start=end;
+        }
+       }
+       buffer.putImageData(out,0,0);
+       ctx.drawImage(buffer.canvas,0,0,S,S);
+      }
+
+      // The same split-grain oak blank, lit in the five directions of the rail.
+      const finish={tone:0,mark:true};
+      const joinery=[
+       [265,265,1,1],[259,251,.90,.96],[256,245,.77,.84],
+       [264,253,.62,.60],[262,253,.41,.42]
+      ];
+      const hanger=sheet(Math.round(.315*S),Math.round(.153*S));
+      function pore(a,b){
+       const z=Math.sin(a*12.9898+b*78.233)*43758.5453;
+       return z-Math.floor(z);
+      }
+      function fibers(u,v){
+       const x=Math.floor(u),y=Math.floor(v),fx=smooth(u-x),fy=smooth(v-y);
+       return mix(mix(pore(x,y),pore(x+1,y),fx),mix(pore(x,y+1),pore(x+1,y+1),fx),fy);
+      }
+      function mill(j){
+       const p=poses[j],k=S/(p.end-p.y),[crown,joint,l,r]=joinery[j];
+       const h=Math.ceil((170-p.y)*k);
+       const frame=atlas[j][0].getContext('2d').getImageData(0,0,S,h);
+       const wood=[],base=frame.data;
+       for(let row=0;row<h;row++){
+        const y=p.y+row/k;
+        const center=mix(crown,joint,limit((y-94)/36,0,1));
+        for(let col=0;col<S;col++){
+         const off=4*(row*S+col);
+         if(base[off+3]===0)continue;
+         const red=base[off],green=base[off+1],blue=base[off+2];
+         const x=p.x+(col-half)/k;
+         if(Math.abs(x-p.x)>84||y>=167||y>123&&(red<62||red-blue<20||green-blue<3))continue;
+         if(y<95&&Math.abs(x-p.x)<3&&red-blue<16)continue;
+         const u=(x-center)/(x<center?l:r);
+         const length=Math.abs(u),wing=u<0?43:7;
+         const v=y-92-.59*length+.9*Math.sin(length/14)+wing;
+         const ringCoord=v*.192+1.35*fibers(length/49,v/13)+.18*Math.sin(v*.41+length*.025);
+         const springwood=Math.sin(6.283*ringCoord);
+         const thread=fibers(length*.075,v*1.1),flek=fibers(length/4.7,v*1.8);
+         const poreShadow=Math.max(0,thread-.57)*45+Math.max(0,flek-.74)*52;
+         const grain=4.8*springwood+10*(fibers(length/22,v*.28)-.5)
+            +12*(thread-.5)+3*(pore(col,row)-.5)-poreShadow;
+         const falloff=limit((green-45)/142,0,1.22);
+         const high=Math.max(0,green-193);
+         const gloss=high*.91+6*Math.exp(-Math.pow((length-34)/14,2));
+         const ridge=1.6*Math.cos(.09*length)+3.6*Math.sin(.11*v);
+         const tone=limit(falloff*(.84+.16*falloff),0,1.35);
+         const spec=gloss+ridge+grain*limit(tone,.06,1);
+         maps[j].mask[off>>2]=0;
+         wood.push([off,tone,spec]);
+        }
+       }
+       return {h,wood,base:atlas[j].map(s=>s.getContext('2d').getImageData(0,0,S,h))};
+      }
+      function fitOak(){
+       for(let j=0;j<poses.length;j++){
+        const p=poses[j],k=S/(p.end-p.y),[peak,join,ls,rs]=joinery[j];
+        const sample=mill(j);
+        const coating=sheet(S,sample.h),pen=coating.getContext('2d',{willReadFrequently:true});
+        const oak=pen.createImageData(S,sample.h);
+        for(const [off,t,s] of sample.wood){
+         const shine=finish.tone*t;
+         oak.data[off]=22+67*t+s+shine;
+         oak.data[off+1]=12+41*t+s*.81+shine*.79;
+         oak.data[off+2]=7+25*t+s*.64+shine*.58;
+         oak.data[off+3]=255;
+        }
+        pen.putImageData(oak,0,0);
+        if(finish.mark){
+         pen.save();
+         pen.translate(half+((peak+join)*.5-p.x)*k,(111.8-p.y)*k);
+         pen.transform(k*(ls+rs)*.5,-j*.009,0,k,0,0);
+         pen.font='italic 13px Georgia, serif';pen.textAlign='center';pen.textBaseline='middle';
+         pen.globalCompositeOperation='source-atop';
+         pen.fillStyle='rgba(25,11,3,.9)';pen.fillText('E.D.N',0,.85);
+         const foil=pen.createLinearGradient(-6,-5,9,6);
+         foil.addColorStop(0,'#e1ba7f');foil.addColorStop(.5,'#fff0c3');foil.addColorStop(1,'#c79154');
+         pen.fillStyle=foil;pen.fillText('E.D.N',0,0);
+         pen.restore();
+        }
+        if(j===0)hanger.getContext("2d").drawImage(coating,hanger.width/2-half,0);
+        const cover=pen.getImageData(0,0,S,sample.h).data;
+        for(let style=0;style<atlas[j].length;style++){
+         const ctx=atlas[j][style].getContext('2d');
+         const head=sample.base[style];
+         for(const [i] of sample.wood){
+          head.data[i]=cover[i];head.data[i+1]=cover[i+1];head.data[i+2]=cover[i+2];
+         }
+         ctx.putImageData(head,0,0);
+         texels[j][style].set(head.data);
+        }
+       }
+       for(const q of garments)q.pose=-1;
+      }
+
+      const controls = {
+             ru:['Весь ряд','Развернуть','Назад','Вперёд'], en:['Full rail','Show front','Previous','Next'],
+             az:['Hamısı','Aç','Əvvəlki','Növbəti'], be:['Увесь рад','Разгарнуць','Назад','Наперад'],
+             hy:['Բոլորը','Բացել','Նախորդ','Հաջորդ'], kk:['Барлығы','Ашу','Артқа','Алға'],
+             ky:['Баары','Ачуу','Артка','Алга'], ro:['Toate','Deschide','Înapoi','Înainte'],
+             tg:['Ҳама','Кушодан','Қафо','Ба пеш'], tk:['Hemmesi','Aç','Yza','Öňe'],
+             uz:['Barchasi','Ochish','Oldingi','Keyingi']
+            };
+
+      const wrap=x=>((x%count)+count)%count,offset=(x,ref)=>wrap(x-ref+mid)-mid;
+      const track={value:mid,speed:0};
+      let aim=mid,chosen=-1,pinned=-1,rest=mid,pointed=-1,hover=0,exit=0,drag=null,anchor=null;
+      let cycle=0,last=0,ready=false,mousePreview=false;
+      const garments=Array.from({length:count},(_,i)=>{
+       const b=document.createElement('button'),canvas=sheet(),ticket=document.createElement('span'),cord=document.createElement('span');
        b.type='button';b.className='edn-hanger';
-       img.alt='';img.draggable=false;tag.className='edn-ticket';tag.textContent='E.D.N';tag.setAttribute('aria-hidden','true');
-       b.append(cut,loop,tag);stage.append(b);
-       b.onclick=e=>{if(ignore&&e.detail)return;choose(i,true,true)};
-       b.onfocus=()=>{if(b.matches(':focus-visible')&&i!==focus)choose(i,true,false)};
-       return {i,b,img,tag,loop,front,rest:6,hook:hook(),t:i===mid?1:0,x:0,swing:0,kick:0,width:0,frame:-1}
+       canvas.setAttribute('aria-hidden','true');
+       ticket.className='edn-ticket';ticket.textContent='E.D.N';ticket.setAttribute('aria-hidden','true');
+       cord.className='edn-loop';
+       b.append(canvas,cord,ticket);stage.append(b);
+       b.onclick=e=>{if(!e.detail)pin(i)};
+       b.onfocus=()=>{if(b.matches(':focus-visible')){pin(i)}};
+       return {b,canvas,ctx:canvas.getContext('2d'),ticket,cord,i,hook:hook(),turn:{value:0,speed:0},swing:0,kick:0,x:0,y:0,depth:0,pose:-1};
       });
       const yAt=x=>19+bow*(1-Math.pow((x-W/2)/(W/2),2));
-      function setup(){
-       W=stage.clientWidth;H=stage.clientHeight;if(!W||!H||!hangers[0].base)return;
-       L=Math.min(H/(1.18+state.depth/100),W*.78);
-       gap=Math.max(47,L*state.spacing/100,W/(count-2));bow=L*state.depth/100;
-       unit=limit(L/286,.79,1.1);seat=L*.088/unit;
-       const track=dy=>'M0 '+(19+dy)+' Q'+(W/2)+' '+(19+dy+2*bow)+' '+W+' '+(19+dy);
+      function layout(){
+       if(!ready)return;
+       W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
+       L=Math.min((H-33)/(1+opts.depth/100),W*.72);
+       gap=Math.max(45,L*opts.space/100,W/(count-2.6));bow=L*opts.depth/100;
+       unit=limit(L/292,.8,1.14);seat=L*.088/unit;
+       const bar=dy=>'M0 '+(19+dy)+' Q'+(W/2)+' '+(19+dy+2*bow)+' '+W+' '+(19+dy);
        find('#edn-steel').setAttribute('x2',W);
-       find('#edn-contact path').setAttribute('d',track(-5*unit)+' L'+W+' '+(19+5*unit)+' Q'+(W/2)+' '+(19+5*unit+2*bow)+' 0 '+(19+5*unit)+'Z');
+       find('#edn-contact path').setAttribute('d',bar(-5*unit)+' L'+W+' '+(19+5*unit)+' Q'+(W/2)+' '+(19+5*unit+2*bow)+' 0 '+(19+5*unit)+'Z');
        for(const p of tube.children){
-        p.setAttribute('d',track(Number(p.dataset.dy)*unit));
+        p.setAttribute('d',bar(Number(p.dataset.dy)*unit));
         p.setAttribute('stroke-width',Number(p.dataset.width)*unit);
        }
-       for(const q of hangers)q.frame=-1;
+       for(const q of garments){
+        q.b.style.height=L+'px';q.canvas.style.width=(.89*L)+'px';
+        q.swing=q.kick=0;
+       }
        paint(0,true);
       }
-      function paint(dt,layout=false){
-       const snap=reduced.matches;
-       let again=false;
-       const speed=1-Math.exp(-dt/86);
-       if(snap||drag)camera=origin;else camera+=(origin-camera)*speed;
-       if(Math.abs(origin-camera)>.002)again=true;else camera=origin;
-       const widths=hangers.map(q=>{
-         const target=q.i===focus?1:0;
-         const was=q.t;
-         if(snap)q.t=target;
-         else q.t+=limit(target-q.t,-dt/285,dt/285);
-         if(Math.abs(q.t-target)>.0001)again=true;
-         const idx=q.rest*(1-q.t),n=Math.floor(idx);
-         const p=pics[n],next=pics[Math.min(n+1,6)];
-         const width=L*(p.frac+(next.frac-p.frac)*(idx-n));
-         q.width=width;q.step=Math.round(idx);
-         const delta=q.t-was;
-         if(delta!==0&&was===0)q.kick=.025*state.sway;
-         return Math.max(0,(width-L*pics[q.rest].frac)/2);
-       });
-       for(const q of hangers){
-         const i=q.i;
-         const offset=distance(i,camera);
-         let x=W/2+offset*gap;
-         for(let j=0;j<count;j++) x+=Math.sign(offset-distance(j,camera))*widths[j];
-         const y=yAt(x);
-         if(!layout&&!snap){
-          const dx=Math.abs(x-q.x)>W/2?0:x-q.x;
-          q.kick+=limit(dx,-22,22)*.00057*state.sway-q.swing*.00022*dt;
-          q.kick*=Math.exp(-dt*.011);
-          q.swing=limit(q.swing+q.kick*dt,-3.3,3.3);
-          if(Math.abs(q.swing)>.018||Math.abs(q.kick)>.001)again=true;
-          else {q.swing=0;q.kick=0}
-         }else if(snap)q.swing=q.kick=0;
-         q.x=x;
-         const width=Math.max(44,q.width+6),lean=limit((x-W/2)/W,-.5,.5)*.8*(1-q.t);
-         // Photographed turn for the black sweatshirt. The others unfold from the
-         // shared sleeve to a live, layered front in the selected fabric and outfit.
-         const frameNo=q.turn?q.step:6;
-         if(frameNo!==q.frame){
-           const frame=pics[frameNo];
-           const [socket,cutY]=seats[frameNo];
-           const a=L*.889/(frame.bottom-cutY*frame.h/660);
-           q.img.src=pics[frameNo].src;
-           q.img.style.height=(a*frame.h)+'px';
-           q.img.style.width=(a*frame.w)+'px';
-           q.img.style.clipPath='inset('+(cutY/660*100)+'% 0 0 0)';
-           q.img.style.top=(seat*unit-cutY*frame.h/660*a)+'px';
-           q.img.style.left='calc(50% - '+(socket*frame.h/660*a)+'px)';
-           q.frame=frameNo;
-         }
-         if(!q.turn&&q.t>0){
-           if(!q.front.firstChild)q.front.append(makeFront(q.base));
-           q.front.style.width=L*.94+'px';
-           q.front.style.transform='translateX(-50%) rotateY('+((1-q.t)*88)+'deg)';
-           q.front.style.opacity=String(Math.min(1,q.t*3));
-           q.img.style.opacity=String(limit(1.25-2*q.t,0,1));
-           q.img.style.transform='translateX('+L*.29*q.t+'px)';
-         }else{
-           q.front.style.opacity='0';
-           q.img.style.opacity='1';
-           q.img.style.transform='';
-         }
-         q.b.style.width=width+'px';q.b.style.height=L+'px';
-         q.b.style.transform='translate3d('+(x-width/2)+'px,'+y+'px,0) rotate('+(lean+q.swing)+'deg)';
-         hang(q,x,y,lean+q.swing);
-         q.b.style.zIndex=String(2+Math.round(q.t*20));
-         q.b.style.visibility=(x+width/2<-4||x-width/2>W+4)?'hidden':'visible';
-         q.loop.style.opacity=q.tag.style.opacity=String(1-q.t);
-         q.tag.style.transform='translate('+(-3.5-L*.0185)+'px,0) rotate('+((i%3)*6-12-q.swing*1.5)+'deg)';
-       }
-       if(again)schedule();
+      function advance(body,goal,dt,timing){
+       if(reduced.matches||body.value===goal&&body.speed===0){body.value=goal;body.speed=0;return false}
+       const w=5.1/timing,delta=body.value-goal,c=body.speed+w*delta,e=Math.exp(-w*dt);
+       body.value=goal+(delta+c*dt)*e;
+       body.speed=(body.speed-c*w*dt)*e;
+       if(Math.abs(body.value-goal)<.0008&&Math.abs(body.speed)<.000015){body.value=goal;body.speed=0;return false}
+       return true;
       }
-      function tick(now){
-       cycle=0;const dt=last?limit(now-last,1,25):16;last=now;
-       paint(dt);
+      function paint(dt,layoutOnly=false){
+       if(!ready||!W||!H)return;
+       let active=advance(track,aim,dt,opts.speed*.94);
+       for(const q of garments){
+        if(advance(q.turn,Number(q.i===chosen),dt,opts.speed))active=true;
+        const t=limit(q.turn.value,0,1);
+        q.offset=offset(q.i,track.value);
+        q.yaw=(1-t)*4;
+        const m=Math.floor(q.yaw),n=Math.min(m+1,4);
+        q.width=L*.89*(shopLine==='sweatshirts'?mix(poses[m].span/(poses[m].end-poses[m].y),poses[n].span/(poses[n].end-poses[n].y),q.yaw-m):mix(.36,1,t));
+        q.push= Math.max(0,(q.width-.32*L)*.5)+t*(.19*L-gap*.5);
+       }
+       for(const q of garments){
+        let x=W/2+q.offset*gap;
+        for(const other of garments)if(other.push>0)x+=Math.sign(q.offset-other.offset)*other.push;
+        const dx=x-q.x,t=limit(q.turn.value,0,1);
+        if(!layoutOnly&&!reduced.matches&&Math.abs(dx)<W/2){
+         q.kick+=limit(dx,-15,15)*opts.sway*.00025;
+         for(let i=0;i<3;i++){
+          q.kick-=q.swing*.000155*dt/3;
+          q.kick*=Math.exp(-dt*.003);
+          q.swing=limit(q.swing+q.kick*dt/3,-2.35,2.35);
+         }
+         if(Math.abs(q.swing)>.012||Math.abs(q.kick)>.00025)active=true;
+         else q.swing=q.kick=0;
+        }else q.swing=q.kick=0;
+        q.x=x;q.y=yAt(x);
+        const a=limit((x-W/2)/W,-.5,.5)*.8*(1-t)+q.swing;
+        q.tilt=a;
+        const visible=x+q.width*.62>=-8&&x-q.width*.62<=W+8;
+        q.b.style.visibility=visible?'visible':'hidden';
+        if(q.visible!==visible){
+         for(const node of [q.hook.front,q.hook.rear,q.hook.contact])node.style.visibility=visible?'visible':'hidden';
+         q.visible=visible;
+        }
+        if(!visible)continue;
+        const targetW=Math.max(44,mix(gap,q.width,t));
+        q.b.style.width=targetW+'px';
+        q.b.style.transform='translate3d('+(x-targetW/2)+'px,'+q.y+'px,0) rotate('+a+'deg)';
+        q.depth=Math.round(q.offset)+10+(t>.015?20:0)+Math.round(t*20);
+        q.b.style.zIndex=String(q.depth);
+        q.b.classList.toggle('front',t>.25);
+        if(q.pose!==q.yaw){
+         drawPose(q,q.yaw);
+         q.pose=q.yaw;
+        }
+        hang(q,x,q.y,a);
+        q.ticket.style.opacity=q.cord.style.opacity=String(1-limit(t*2.35,0,1));
+        q.ticket.style.transform='translate('+(-3-L*.016)+'px,0) rotate('+((q.i%4)*4-10-q.swing*1.25)+'deg)';
+       }
+       if(active)request();
+      }
+      function request(){if(!cycle)cycle=requestAnimationFrame(tick)}
+      function tick(time){
+       const dt=last?limit(time-last,1,34):12;
+       last=time;cycle=0;paint(dt);
        if(!cycle)last=0;
       }
-      function schedule(){if(!cycle)cycle=requestAnimationFrame(tick)}
-      // Colour and size stay committed while the row is folded or a finger is dragging.
-      const controls = {
-       ru:['Весь ряд','Развернуть','Назад','Вперёд'], en:['Full rail','Show front','Previous','Next'],
-       az:['Hamısı','Aç','Əvvəlki','Növbəti'], be:['Увесь рад','Разгарнуць','Назад','Наперад'],
-       hy:['Բոլորը','Բացել','Նախորդ','Հաջորդ'], kk:['Барлығы','Ашу','Артқа','Алға'],
-       ky:['Баары','Ачуу','Артка','Алга'], ro:['Toate','Deschide','Înapoi','Înainte'],
-       tg:['Ҳама','Кушодан','Қафо','Ба пеш'], tk:['Hemmesi','Aç','Yza','Öňe'],
-       uz:['Barchasi','Ochish','Oldingi','Keyingi']
-      };
-      let selected=mid,hoverTimer;
-      const name=base=>t('col.'+base.dataset.shirt);
+      // The swatches and sizes in the shop use the same bases as the atelier.
+      // Hover previews a colour. Only an explicit choice changes the order.
+      const palette=find('.edn-palette'), lens=find('.edn-aim'),meter=find('.edn-timer');
+      const coloursRGB={black:'#161515',pink:'#f7bed0',cream:'#f4e1b4',mint:'#80d6cf',anthracite:'#48484d'};
+      const name=base=>lang==='ru'&&shopLine==='sweatshirts'&&base.dataset.shirt==='black'
+       ?'Глубокий чёрный':t('col.'+base.dataset.shirt);
+      let selected=mid;
       function label(){
        const words=controls[lang]||controls.en;
-       find('.edn-row').textContent=words[focus<0?1:0];
+       const title=t(lines[shopLine].title);
+       find('.edn-row').textContent=words[chosen<0?1:0];
        find('.edn-prev').setAttribute('aria-label',words[2]);
        find('.edn-next').setAttribute('aria-label',words[3]);
-       for(const q of hangers){
-         q.b.setAttribute('aria-pressed',String(q.i===focus));
-         q.b.tabIndex=q.i===selected?0:-1;
+       for(const q of garments){
+        q.b.setAttribute('aria-pressed',String(q.i===chosen));
+        q.b.tabIndex=q.i===(chosen<0?selected:chosen)?0:-1;
        }
-       const current=hangers[selected].base;
-       const title=t(lines[shopLine].title);
-       find('.edn-caption span').textContent=lang==='ru'&&shopLine==='sweatshirts'?'Свитшот':title;
-       find('.edn-caption strong').textContent=lang==='ru'&&shopLine==='sweatshirts'&&current.dataset.shirt==='black'?'Глубокий чёрный':name(current);
+       const current=chosen<0?null:garments[chosen].base;
+       find('.edn-caption span').textContent=current?
+         (lang==='ru'?(shopLine==='sweatshirts'?'Свитшот':'Лонгслив'):title):t('nav.collection');
+       find('.edn-caption strong').textContent=current?name(current):title;
+       for(const b of palette.children)b.setAttribute('aria-pressed',String(current?.dataset.shirt===b.dataset.colour));
       }
-      function choose(i,center,commit){
-       clearTimeout(hoverTimer);focus=i;
-       if(i>=0){
-         selected=i;
-         if(center)origin+=distance(i,origin);
-         else {
-           const space=Math.max(0,(W/2-L*.46)/gap);
-           const d=distance(i,origin);
-           origin+=d-limit(d,-space,space);
-         }
-         selectSample(hangers[i].base);
-       }
-       label();schedule();
-       if(commit) find('.edn-access').textContent=i<0?find('.edn-row').textContent:
-         t(lines[shopLine].title)+' · '+name(hangers[i].base);
+      function commit(i){
+       if(i<0)return;
+       selected=i;
+       selectSample(garments[i].base);
       }
-      function refresh(){
-       for(const q of hangers){
-         q.turn=shopLine==='sweatshirts'&&q.base.dataset.shirt==='black'&&!customised;
-         q.rest=q.turn&&q.i%2?5:6;
-         q.front.replaceChildren();
-         q.frame=-1;
-       }
-       if(W)schedule();
-      }
-      function load(bases,base){
-       const offset=bases.indexOf(base);
-       clearTimeout(hoverTimer);focus=selected=mid;
-       origin=camera=mid;
-       stage.setAttribute('aria-label',t(lines[shopLine].title));
-       for(const q of hangers){
-         q.base=bases[((q.i-mid+offset)%bases.length+bases.length)%bases.length];
-         q.b.dataset.colour=q.base.dataset.shirt;
-         q.b.setAttribute('aria-label',t(lines[shopLine].title)+' · '+name(q.base));
-         q.t=Number(q.i===focus);q.kick=q.swing=0;
-       }
-       refresh();selectSample(base);label();setup();
+      function pin(i){
+       stopPreview();
+       commit(i);
+       pinned=i;
+       if(i>=0)rest=Math.round(track.value+offset(i,track.value));
+       open(i,true);
+       find('.edn-access').textContent=i<0?(controls[lang]||controls.en)[0]:name(garments[i].base);
       }
       function select(base){
-       const candidates=hangers.filter(q=>q.base===base);
-       const closest=candidates.sort((a,b)=>Math.abs(distance(a.i,camera))-Math.abs(distance(b.i,camera)))[0];
-       if(closest)choose(closest.i,true,true);
+       const closest=garments.filter(q=>q.base===base).sort((a,b)=>Math.abs(offset(a.i,track.value))-Math.abs(offset(b.i,track.value)))[0];
+       if(closest)pin(closest.i);
       }
-      const nearest=x=>hangers.reduce((a,b)=>Math.abs(a.x-x)<Math.abs(b.x-x)?a:b);
+      function load(bases,base){
+       const sameLine=garments[mid].base?.dataset.line===base.dataset.line;
+       const expanded=sameLine&&pinned>=0;
+       stopPreview();drag=null;
+       const start=bases.indexOf(base);
+       stage.setAttribute('aria-label',t(lines[shopLine].title));
+       palette.setAttribute('aria-label',t('shop.colour'));
+       palette.hidden=lines[shopLine].orderable;
+       palette.replaceChildren();
+       if(!palette.hidden)for(const item of bases){
+        const button=document.createElement('button');
+        button.type='button';
+        button.dataset.colour=item.dataset.shirt;
+        button.setAttribute('aria-label',name(item));
+        button.style.setProperty('--fabric',coloursRGB[item.dataset.shirt]);
+        button.onclick=()=>select(item);
+        palette.append(button);
+       }
+       selected=rest=aim=track.value=mid;track.speed=0;
+       chosen=pinned=expanded?mid:-1;
+       for(const q of garments){
+        q.base=bases[(q.i-mid+start+count)%bases.length];
+        q.style=['black','pink','cream'].indexOf(q.base.dataset.shirt);
+        q.b.dataset.colour=q.base.dataset.shirt;
+        q.b.setAttribute('aria-label',t(lines[shopLine].title)+' · '+name(q.base));
+        q.turn.value=Number(q.i===chosen);q.turn.speed=q.kick=q.swing=0;q.pose=-1;
+       }
+       selectSample(base);label();refresh();layout();
+      }
+      function refresh(){
+       if(!ready)return;
+       for(const q of garments)q.pose=-1;
+       request();
+      }
+
+      function open(i,center,here){
+       chosen=i;
+       if(i>=0){
+        const pos=track.value+offset(i,track.value);
+        const safe=Math.max(0,W*.5-L*.449);
+        const keep=here===undefined?0:limit(here-W/2,-safe,safe);
+        aim=center?pos:pos-keep/gap;
+       }else aim=rest;
+       label();request();
+      }
+      function under(x,y,touch=false){
+       let best=-1,z=-1;
+       for(const q of garments){
+        if(!q.visible||q.depth<z)continue;
+        const a=q.tilt*Math.PI/180,dx=x-q.x,dy=y-q.y;
+        const u=dx*Math.cos(a)+dy*Math.sin(a),v=dy*Math.cos(a)-dx*Math.sin(a);
+        if(v<0||v>L)continue;
+        const size=q.resolution;
+        const sy=Math.floor(size*(v/L-.088)/.89);
+        const sx=Math.floor(size*(.5+u/(L*.89)));
+        let hit=sx>=0&&sx<size&&sy>=0&&sy<size&&q.mask?.[sy*size+sx]===1;
+        if(shopLine!=='sweatshirts'){
+         const tx=Math.floor(size*(.5+u/q.width)),ty=Math.floor((sy-size*.083)/.90);
+         hit=tx>=0&&tx<size&&ty>=0&&ty<size&&q.mask?.[ty*size+tx]===1;
+        }
+        if(touch&&v<L*.2&&Math.abs(u)<Math.min(18,gap/2))hit=true;
+        if(hit){best=q.i;z=q.depth}
+       }
+       return best;
+      }
+      const xy=e=>{const box=stage.getBoundingClientRect();return {x:e.clientX-box.left,y:e.clientY-box.top}};
+      const moveLens=({x,y})=>lens.style.transform='translate3d('+x+'px,'+y+'px,0)';
+      function cancelHover(){
+       clearTimeout(hover);
+       if(pointed>=0)garments[pointed].b.classList.remove('hot');
+       pointed=-1;anchor=null;
+       meter.getAnimations().forEach(a=>a.cancel());
+       delete stage.dataset.cursor;
+      }
+      function stopPreview(){
+       clearTimeout(exit);exit=0;mousePreview=false;cancelHover();
+      }
+      function leaveFabric(){
+       cancelHover();
+       if(!mousePreview||exit)return;
+       // Let the pointer cross a narrow gap without closing and reopening the row.
+       exit=setTimeout(()=>{
+        exit=0;
+        if(!mousePreview||drag||pointed>=0)return;
+        mousePreview=false;
+        pinned=-1;open(-1,true);
+       },reduced.matches?0:100);
+      }
+      function inspect(p){
+       moveLens(p);
+       const hit=under(p.x,p.y);
+       if(hit<0){leaveFabric();return}
+       clearTimeout(exit);exit=0;
+       if(hit===pointed)return;
+       if(anchor&&Math.hypot(p.x-anchor.x,p.y-anchor.y)<9)return;
+       cancelHover();pointed=hit;
+       const q=garments[hit];
+       q.b.classList.add('hot');
+       if(hit===chosen){mousePreview=true;stage.dataset.cursor='view';return}
+       stage.dataset.cursor='ready';
+       if(!reduced.matches)meter.animate([{strokeDashoffset:100},{strokeDashoffset:0}],{duration:opts.hover,easing:'linear'});
+       const here=q.x;
+       hover=setTimeout(()=>{
+        if(pointed!==hit||drag)return;
+        anchor={...lastPoint};
+        mousePreview=true;
+        open(hit,false,here);stage.dataset.cursor='view';
+       },opts.hover);
+      }
+      let lastPoint={x:0,y:0};
       stage.addEventListener('pointermove',e=>{
+       if(!ready||!e.isPrimary)return;
+       const p=xy(e);
        if(drag){
         if(e.pointerId!==drag.id)return;
-        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        const dx=p.x-drag.x,dy=p.y-drag.y;
         if(!drag.live&&Math.abs(dx)<6)return;
         if(!drag.live){
          if(Math.abs(dy)>Math.abs(dx)){drag=null;return}
-         drag.live=true;stage.setPointerCapture(e.pointerId);stage.classList.add('edn-moving');ignore=true;
-         focus=-1;label();
+         drag.live=true;
+         cancelHover();
+         stage.setPointerCapture(e.pointerId);
+         chosen=-1;label();
         }
-        origin=drag.base-dx/gap;schedule();return;
+        if(e.pointerType==='mouse'){moveLens(p);stage.dataset.cursor='drag'}
+        aim=track.value=drag.base-dx/gap;track.speed=0;request();
+        return;
        }
-       if(e.pointerType!=='mouse'||e.buttons||ignore||!e.movementX&&!e.movementY)return;
-       clearTimeout(hoverTimer);
-       const bounds=stage.getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top;
-       const q=nearest(x);
-       if(y<yAt(q.x)||y>yAt(q.x)+L||Math.abs(q.x-x)>q.width/2+6||q.i===focus)return;
-       hoverTimer=setTimeout(()=>choose(q.i,false,false),95);
+       if(e.pointerType!=='mouse'||e.buttons)return;
+       if(pointed>=0&&Math.abs(p.x-lastPoint.x)+Math.abs(p.y-lastPoint.y)<.2)return;
+       lastPoint=p;inspect(p);
       });
-      stage.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
       stage.addEventListener('pointerdown',e=>{
-       clearTimeout(hoverTimer);
-       if(e.button===0&&e.isPrimary){ignore=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:camera,live:false}}
+       if(e.button!==0||!e.isPrimary||!ready)return;
+       clearTimeout(exit);exit=0;clearTimeout(hover);
+       const p=xy(e),id=under(p.x,p.y,e.pointerType!=='mouse');
+       drag={...p,id:e.pointerId,base:track.value,hit:id,live:false};
+       if(e.pointerType==='mouse')e.preventDefault();
       });
       function release(e){
        if(!drag||drag.id!==e.pointerId)return;
-       const moved=drag.live;drag=null;stage.classList.remove('edn-moving');
-       if(moved){choose(index(Math.round(origin)),true,true);setTimeout(()=>ignore=false,120)}
+       const d=drag;drag=null;
+       if(e.type==='pointercancel'){stopPreview();open(pinned,true);return}
+       const id=d.live?wrap(Math.round(aim)):d.hit;
+       if(e.pointerType!=='mouse'||id<0){pin(id);return}
+       stopPreview();
+       commit(id);
+       if(d.live)rest=Math.round(aim);
+       mousePreview=true;
+       open(id,true);
+       lastPoint=xy(e);
+       if(lastPoint.x<0||lastPoint.x>=W||lastPoint.y<0||lastPoint.y>=H||under(lastPoint.x,lastPoint.y)<0){
+        leaveFabric();return;
+       }
+       moveLens(lastPoint);anchor=lastPoint;pointed=id;stage.dataset.cursor='view';
       }
       window.addEventListener('pointerup',release);
       window.addEventListener('pointercancel',release);
-      const step=d=>choose(index((focus<0?Math.round(origin):focus)+d),true,true);
+      function outside(){
+       if(!drag&&(mousePreview||pointed>=0))leaveFabric();
+      }
+      stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')outside()});
+      document.addEventListener('pointermove',e=>{
+       if(e.pointerType==='mouse'&&!stage.contains(e.target))outside();
+      });
+      document.addEventListener('pointerout',e=>{if(!e.relatedTarget&&e.pointerType==='mouse')outside()});
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)outside()});
+      window.addEventListener('blur',outside);
+      const step=d=>pin(wrap((chosen<0?selected:chosen)+d));
       find('.edn-prev').onclick=()=>step(-1);
       find('.edn-next').onclick=()=>step(1);
-      find('.edn-row').onclick=()=>{if(focus>=0){origin+=distance(selected,origin);choose(-1,false,true)}else choose(selected,true,true)};
+      find('.edn-row').onclick=()=>pin(chosen<0?selected:-1);
       root.addEventListener('keydown',e=>{
+       if(e.key==='Escape'){pin(-1);return}
        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
         e.preventDefault();step(e.key==='ArrowRight'?1:-1);
-        if(stage.contains(e.target))hangers[selected].b.focus({preventScroll:true});
+        if(stage.contains(e.target))garments[chosen].b.focus({preventScroll:true});
        }
       });
-      // Fetch the intermediate views just before the collection comes into view.
-      const preloaded=[];
+
+      // The site already has the individual pieces in #czDoll. Render in the same
+      // order so boots, hair, crown and foreground hands stay in the right layers.
+      const panels=new Map();
+      function artwork(look){
+       const id=[look.hair,look.dress,look.shoes].join('/');
+       if(panels.has(id))return panels.get(id);
+       const panel=sheet(264,423),c=panel.getContext('2d');
+       for(const img of doll.querySelectorAll('img:not(.cz-reflection)')){
+        const {part,option}=img.dataset;
+        if(part&&look[part]!==option)continue;
+        if(!img.naturalWidth)continue;
+        if(img.classList.contains('cz-base')&&['boots','ruby'].includes(look.shoes)){
+         c.drawImage(img,0,0,img.naturalWidth,img.naturalHeight*.73,0,0,264,423*.73);
+        }else if(option==='blonde'){
+         // Keep the kokoshnik in one piece, mirror the braid and its contact shadow.
+         const h=img.naturalHeight*74/423,w=img.naturalWidth/2;
+         c.drawImage(img,0,0,2*w,h,0,0,264,74);
+         c.save();
+         for(let side=0;side<2;side++){
+          c.drawImage(img,w,h,w,img.naturalHeight-h,132,74,132,349);
+          c.translate(264,0);c.scale(-1,1);
+         }
+         c.restore();
+        }else c.drawImage(img,0,0,264,423);
+       }
+       if(panels.size>=8)panels.delete(panels.keys().next().value);
+       panels.set(id,panel);
+       return panel;
+      }
+      function print(ctx,look,x,y,w,h){
+       ctx.save();
+       ctx.shadowColor='rgba(53,21,17,.29)';ctx.shadowOffsetY=3;ctx.shadowBlur=4;
+       ctx.drawImage(artwork(look),x-w/2,y,w,h);
+       ctx.restore();
+      }
+      function drawPose(q,angle){
+       const look=lookFor(q.base);
+       if(shopLine!=='sweatshirts')return drawTop(q,angle,look);
+       const original=q.style===0&&look.hair==='blue'&&look.dress==='heart'&&look.shoes==='boots';
+       drawShirt(q,angle,original?0:q.style===0?3:q.style);
+       if(original)return;
+       const i=Math.floor(angle),a=poses[i],b=poses[Math.min(4,i+1)];
+       const at=f=>mix(f(a),f(b),angle-i),scale=p=>S/(p.end-p.y);
+       const h=at(p=>(p.bottom-p.top)*1.12*scale(p));
+       print(q.ctx,look,half+at(p=>(p.doll-p.x)*scale(p)),at(p=>(p.top-p.y)*scale(p))-h*.057,
+         at(p=>p.print*1.22*scale(p)),h);
+      }
+      // Longsleeves use their own product photos and the same oak hanger.
+      const profiles=new Map();
+      function drawTop(q,angle,look){
+       const ctx=q.ctx,shirt=q.base;
+       const width=S*mix(1,.36,angle/4),height=S*.90;
+       const left=half-width/2,top=.083*S;
+       ctx.clearRect(0,0,S,S);
+       ctx.drawImage(hanger,half-width*.157,0,width*.314,.15*S);
+       if(!shirt.naturalWidth)return;
+       ctx.drawImage(shirt,left,top,width,height);
+       print(ctx,look,half,top+.186*height,width*.4,height*.706);
+       q.resolution=256;
+       q.mask=profiles.get(shirt);
+       if(!q.mask){
+        const n=q.resolution,c=sheet(n,n).getContext('2d',{willReadFrequently:true});
+        c.drawImage(shirt,0,0,n,n);
+        const mask=new Uint8Array(n*n);
+        try{
+         const pixels=c.getImageData(0,0,n,n).data;
+         for(let i=0;i<mask.length;i++)mask[i]=Number(pixels[4*i+3]>82);
+        }catch{mask.fill(1)} // Browsers restrict reading local file pixels.
+        profiles.set(shirt,mask);q.mask=mask;
+       }
+      }
+      // Load the five WebP angles together, on approach to the collection.
+      // The standalone export embeds the same data in the page.
+      function getViews(){
+       if(window.EDN_RAIL_VIEWS)return window.EDN_RAIL_VIEWS;
+       return new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='assets/rail-views.js';
+        script.onload=()=>resolve(window.EDN_RAIL_VIEWS);
+        script.onerror=()=>reject(new Error('Cannot load garment angles'));
+        document.head.append(script);
+       });
+      }
+      async function materials(){
+       const frames=await getViews();
+       const parts=[...doll.querySelectorAll('img:not(.cz-reflection)'),...colours('longsleeves')];
+       const decoded=parts.map(img=>{img.loading='eager';return img.decode()});
+       const [views]=await Promise.all([Promise.all(frames.map(image)),Promise.all(decoded)]);
+       // Let the browser render scroll and touch updates between views.
+       for(const n of [4,0,3,2,1]){
+        prepareView(n,views[n]);
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+       }
+       fitOak();buildRails();
+       // Intermediate poses only need pixel arrays once the wood finish is baked.
+       for(const row of atlas)for(const frame of row)frame.width=0;
+       atlas.length=0;
+      }
+      let loading=false;
+      function start(){
+       if(loading||ready)return;
+       loading=true;
+       stage.setAttribute('aria-busy','true');
+       materials().then(()=>{
+        ready=true;
+        stage.setAttribute('aria-busy','false');
+        root.classList.add('edn-ready');
+        layout();
+       }).catch(error=>{
+        loading=false;
+        stage.setAttribute('aria-busy','false');
+        console.warn('E.D.N — collection',error);
+       });
+      }
       new IntersectionObserver((entries,observer)=>{
        if(!entries.some(entry=>entry.isIntersecting))return;
-       observer.disconnect();
-       for(const frame of pics){
-         const image=new Image();
-         image.src=frame.src;
-         preloaded.push(image);
-       }
+       observer.disconnect();start();
       },{rootMargin:'100% 0px'}).observe(stage);
-      new ResizeObserver(setup).observe(stage);
+      new ResizeObserver(layout).observe(stage);
+      root.addEventListener('pointerenter',start);
+      root.addEventListener('focusin',start);
       return {load,select,refresh};
     }
 
@@ -3007,7 +3486,10 @@
       }
       showLine(shopLine);
     }
-    czShop.addEventListener('click', () => showLine(state.line, state.shirt));
+    czShop.addEventListener('click', () => {
+      showLine(state.line, state.shirt);
+      rail.select(findBase(state.line, state.shirt));
+    });
     function apply() {
       const current = findBase(state.line, state.shirt);
       shirts.forEach(s => s.classList.toggle('on', s === current));
@@ -3068,6 +3550,13 @@
       b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
       if (disabled) b.disabled = true;
       b.innerHTML = `<span class="ph${thumb ? '' : ' none'}">${thumb ? `<img src="${thumb}" alt="">` : ''}</span><span>${label}${sub ? `<small>${sub}</small>` : ''}</span>`;
+      if (thumb && thumb === PARTS.hair.find(h => h.id === 'blonde').thumb) {
+        const photo = b.querySelector('img');
+        photo.parentNode.classList.add('cz-braids');
+        const second = photo.cloneNode();
+        second.className = 'cz-reflection';
+        photo.after(second);
+      }
       if (onClick) b.addEventListener('click', onClick);
       return b;
     };

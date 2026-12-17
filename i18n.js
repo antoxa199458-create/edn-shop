@@ -25,7 +25,7 @@ window.EDN_I18N = {
       'season.0': 'зима–весна', 'season.1': 'весна–лето', 'season.2': 'лето–осень', 'season.3': 'осень–зима',
       age: ['{n} год', '{n} года', '{n} лет'],
       'col.black': 'Чёрный', 'col.anthracite': 'Антрацит', 'col.mint': 'Ментол', 'col.pink': 'Розовый',
-      'col.cream': 'Кремовый', 'cz.sweatshirt': 'свитшот', 'cz.blonde': 'Светлые косы', 'cz.kokoshnik': 'с кокошником', 'cz.rubyDress': 'Платье с блёстками', 'cz.rubyBoots': 'Рубиновые сапожки', 'cz.store': 'Магазин E.D.N на Ozon',
+      'col.cream': 'Сливочный', 'cz.sweatshirt': 'свитшот', 'cz.blonde': 'Светлые косы', 'cz.kokoshnik': 'с кокошником', 'cz.rubyDress': 'Платье с блёстками', 'cz.rubyBoots': 'Рубиновые сапожки', 'cz.store': 'Магазин E.D.N на Ozon',
       'line.sweatshirts': 'Свитшоты',
       'line.longsleeves': 'Лонгсливы',
       'line.dresses': 'Платья',
