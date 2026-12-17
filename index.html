@@ -2,6 +2,17 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<script>
+// A direct link must land on the collection without animating through the studio.
+if (location.hash === '#shop') {
+  const html = document.documentElement;
+  html.style.scrollBehavior = 'auto';
+  addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!matchMedia('(pointer: fine)').matches) html.style.removeProperty('scroll-behavior');
+  })), {once:true});
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Security: the page may only load its own files, Google Fonts and (for orders) formsubmit.co; no plugins, no foreign forms.
      GitHub Pages cannot send headers, so this policy travels in the page itself. -->
@@ -21,6 +32,19 @@
 <meta property="og:description" content="Одежда E.D.N для девочек с текстильной куколкой. Примерьте свитшоты и лонгсливы в конструкторе, выберите причёску, наряд и обувь для куклы.">
 <meta property="og:image" content="https://antoxa199458-create.github.io/edn-shop/assets/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+const ednCompactRail = matchMedia('(max-width: 700px)').matches;
+const ednRailSource = ednCompactRail
+  ? {rest:'assets/rail-rest-small.webp',front:'assets/rail-front-small.webp',turn:'assets/rail-turn-small.webp'}
+  : {rest:'assets/rail-rest.webp',front:'assets/rail-front.webp',turn:'assets/rail-turn.webp'};
+if (location.hash === '#shop') {
+  for (const href of [ednRailSource.rest, ednRailSource.front]) {
+    const hint = document.createElement('link');
+    hint.rel = 'preload'; hint.as = 'image'; hint.href = href; hint.fetchPriority = 'high';
+    document.head.append(hint);
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300..500;1,300..500&family=Noto+Serif:wght@350..500&family=Manrope:wght@400;500;600&family=Noto+Serif+Armenian:wght@300..500&family=Noto+Sans+Armenian:wght@400..600&display=swap" rel="stylesheet">
@@ -46,7 +70,7 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--color-linen-canvas); }
+  html { color-scheme: only light; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--color-linen-canvas); }
   /* Animated background: slow yarn threads behind the whole page */
   #yarnBg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
   #yarnBg.ready { opacity: 1; }
@@ -1345,9 +1369,20 @@
   }
   @media(prefers-reduced-motion:reduce){#edn-rail *{transition:none!important}}
 
-  #edn-rail .edn-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2%;pointer-events:none}
-  #edn-rail .edn-placeholder img{width:29%;max-width:260px;max-height:80%;object-fit:contain}
-  #edn-rail.edn-ready .edn-placeholder,#edn-rail:not(.edn-ready) .edn-hanger{display:none}
+  #edn-rail .edn-stage{contain:layout paint;isolation:isolate;-webkit-tap-highlight-color:transparent}
+  #edn-rail:not(.edn-ready) .edn-stage>*{visibility:hidden}
+  #edn-rail:not(.edn-ready) .edn-stage{cursor:progress}
+  #edn-rail:not(.edn-ready).edn-retry .edn-stage{display:none}
+  #edn-rail .edn-hanger{overflow-anchor:none}
+  @media (pointer:coarse),(max-width:700px){
+   #edn-rail .edn-shop{--paper:#fbf8f3;--shine:#fff}
+   #edn-rail .edn-hanger canvas,#edn-rail .edn-hanger.front canvas{filter:none;transition:none}
+   #edn-rail .edn-hanger:before{content:"";position:absolute;left:2%;right:2%;bottom:-1%;height:6%;background:radial-gradient(ellipse,#61463129,transparent 71%);pointer-events:none}
+   #edn-rail .edn-ticket{font-size:9px;padding:3px 4px 3px 5px}
+   #edn-rail .edn-stage{background:radial-gradient(ellipse at 50% 46%,#fff 10%,#fffdf9 68%,#f8f4ee)}
+   #edn-rail .edn-aim{display:none}
+   .cz-layer,.ed-play-image img,.recede img{will-change:auto}
+  }
   #edn-rail button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
   #edn-rail .edn-caption span{overflow-wrap:anywhere}
   @container(max-width:350px){
@@ -1715,7 +1750,6 @@
                   <path class="tick" d="m13 21 5 5 11-11"/>
                 </svg>
                </div>
-            <div class="edn-placeholder" aria-hidden="true"><img src="assets/t-shirt-sweat-black.webp" alt=""><img src="assets/t-shirt-sweat-pink.webp" alt=""><img src="assets/t-shirt-cream.webp" alt=""></div>
           </div>
           <div class="edn-bottom">
              <div class="edn-caption"><span>Коллекция</span><strong>Свитшоты</strong></div>
@@ -2188,15 +2222,15 @@
       requestAnimationFrame(loop);
     }
     resize();
-    addEventListener('resize', () => { resize(); if (reduced) draw(0); });
-    if (!reduced) {
+    addEventListener('resize', () => { if (w !== innerWidth || h !== innerHeight) { resize(); if (reduced || LIGHT) draw(0); } });
+    if (!reduced && !LIGHT) {
       addEventListener('pointermove', e => { mouse.tx = e.clientX; mouse.ty = e.clientY; }, { passive: true });
       document.addEventListener('pointerleave', () => { mouse.tx = mouse.ty = -9999; });
       document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(loop); });
       requestAnimationFrame(loop);
     } else {
       draw(0);
-      addEventListener('scroll', () => draw(0), { passive: true });
+      // Fixed threads keep the same texture without a second mobile animation loop.
     }
     requestAnimationFrame(() => cv.classList.add('ready'));
   })();
@@ -2502,15 +2536,22 @@
       }));
     }
   }
+  let scrollFrame = 0;
   function frame() {
+    scrollFrame = 0;
     const doc = document.documentElement;
     nav.style.setProperty('--sp', (scrollY / (doc.scrollHeight - innerHeight)).toFixed(4));
     nav.classList.toggle('scrolled', scrollY > 40);
     placeToTop();
     if (!reduced) driftPhotos();
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  function queueScrollFrame() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(frame);
+  }
+  addEventListener('scroll', queueScrollFrame, { passive:true });
+  addEventListener('resize', queueScrollFrame, { passive:true });
+  new ResizeObserver(queueScrollFrame).observe(document.body);
+  queueScrollFrame();
 
   /* ---- Color + size pickers → the exact Ozon card for that colour and size ---- */
   const colorName = document.getElementById('colorName');
@@ -2658,6 +2699,10 @@
       }
     }
     const rail = mountRail();
+    // A user may return to the collection while a custom layer is still decoding.
+    for (const layer of doll.querySelectorAll('img:not(.cz-reflection)')) {
+      layer.addEventListener('load', () => { if (customised) rail.refresh(); }, { once:true });
+    }
     function showLine(key, colour = lines[key].orderable ? pick.colour : sampleColour) {
       if (!colours(key).length) return;
       shopLine = key;
@@ -2696,7 +2741,7 @@
     function mountRail() {
       const root=document.getElementById('edn-rail');
       const find=s=>root.querySelector(s), stage=find('.edn-stage');
-      const opts={space:26,depth:6,hover:170,speed:560,sway:1.4};
+      const opts={space:26,depth:6,hover:140,speed:matchMedia('(pointer:coarse)').matches?300:430,sway:1.2};
       const reduced=matchMedia('(prefers-reduced-motion: reduce)');
       const limit=(v,a,b)=>Math.max(a,Math.min(v,b));
       const mix=(a,b,t)=>a+(b-a)*t;
@@ -2736,6 +2781,8 @@
        h.rear.setAttribute('transform',transform);
        h.contact.setAttribute('transform',transform);
        h.front.setAttribute('transform',transform);
+       if(h.angle===angle&&h.seat===seat&&Math.abs(h.x-x)<.25&&h.W===W)return;
+       h.angle=angle;h.seat=seat;h.x=x;h.W=W;
        const a=angle*Math.PI/180,tx=-Math.sin(a)*seat,ty=Math.cos(a)*seat;
        const nearY=r*Math.tan(slant),curveY=-5.85;
        const far='M0 '+curveY+' C'+(-.7*r)+' '+curveY+' '+(-r)+' -3 '+(-r)+' '+(-nearY)+' L'+(-.9*r)+' '+(6.7-nearY);
@@ -2757,247 +2804,87 @@
        {x:265,y:94,end:649,span:316,doll:218,print:96,top:244,bottom:534},
        {x:262,y:93,end:649,span:201,doll:212,print:45,top:245,bottom:532}
       ];
-      const dye=[null,[247,191,209],[243,225,182]];
-      const S=matchMedia('(max-width: 600px)').matches?512:704,half=S/2;
+      // The same five views are rendered in advance by wardrobe-src/render-rail.cjs.
+      // Each column is one colour. The doll is drawn only once, on top of the fabric.
+      const tactile=matchMedia('(pointer:coarse)').matches;
+      const S=ednCompactRail?720:864,half=S/2,factor=S/864;
       const sheet=(w=S,h=S)=>{const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;return canvas};
-      const image=async src=>{const img=new Image();img.src=src;await img.decode();return img};
-      const atlas=poses.map(()=>[]), maps=[], texels=poses.map(()=>[]);
-      const neckline=(v,x,y)=>{
-       if(y>199||y<85)return false;
-       return Math.abs(x-v.x)<85;
-      };
-      function prepareView(j,img){
-       const meta=poses[j],k=S/(meta.end-meta.y);
-       const frame=sheet(),ctx=frame.getContext('2d',{willReadFrequently:true});
-       const imgScale=660/img.naturalHeight*k;
-       ctx.drawImage(img,half-meta.x*k,-meta.y*k,img.naturalWidth*imgScale,img.naturalHeight*imgScale);
-       atlas[j][0]=frame;
-       const surface=ctx.getImageData(0,0,S,S),src=surface.data;
-       const tinted=Array.from({length:3},()=>ctx.createImageData(S,S));
-       const mask=new Uint8Array(S*S);
-       const bounds=Array.from({length:S},()=>[S,0]);
-       const p=dye[1],c=dye[2],f=tinted[0].data,g=tinted[1].data;
-       const dark=tinted[2].data;dark.set(src);
-       const L=4*S;
-       for(let row=0;row<S;row++){
-        const y=meta.y+row/k;
-        for(let col=0;col<S;col++){
-         const ix=row*S+col,o=4*ix,a=src[o+3];if(!a)continue;
-         const x=(col-half)/k+meta.x;
-         if(a>82){mask[ix]=1;bounds[row][0]=Math.min(col,bounds[row][0]);bounds[row][1]=Math.max(col,bounds[row][1])}
-         f[o+3]=g[o+3]=a;
-         const r=src[o],b=src[o+2],green=src[o+1];
-         const peak=Math.max(r,green,b);
-         // Wood, inner size label and lilac bias binding stay in the same camera pass.
-         const wood=y<168&&r>green+12&&r>74;
-         const lining=y>=146&&y<181&&b>r+6&&b>69;
-         const label=y>163&&y<195&&peak>55&&Math.abs(x-[264,245,242,244,241][j])<[16,15,14,12,10][j];
-         if(neckline(meta,x,y)&&(y<123||wood||lining||label)){
-          f[o]=g[o]=r;f[o+1]=g[o+1]=green;f[o+2]=g[o+2]=b;
-          continue;
-         }
-         let lum=green;
-         if(row>0&&row<S-1&&col>0&&col<S-1){
-          lum=(green*4+src[o+5]+src[o-3]+src[o+1-L]+src[o+1+L])/8;
-         }
-         const dx=Math.abs(x-meta.doll)/(meta.print*.5);
-         const patch=limit(Math.min((1.21-dx)*6,(y-meta.top+15)*.09,(meta.bottom+15-y)*.09),0,1);
-         const light=10.4-1.6*dx*dx+.22*Math.sin(y*.055+x*.02)+.13*Math.sin(.31*y);
-         lum=mix(lum,light,patch);
-         if(patch>0){for(let h=0;h<3;h++)dark[o+h]=mix(src[o+h],light,patch)}
-         const shade=lum<10?1-.186*Math.pow(1-lum/10,1.13):1;
-         const gloss=limit((lum-10)*.0053,0,.115);
-         for(let h=0;h<3;h++){
-          f[o+h]=p[h]*shade+gloss*(286-p[h]*.55);
-          g[o+h]=c[h]*shade+gloss*(286-c[h]*.55);
+      const {boxes,maskSize,masks:rows}={"size":864,"boxes":[840,792,696,528,348],"masks":["AP///////////////wRNUYWJBExShIoES1GFiwRIT4eMBEZPh48ERVCGkQhCUF1lcHmGkgZAUFp8hpQGPlFYfoWWBjxRVoCFmAY6UlSDhJkCOZsCN50CNZ8CM6ACMaICMKQCLqUCLacCK6gCKqkCKasCJ6wCJq0CJa4CJa8CJLD/AiOx/wIisgIhsgIhs/8CILT/Ah+1/wIetv//Ah23/wIcuP//Ahu5//8CGrr//wIZu///Ahi8//8CF73//wIXvgIWvv//AhW///8CFcACFMD//wITwf///wISwv//AhLDAhHD//8CEcQCEMT//wIQxf8CD8X/Ag/G/wIOxv//Ag7H/wINx/8CDcj//wIMyP8CDMn///8CC8r/////AgvLAgrL////AgrM/wIJzP///wIJzf//AgjN////AgjO//8CB87///8CB8////8CBs//////AgbQ/////wIF0P////////8CBdH//////wIF0P//AgbQ//////8CB8///wIIzv8CCcwGCiYoqqvMBgsmKKqszAYLJSiprcsGCyUpqK3LBgslKaiuywYMJSqorssGDCQqqK7LBgwkKqeuyv8GDCQrp6/K//8GDCQrpq/KBg0jK6avyQYOIyymsMYCLKb/AiylAi2l/wIuow==","AP//////////////AoOEAoGGBE9TgoYETlKBiAROUYGKBExQgIsISVBgYXJ0f40GSFBedn+OBkZQXHh+kAZEUFl5fZIGQ1BYe32UBEFRVZUGP1FSU1SXAj6ZAjyaAjqcBDlobJ0CN58CNqACNKECM6MCMaQCMKUCL6YCLqcCLKgCK6n/AiqqAimqAimrAiirAiisAiesAietAiatAiauAiWu/wIkr/8CJLACI7D/AiOxAiKx/wIisgIhsv8CIbMCILP/AiC0Ah+0/wIftf8CHrUCHrb//wIdt///Ah24Ahy4//8CHLkCG7n/Ahu6/wIauv8CGrv/Ahm7Ahm8////Ahi9//8CGL7/Ahe+/wIXv///Aha/AhbA/////wIVwf///wIVwgIUwv//AhTD/wITw/8CE8T/AhLE/wISxf//AhHF/wIRxv///wIQxgIQx////wIPyP////8CD8kCDsn///8CDsr//wINyv//Ag3L//////8CDcwCDMz//////////////////////wINzP////8CDswCDsv//wIPywIPygQRKivKBBEqK8kEEiosyAQSKSzHBhIpLKSlxgYSKS2jpsb//wYSKS2jpsUGEyktoqfFBhMpLqKnxQYTKC6ip8X/BhMoLqKoxP8GFCcuoajEBhglL6GoxAQvoajDBC+hqcICL6ACMKACMZ8CjJo=","AP///////////////wKAgwKAhARTV3+FBFJWfoYEUVV9hwRQVHyICE5TYmVscnuJBk1TYHR6iwZMU151eYwGS1Ndd3mOBElTWZAGSFNXWFmRBEZTVpMCRZQCQ5YCQpcCQJkCP5oCPpsCPJ0CO54COp8COaACOKECN6ICNqICNqMCNaMCNKQCNKUCM6UCM6YCMqb/AjKnAjGn/wIwqP//Ai+p//8CLqr//wItqv8CLasCLKv//wIrrP//AiutAiqt//8CKq4CKa7//wIor///AiiwAiew//8CJ7H/Aiax/wImsv8CJbL/AiWz//8CJLP/AiS0////AiO0AiO1//8CIrUCIrb/////AiG3////AiG4AiC4////AiC5/wIfuf//Ah+6//8CHrr/Ah67////Ah27Ah28/////wIcvf//////Ahu+////////Ahq///////8CGb8CGcD///////8CGMD///8CGMH//////////wIZwf//////AhrB/wIawP8CG8D/AhzAAh2//wIevwQeNje+/wQeNTe9BB41OLwEHjU4uwQfNTi6//8EHzQ4uQYfNDibnLn//wYgMzibnLkGJTI5m5y5BDmanbj//wQ7mp24BEaanbgEW5ietwR2k5+1","AP////////////8CfX4Ce38CeoACeIAEWFl3gQRWWHaDBFVXdoQGVFdtb3WEBlNWYnB0hgZSVmFyc4cEUVZfiARQVl6JBE9WXYoETlVbiwZNVVdYWo0CTI4CS48CSpACSZECSJECR5ICRpMCRZQCRJX/AkOWAkKX/wJBmP8CQJn/Aj+a//8CPpv//wI+nAI9nP//Aj2dAjyd/////wI7nQI7nv////8COp7/////Ajqf/wI5n/8COaD//wI4oP8COKH//wI3of//Ajei/wI2ov////8CNqMCNaP/////AjSj////AjSkAjOk//////8CMqT///////8CMaQCMaX///////8CMKX/////AjCm////////Ai+m////////Ai+nAi6n//////8CLaf//////////wIsp////////////////wItp////wItpgIupv8CL6b///8CMKb//////wIwpf///wIypQQ4PT+kAj+kAj+j//8CP6ICQaECRKACR58CS54CT54CVJ4CWJ4CXZ0CY50EaYOEnQR0fYSdAoSd/wKFnAKGnAKMmg==","AP//////////////And5AnV6AnN7AnJ8AnF8BF5fcH4GXV5pbG9+BlxeaG1vfwRcXmaABFtdZoAEW11kgQRaXWSCBlldYWJjggRYXWCDBFhcYIMCV4T/AlaFAlWFAlWGAlSGAlSHAlOHAlOIAlKI/wJRif8CUIr/AlCL/wJPi/8CT4z/Ak6M/wJOjf//Ak2N/////wJNjgJMjv//////////AkuO/wJLj/////////////8CSo////////////////8CSpD//////wJKkf////8CSZECSZL//////////wJJk/////////8CSJP///8CSJT//////////////////////wJHlP//AkeV////////AkaV//////8CRpT/////////AkeU//////8CR5MCSJP/AkmT//////////8CSZL//wJKkgJLkgJNkgJNkf///wJNkP8CTo8CT44CUI0CUo0CVIwCVosCWIsCW4sCXosCYosCaYoCcIr///8CcIkCdIg="],"maskSize":216};
+      const masks=rows.map(encoded=>{
+       const bytes=atob(encoded),mask=new Uint8Array(maskSize*maskSize);
+       let cursor=0;
+       for(let y=0;y<maskSize;y++){
+        const n=bytes.charCodeAt(cursor++),line=y*maskSize;
+        if(n===255){mask.copyWithin(line,line-maskSize,line);continue}
+        for(let k=0;k<n;k+=2)mask.fill(1,line+bytes.charCodeAt(cursor++),line+bytes.charCodeAt(cursor++));
+       }
+       return mask;
+      });
+      const strips={},pending={},hanger=sheet(Math.round(.315*S),Math.round(.153*S));
+      const warm=new Map(),originalPrint=sheet(396,635);
+      function prepareImage(img){
+       if(!warm.has(img)){
+        img.loading='eager';
+        warm.set(img,img.decode().catch(()=>{warm.delete(img);return null}));
+       }
+       return warm.get(img);
+      }
+      function getStrip(key){
+       if(pending[key])return pending[key];
+       const img=new Image();
+       img.fetchPriority=key==='turn'?'low':'high';
+       img.decoding='async';img.src=ednRailSource[key];
+       pending[key]=img.decode().then(async()=>{
+        // Keep the decoded texture alive. Some browsers discard image.decode() data
+        // before the first swipe, then synchronously decode the whole strip again.
+        let texture=img;
+        if(typeof createImageBitmap==='function'){
+         try{texture=await createImageBitmap(img)}catch{}
+        }
+        if(texture===img){
+         texture=sheet(img.naturalWidth,img.naturalHeight);
+         texture.getContext('2d').drawImage(img,0,0);
+        }
+        strips[key]=texture;
+        if(key==='rest'){
+         const x=3*boxes[4]*factor;
+         hanger.getContext('2d').drawImage(texture,x,648*factor,hanger.width,hanger.height,0,0,hanger.width,hanger.height);
+         for(const [i,look] of [presets.black,presets.pink,presets.cream].entries()){
+          const panel=i===0?originalPrint:sheet(396,635);
+          panel.getContext('2d').drawImage(texture,x+i*408*factor,0,396*factor,635*factor,0,0,396,635);
+          if(i>0)panels.set(lookKey(look),panel);
          }
         }
-       }
-       maps[j]={mask,bounds};
-       texels[j][0]=src;
-       for(let style=1;style<=3;style++){
-        const shirt=sheet(),paint=shirt.getContext('2d',{willReadFrequently:true});
-        paint.putImageData(tinted[style-1],0,0);
-        atlas[j][style]=shirt;
-        texels[j][style]=paint.getImageData(0,0,S,S).data;
-       }
+        return texture;
+       }).catch(error=>{delete pending[key];throw error});
+       return pending[key];
       }
-      // In each view the sleeve seams, print, shoulder and hem are registered
-      // separately. The silhouette is projected only once, even between exposures.
-      const N=448,buffer=sheet(N,N).getContext('2d'),out=buffer.createImageData(N,N),rays=[];
-      const measurements=[
-       [266,80,440,92,423,595,630,645],
-       [247,99,396,96,403,594,632,644],
-       [242,125,364,124,375,590,641,642],
-       [244,155,313,149,322,578,646,633],
-       [241,190,258,181,266,575,646,631]
-      ];
-      function buildRails(){
-       for(const [j,p] of poses.entries()){
-        const [label,sl,sr,cl,cr,waist,hem,body]=measurements[j];
-        const k=S/(p.end-p.y),X=x=>half+(x-p.x)*k;
-        const levels=[[0,p.y],[.065,129],[.14,169],[.275,p.top],[.83,p.bottom],[.905,waist],[1,p.end]];
-        const rows=[];
-        for(let n=0;n<N;n++){
-         const h=(n+.5)/N;
-         let r=0;
-         while(h>levels[r+1][0])r++;
-         const [u,y0]=levels[r],[v,y1]=levels[r+1];
-         const y=mix(y0,y1,(h-u)/(v-u));
-         const Y=limit(Math.floor((y-p.y)*k),0,S-1);
-         const env=maps[j].bounds[Math.min(Y,Math.round((554-p.y)*k))];
-         const l=env[0]-3,right=env[1]+4;
-         if(l>=right){rows.push({y:Y,x:[half-4,half-3,half-2,half+2,half+3,half+4]});continue}
-         const shoulders=smooth(limit((y-120)/36,0,1));
-         const chest=smooth(limit((y-175)/65,0,1));
-         const sleeve=smooth(limit((y-186)/107,0,1));
-         const cuffs=smooth(limit((y-275)/290,0,1));
-         const cx=mix((l+right)/2,mix(X(label),X(p.doll),chest),shoulders);
-         const radius=mix((right-l)*.29,mix([33,32,28,24,16][j]*k,p.print*.55*k,chest),shoulders);
-         const a=limit(cx-radius,l+3,right-6),b=limit(cx+radius,a+2,right-3);
-         const leftArm=limit(mix(mix(l,a,.42),X(mix(sl,cl,cuffs)),sleeve),l+1,a-1);
-         const rightArm=limit(mix(mix(b,right,.6),X(mix(sr,cr,cuffs)),sleeve),b+1,right-1);
-         rows.push({y:Y,x:[l,leftArm,a,b,rightArm,right]});
-        }
-        rays.push(rows);
-       }
-      }
+      const span=p=>p.span/(p.end-p.y);
       function drawShirt(q,angle,style){
-       const n=Math.floor(angle),t=angle-n,hi=Math.min(n+1,4),ctx=q.ctx;
+       const ctx=q.ctx;
        ctx.clearRect(0,0,S,S);
-       if(t<.002||t>.998||n===4){
-        const pose=Math.round(angle);
-        q.mask=maps[pose].mask;q.resolution=S;
-        ctx.putImageData(new ImageData(texels[pose][style],S,S),0,0);return
+       // Use only decoded strips. A slow connection cannot swap a frame in mid-turn.
+       const step=q.withMiddle?1:4;
+       const first=Math.min(4,Math.floor(angle/step)*step),last=Math.min(4,first+step);
+       const progress=(angle-first)/step;
+       const ratio=mix(span(poses[first]),span(poses[last]),progress);
+       const nearest=progress<.5?first:last;
+       q.resolution=maskSize;q.mask=masks[nearest];q.hitScale=ratio/span(poses[nearest]);
+       function draw(j){
+        const strip=j===4?strips.rest:j===0?strips.front:strips.turn;
+        const row=j===4||j===0?0:j-1;
+        const width=boxes[j]*factor;
+        const target=width*ratio/span(poses[j]);
+        ctx.drawImage(strip,style*width,row*S,width,S,half-target*.5,0,target,S);
        }
-       const a=texels[n][style],b=texels[hi][style],A=rays[n],B=rays[hi];
-       const first=maps[n].mask,second=maps[hi].mask;
-       q.dynamicMask??=new Uint8Array(N*N);
-       const mask=q.dynamicMask;
-       mask.fill(0);q.mask=mask;q.resolution=N;
-       const f=out.data,power=smooth(t),base=1-power,scale=N/S;
-       f.fill(0);
-       let row=0;
-       for(let y=0;y<N;y++){
-        const raw=(y+.5)/scale;
-        while(row<N-1&&mix(A[row].y,B[row].y,t)<raw-.65)row++;
-        const m=A[row],p=B[row],left=m.x,right=p.x;
-        const ay=limit(Math.floor(raw+(m.y-p.y)*t),0,S-1)*S;
-        const by=limit(Math.floor(raw+(p.y-m.y)*(1-t)),0,S-1)*S;
-        let start=mix(left[0],right[0],t)*scale;
-        for(let section=0;section<5;section++){
-         const i=section;
-         const end=mix(left[i+1],right[i+1],t)*scale;
-         const x0=Math.max(0,Math.round(start)),x1=Math.min(N,Math.round(end));
-         const da=(left[i+1]-left[i])/(end-start),db=(right[i+1]-right[i])/(end-start);
-         let ax=left[i]+da*(x0+.5-start),bx=right[i]+db*(x0+.5-start);
-         let index=(y*N+x0)*4;
-         for(let x=x0;x<x1;x++,ax+=da,bx+=db,index+=4){
-          const U=(ay+(ax|0))*4,V=(by+(bx|0))*4;
-          const alpha=a[U+3]*base+b[V+3]*power;
-          if(alpha<1)continue;
-          if(alpha>82)mask[index>>2]=first[U>>2]*base+second[V>>2]*power>.42?1:0;
-          const wb=b[V+3]*power/alpha,wa=1-wb;
-          f[index]=a[U]*wa+b[V]*wb;f[index+1]=a[U+1]*wa+b[V+1]*wb;
-          f[index+2]=a[U+2]*wa+b[V+2]*wb;f[index+3]=alpha;
-         }
-         start=end;
-        }
-       }
-       buffer.putImageData(out,0,0);
-       ctx.drawImage(buffer.canvas,0,0,S,S);
-      }
-
-      // The same split-grain oak blank, lit in the five directions of the rail.
-      const finish={tone:0,mark:true};
-      const joinery=[
-       [265,265,1,1],[259,251,.90,.96],[256,245,.77,.84],
-       [264,253,.62,.60],[262,253,.41,.42]
-      ];
-      const hanger=sheet(Math.round(.315*S),Math.round(.153*S));
-      function pore(a,b){
-       const z=Math.sin(a*12.9898+b*78.233)*43758.5453;
-       return z-Math.floor(z);
-      }
-      function fibers(u,v){
-       const x=Math.floor(u),y=Math.floor(v),fx=smooth(u-x),fy=smooth(v-y);
-       return mix(mix(pore(x,y),pore(x+1,y),fx),mix(pore(x,y+1),pore(x+1,y+1),fx),fy);
-      }
-      function mill(j){
-       const p=poses[j],k=S/(p.end-p.y),[crown,joint,l,r]=joinery[j];
-       const h=Math.ceil((170-p.y)*k);
-       const frame=atlas[j][0].getContext('2d').getImageData(0,0,S,h);
-       const wood=[],base=frame.data;
-       for(let row=0;row<h;row++){
-        const y=p.y+row/k;
-        const center=mix(crown,joint,limit((y-94)/36,0,1));
-        for(let col=0;col<S;col++){
-         const off=4*(row*S+col);
-         if(base[off+3]===0)continue;
-         const red=base[off],green=base[off+1],blue=base[off+2];
-         const x=p.x+(col-half)/k;
-         if(Math.abs(x-p.x)>84||y>=167||y>123&&(red<62||red-blue<20||green-blue<3))continue;
-         if(y<95&&Math.abs(x-p.x)<3&&red-blue<16)continue;
-         const u=(x-center)/(x<center?l:r);
-         const length=Math.abs(u),wing=u<0?43:7;
-         const v=y-92-.59*length+.9*Math.sin(length/14)+wing;
-         const ringCoord=v*.192+1.35*fibers(length/49,v/13)+.18*Math.sin(v*.41+length*.025);
-         const springwood=Math.sin(6.283*ringCoord);
-         const thread=fibers(length*.075,v*1.1),flek=fibers(length/4.7,v*1.8);
-         const poreShadow=Math.max(0,thread-.57)*45+Math.max(0,flek-.74)*52;
-         const grain=4.8*springwood+10*(fibers(length/22,v*.28)-.5)
-            +12*(thread-.5)+3*(pore(col,row)-.5)-poreShadow;
-         const falloff=limit((green-45)/142,0,1.22);
-         const high=Math.max(0,green-193);
-         const gloss=high*.91+6*Math.exp(-Math.pow((length-34)/14,2));
-         const ridge=1.6*Math.cos(.09*length)+3.6*Math.sin(.11*v);
-         const tone=limit(falloff*(.84+.16*falloff),0,1.35);
-         const spec=gloss+ridge+grain*limit(tone,.06,1);
-         maps[j].mask[off>>2]=0;
-         wood.push([off,tone,spec]);
-        }
-       }
-       return {h,wood,base:atlas[j].map(s=>s.getContext('2d').getImageData(0,0,S,h))};
-      }
-      function fitOak(){
-       for(let j=0;j<poses.length;j++){
-        const p=poses[j],k=S/(p.end-p.y),[peak,join,ls,rs]=joinery[j];
-        const sample=mill(j);
-        const coating=sheet(S,sample.h),pen=coating.getContext('2d',{willReadFrequently:true});
-        const oak=pen.createImageData(S,sample.h);
-        for(const [off,t,s] of sample.wood){
-         const shine=finish.tone*t;
-         oak.data[off]=22+67*t+s+shine;
-         oak.data[off+1]=12+41*t+s*.81+shine*.79;
-         oak.data[off+2]=7+25*t+s*.64+shine*.58;
-         oak.data[off+3]=255;
-        }
-        pen.putImageData(oak,0,0);
-        if(finish.mark){
-         pen.save();
-         pen.translate(half+((peak+join)*.5-p.x)*k,(111.8-p.y)*k);
-         pen.transform(k*(ls+rs)*.5,-j*.009,0,k,0,0);
-         pen.font='italic 13px Georgia, serif';pen.textAlign='center';pen.textBaseline='middle';
-         pen.globalCompositeOperation='source-atop';
-         pen.fillStyle='rgba(25,11,3,.9)';pen.fillText('E.D.N',0,.85);
-         const foil=pen.createLinearGradient(-6,-5,9,6);
-         foil.addColorStop(0,'#e1ba7f');foil.addColorStop(.5,'#fff0c3');foil.addColorStop(1,'#c79154');
-         pen.fillStyle=foil;pen.fillText('E.D.N',0,0);
-         pen.restore();
-        }
-        if(j===0)hanger.getContext("2d").drawImage(coating,hanger.width/2-half,0);
-        const cover=pen.getImageData(0,0,S,sample.h).data;
-        for(let style=0;style<atlas[j].length;style++){
-         const ctx=atlas[j][style].getContext('2d');
-         const head=sample.base[style];
-         for(const [i] of sample.wood){
-          head.data[i]=cover[i];head.data[i+1]=cover[i+1];head.data[i+2]=cover[i+2];
-         }
-         ctx.putImageData(head,0,0);
-         texels[j][style].set(head.data);
-        }
-       }
-       for(const q of garments)q.pose=-1;
+       // Align the silhouette continuously, then blend only between adjacent angles.
+       const alpha=smooth(limit((progress-.22)/.56,0,1));
+       if(alpha===0||alpha===1){draw(nearest);return}
+       draw(nearest);
+       ctx.save();ctx.globalCompositeOperation='source-atop';
+       ctx.globalAlpha=nearest===first?alpha:1-alpha;
+       draw(nearest===first?last:first);
+       ctx.restore();
       }
 
       const controls = {
@@ -3010,7 +2897,7 @@
             };
 
       const wrap=x=>((x%count)+count)%count,offset=(x,ref)=>wrap(x-ref+mid)-mid;
-      const track={value:mid,speed:0};
+      const track={value:mid};
       let aim=mid,chosen=-1,pinned=-1,rest=mid,pointed=-1,hover=0,exit=0,drag=null,anchor=null;
       let cycle=0,last=0,ready=false,mousePreview=false;
       const garments=Array.from({length:count},(_,i)=>{
@@ -3022,7 +2909,7 @@
        b.append(canvas,cord,ticket);stage.append(b);
        b.onclick=e=>{if(!e.detail)pin(i)};
        b.onfocus=()=>{if(b.matches(':focus-visible')){pin(i)}};
-       return {b,canvas,ctx:canvas.getContext('2d'),ticket,cord,i,hook:hook(),turn:{value:0,speed:0},swing:0,kick:0,x:0,y:0,depth:0,pose:-1};
+       return {b,canvas,ctx:canvas.getContext('2d'),ticket,cord,i,hook:hook(),turn:{value:0},swing:0,kick:0,x:0,y:0,depth:0,pose:-1};
       });
       const yAt=x=>19+bow*(1-Math.pow((x-W/2)/(W/2),2));
       function layout(){
@@ -3045,68 +2932,74 @@
        paint(0,true);
       }
       function advance(body,goal,dt,timing){
-       if(reduced.matches||body.value===goal&&body.speed===0){body.value=goal;body.speed=0;return false}
-       const w=5.1/timing,delta=body.value-goal,c=body.speed+w*delta,e=Math.exp(-w*dt);
-       body.value=goal+(delta+c*dt)*e;
-       body.speed=(body.speed-c*w*dt)*e;
-       if(Math.abs(body.value-goal)<.0008&&Math.abs(body.speed)<.000015){body.value=goal;body.speed=0;return false}
-       return true;
+       if(reduced.matches||body.value===goal){body.value=goal;body.goal=goal;body.elapsed=0;return false}
+       if(body.goal!==goal||!body.elapsed){body.from=body.value;body.goal=goal;body.elapsed=0}
+       body.elapsed+=dt;
+       const t=Math.min(1,body.elapsed/timing);
+       body.value=t===1?goal:mix(body.from,goal,1-(1-t)**3);
+       return t<1;
       }
       function paint(dt,layoutOnly=false){
        if(!ready||!W||!H)return;
-       let active=advance(track,aim,dt,opts.speed*.94);
+       const elapsed=Math.min(80,dt);
+       let active=advance(track,aim,elapsed,opts.speed);
+       const canOpen=shopLine!=='sweatshirts'||!!strips.front;
        for(const q of garments){
-        if(advance(q.turn,Number(q.i===chosen),dt,opts.speed))active=true;
-        const t=limit(q.turn.value,0,1);
+        const opening=q.i===chosen&&canOpen;
+        if((q.turn.value===0&&opening)||(q.turn.value===1&&!opening))q.withMiddle=!!strips.turn;
+        if(!canOpen){q.turn.value=0;q.turn.elapsed=0}
+        if(advance(q.turn,Number(opening),elapsed,opts.speed))active=true;
+        const t=q.turn.value;
         q.offset=offset(q.i,track.value);
         q.yaw=(1-t)*4;
         const m=Math.floor(q.yaw),n=Math.min(m+1,4);
-        q.width=L*.89*(shopLine==='sweatshirts'?mix(poses[m].span/(poses[m].end-poses[m].y),poses[n].span/(poses[n].end-poses[n].y),q.yaw-m):mix(.36,1,t));
-        q.push= Math.max(0,(q.width-.32*L)*.5)+t*(.19*L-gap*.5);
+        q.width=L*.89*(shopLine==='sweatshirts'?mix(span(poses[m]),span(poses[n]),q.yaw-m):mix(.36,1,t));
+        q.push=Math.max(0,(q.width-.32*L)*.5)+t*(.19*L-gap*.5);
        }
+       const motionTime=Math.min(dt,34);
        for(const q of garments){
         let x=W/2+q.offset*gap;
         for(const other of garments)if(other.push>0)x+=Math.sign(q.offset-other.offset)*other.push;
-        const dx=x-q.x,t=limit(q.turn.value,0,1);
-        if(!layoutOnly&&!reduced.matches&&Math.abs(dx)<W/2){
+        const dx=x-q.x,t=q.turn.value;
+        if(!layoutOnly&&!reduced.matches&&!tactile&&Math.abs(dx)<W/2){
          q.kick+=limit(dx,-15,15)*opts.sway*.00025;
          for(let i=0;i<3;i++){
-          q.kick-=q.swing*.000155*dt/3;
-          q.kick*=Math.exp(-dt*.003);
-          q.swing=limit(q.swing+q.kick*dt/3,-2.35,2.35);
+          q.kick-=q.swing*.000155*motionTime/3;
+          q.kick*=Math.exp(-motionTime*.006);
+          q.swing=limit(q.swing+q.kick*motionTime/3,-1.7,1.7);
          }
-         if(Math.abs(q.swing)>.012||Math.abs(q.kick)>.00025)active=true;
+         if(Math.abs(q.swing)>.018||Math.abs(q.kick)>.0005)active=true;
          else q.swing=q.kick=0;
         }else q.swing=q.kick=0;
         q.x=x;q.y=yAt(x);
         const a=limit((x-W/2)/W,-.5,.5)*.8*(1-t)+q.swing;
         q.tilt=a;
         const visible=x+q.width*.62>=-8&&x-q.width*.62<=W+8;
-        q.b.style.visibility=visible?'visible':'hidden';
         if(q.visible!==visible){
-         for(const node of [q.hook.front,q.hook.rear,q.hook.contact])node.style.visibility=visible?'visible':'hidden';
+         for(const node of [q.b,q.hook.front,q.hook.rear,q.hook.contact])node.style.visibility=visible?'visible':'hidden';
          q.visible=visible;
         }
         if(!visible)continue;
-        const targetW=Math.max(44,mix(gap,q.width,t));
-        q.b.style.width=targetW+'px';
+        const targetW=Math.max(44,t===1?q.width:gap);
+        if(q.targetW!==targetW){q.b.style.width=targetW+'px';q.targetW=targetW}
         q.b.style.transform='translate3d('+(x-targetW/2)+'px,'+q.y+'px,0) rotate('+a+'deg)';
-        q.depth=Math.round(q.offset)+10+(t>.015?20:0)+Math.round(t*20);
-        q.b.style.zIndex=String(q.depth);
+        const depth=Math.round(q.offset)+10+(t>.02?20:0)+(q.i===chosen?30:0);
+        if(depth!==q.depth){q.depth=depth;q.b.style.zIndex=String(depth)}
         q.b.classList.toggle('front',t>.25);
         if(q.pose!==q.yaw){
          drawPose(q,q.yaw);
          q.pose=q.yaw;
         }
         hang(q,x,q.y,a);
-        q.ticket.style.opacity=q.cord.style.opacity=String(1-limit(t*2.35,0,1));
+        const ticket=String(1-limit(t*2.35,0,1));
+        if(q.ticket.style.opacity!==ticket)q.ticket.style.opacity=q.cord.style.opacity=ticket;
         q.ticket.style.transform='translate('+(-3-L*.016)+'px,0) rotate('+((q.i%4)*4-10-q.swing*1.25)+'deg)';
        }
        if(active)request();
       }
       function request(){if(!cycle)cycle=requestAnimationFrame(tick)}
       function tick(time){
-       const dt=last?limit(time-last,1,34):12;
+       const dt=last?Math.max(1,time-last):16;
        last=time;cycle=0;paint(dt);
        if(!cycle)last=0;
       }
@@ -3168,16 +3061,16 @@
         button.onclick=()=>select(item);
         palette.append(button);
        }
-       selected=rest=aim=track.value=mid;track.speed=0;
+       selected=rest=aim=track.value=mid;track.elapsed=0;
        chosen=pinned=expanded?mid:-1;
        for(const q of garments){
         q.base=bases[(q.i-mid+start+count)%bases.length];
         q.style=['black','pink','cream'].indexOf(q.base.dataset.shirt);
         q.b.dataset.colour=q.base.dataset.shirt;
         q.b.setAttribute('aria-label',t(lines[shopLine].title)+' · '+name(q.base));
-        q.turn.value=Number(q.i===chosen);q.turn.speed=q.kick=q.swing=0;q.pose=-1;
+        q.turn.value=Number(q.i===chosen);q.turn.elapsed=q.kick=q.swing=0;q.pose=-1;
        }
-       selectSample(base);label();refresh();layout();
+       selectSample(base);label();prepareLine(bases);layout();
       }
       function refresh(){
        if(!ready)return;
@@ -3204,7 +3097,7 @@
         if(v<0||v>L)continue;
         const size=q.resolution;
         const sy=Math.floor(size*(v/L-.088)/.89);
-        const sx=Math.floor(size*(.5+u/(L*.89)));
+        const sx=Math.floor(size*(.5+u/(L*.89*(q.hitScale||1))));
         let hit=sx>=0&&sx<size&&sy>=0&&sy<size&&q.mask?.[sy*size+sx]===1;
         if(shopLine!=='sweatshirts'){
          const tx=Math.floor(size*(.5+u/q.width)),ty=Math.floor((sy-size*.083)/.90);
@@ -3275,7 +3168,9 @@
          chosen=-1;label();
         }
         if(e.pointerType==='mouse'){moveLens(p);stage.dataset.cursor='drag'}
-        aim=track.value=drag.base-dx/gap;track.speed=0;request();
+        const slides=dx/gap;
+        aim=track.value=drag.base-(drag.touch?limit(slides,-1,1):slides);
+        drag.slides=slides;track.elapsed=0;request();
         return;
        }
        if(e.pointerType!=='mouse'||e.buttons)return;
@@ -3286,14 +3181,14 @@
        if(e.button!==0||!e.isPrimary||!ready)return;
        clearTimeout(exit);exit=0;clearTimeout(hover);
        const p=xy(e),id=under(p.x,p.y,e.pointerType!=='mouse');
-       drag={...p,id:e.pointerId,base:track.value,hit:id,live:false};
+       drag={...p,id:e.pointerId,base:track.value,origin:Math.round(aim),hit:id,live:false,touch:e.pointerType!=='mouse'};
        if(e.pointerType==='mouse')e.preventDefault();
       });
       function release(e){
        if(!drag||drag.id!==e.pointerId)return;
        const d=drag;drag=null;
        if(e.type==='pointercancel'){stopPreview();open(pinned,true);return}
-       const id=d.live?wrap(Math.round(aim)):d.hit;
+       const id=d.live?(d.touch?wrap(d.origin-(Math.abs(d.slides)>.28?Math.sign(d.slides):0)):wrap(Math.round(aim))):d.hit;
        if(e.pointerType!=='mouse'||id<0){pin(id);return}
        stopPreview();
        commit(id);
@@ -3333,14 +3228,17 @@
       // The site already has the individual pieces in #czDoll. Render in the same
       // order so boots, hair, crown and foreground hands stay in the right layers.
       const panels=new Map();
+      const lookKey=look=>[look.hair,look.dress,look.shoes].join('/');
       function artwork(look){
-       const id=[look.hair,look.dress,look.shoes].join('/');
+       const id=lookKey(look);
        if(panels.has(id))return panels.get(id);
-       const panel=sheet(264,423),c=panel.getContext('2d');
+       const panel=sheet(396,635),c=panel.getContext('2d');
+       c.scale(1.5,1.5);c.imageSmoothingQuality='high';
+       let complete=true;
        for(const img of doll.querySelectorAll('img:not(.cz-reflection)')){
         const {part,option}=img.dataset;
         if(part&&look[part]!==option)continue;
-        if(!img.naturalWidth)continue;
+        if(!img.naturalWidth){complete=false;continue}
         if(img.classList.contains('cz-base')&&['boots','ruby'].includes(look.shoes)){
          c.drawImage(img,0,0,img.naturalWidth,img.naturalHeight*.73,0,0,264,423*.73);
         }else if(option==='blonde'){
@@ -3355,37 +3253,36 @@
          c.restore();
         }else c.drawImage(img,0,0,264,423);
        }
-       if(panels.size>=8)panels.delete(panels.keys().next().value);
+       if(!complete)return null;
+       if(panels.size>=8)panels.delete([...panels.keys()][2]);
        panels.set(id,panel);
        return panel;
       }
-      function print(ctx,look,x,y,w,h){
-       ctx.save();
-       ctx.shadowColor='rgba(53,21,17,.29)';ctx.shadowOffsetY=3;ctx.shadowBlur=4;
-       ctx.drawImage(artwork(look),x-w/2,y,w,h);
-       ctx.restore();
+      function print(ctx,look,x,y,w,h,original=false){
+       const panel=original?originalPrint:artwork(look);
+       if(panel)ctx.drawImage(panel,x-w/2,y,w,h);
       }
       function drawPose(q,angle){
        const look=lookFor(q.base);
        if(shopLine!=='sweatshirts')return drawTop(q,angle,look);
        const original=q.style===0&&look.hair==='blue'&&look.dress==='heart'&&look.shoes==='boots';
-       drawShirt(q,angle,original?0:q.style===0?3:q.style);
-       if(original)return;
+       drawShirt(q,angle,q.style);
        const i=Math.floor(angle),a=poses[i],b=poses[Math.min(4,i+1)];
        const at=f=>mix(f(a),f(b),angle-i),scale=p=>S/(p.end-p.y);
        const h=at(p=>(p.bottom-p.top)*1.12*scale(p));
        print(q.ctx,look,half+at(p=>(p.doll-p.x)*scale(p)),at(p=>(p.top-p.y)*scale(p))-h*.057,
-         at(p=>p.print*1.22*scale(p)),h);
+         at(p=>p.print*1.22*scale(p)),h,original);
       }
       // Longsleeves use their own product photos and the same oak hanger.
       const profiles=new Map();
       function drawTop(q,angle,look){
        const ctx=q.ctx,shirt=q.base;
+       q.hitScale=1;
        const width=S*mix(1,.36,angle/4),height=S*.90;
        const left=half-width/2,top=.083*S;
        ctx.clearRect(0,0,S,S);
        ctx.drawImage(hanger,half-width*.157,0,width*.314,.15*S);
-       if(!shirt.naturalWidth)return;
+       if(!shirt.naturalWidth){q.mask=null;return}
        ctx.drawImage(shirt,left,top,width,height);
        print(ctx,look,half,top+.186*height,width*.4,height*.706);
        q.resolution=256;
@@ -3401,56 +3298,56 @@
         profiles.set(shirt,mask);q.mask=mask;
        }
       }
-      // Load the five WebP angles together, on approach to the collection.
-      // The standalone export embeds the same data in the page.
-      function getViews(){
-       if(window.EDN_RAIL_VIEWS)return window.EDN_RAIL_VIEWS;
-       return new Promise((resolve,reject)=>{
-        const script=document.createElement('script');
-        script.src='assets/rail-views.js';
-        script.onload=()=>resolve(window.EDN_RAIL_VIEWS);
-        script.onerror=()=>reject(new Error('Cannot load garment angles'));
-        document.head.append(script);
-       });
-      }
-      async function materials(){
-       const frames=await getViews();
-       const parts=[...doll.querySelectorAll('img:not(.cz-reflection)'),...colours('longsleeves')];
-       const decoded=parts.map(img=>{img.loading='eager';return img.decode()});
-       const [views]=await Promise.all([Promise.all(frames.map(image)),Promise.all(decoded)]);
-       // Let the browser render scroll and touch updates between views.
-       for(const n of [4,0,3,2,1]){
-        prepareView(n,views[n]);
-        await new Promise(resolve=>requestAnimationFrame(resolve));
-       }
-       fitOak();buildRails();
-       // Intermediate poses only need pixel arrays once the wood finish is baked.
-       for(const row of atlas)for(const frame of row)frame.width=0;
-       atlas.length=0;
-      }
+      // Show the final side views as soon as the first small sheet decodes.
       let loading=false;
       function start(){
-       if(loading||ready)return;
+       if(loading||strips.front&&strips.rest&&strips.turn)return;
        loading=true;
        stage.setAttribute('aria-busy','true');
-       materials().then(()=>{
-        ready=true;
+       const rest=getStrip('rest').then(()=>{
+        if(!ready){
+         ready=true;
+         layout();
+         root.classList.add('edn-ready');
+        }
+       });
+       const front=getStrip('front');
+       Promise.all([rest,front]).then(()=>{
         stage.setAttribute('aria-busy','false');
-        root.classList.add('edn-ready');
-        layout();
-       }).catch(error=>{
-        loading=false;
+        if(chosen>=0)request();
+        return getStrip('turn');
+       }).then(()=>{
+        // Warm the other line after the visible items, without blocking first paint.
+        if(navigator.connection?.saveData)return;
+        const warmTops=()=>{
+         if(shopLine!=='sweatshirts')return;
+         for(const base of colours('longsleeves')){
+          base.fetchPriority='low';
+          prepareImage(base);
+         }
+        };
+        if('requestIdleCallback' in window)requestIdleCallback(warmTops,{timeout:1000});
+        else setTimeout(warmTops,300);
+       }).catch(()=>{
         stage.setAttribute('aria-busy','false');
-        console.warn('E.D.N — collection',error);
+        if(!ready)root.classList.add('edn-retry');
+       }).finally(()=>{loading=false});
+      }
+      function prepareLine(bases){
+       if(bases[0].dataset.line==='sweatshirts')return;
+       const current=bases[0].dataset.line;
+       Promise.all(bases.map(prepareImage)).then(()=>{
+        if(current===shopLine)refresh();
        });
       }
       new IntersectionObserver((entries,observer)=>{
        if(!entries.some(entry=>entry.isIntersecting))return;
        observer.disconnect();start();
-      },{rootMargin:'100% 0px'}).observe(stage);
+      },{rootMargin:'240% 0px'}).observe(stage);
       new ResizeObserver(layout).observe(stage);
-      root.addEventListener('pointerenter',start);
-      root.addEventListener('focusin',start);
+      for(const event of ['pointerenter','focusin','pointerdown'])root.addEventListener(event,start,{passive:true});
+      window.addEventListener('online',start);
+      if(location.hash==='#shop')start();
       return {load,select,refresh};
     }
 
