@@ -13,6 +13,7 @@
   <script defer src="vendor/three.min.js"></script>
   <script defer src="foil.js"></script>
   <script defer src="atelier.js"></script>
+  <script defer src="parcel.js"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -22,6 +23,7 @@
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M2 12h19m-7.5-7.4 7.55 7.4-7.55 7.4"/></symbol>
     <symbol id="i-next" viewBox="0 0 32 24"><path d="M1 12h29M22 4l8 8-8 8"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4l16 16"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
@@ -45,6 +47,7 @@
       <a href="#help">Покупателям</a>
     </nav>
     <div class="tools">
+      <button class="order-button" data-order aria-haspopup="dialog" aria-controls="panel">Заказать<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
       <button class="tool search-btn" aria-label="Поиск" data-panel="search"><svg class="icon"><use href="#i-search"/></svg></button>
       <button class="tool" aria-label="Избранное" data-panel="favorites"><svg class="icon"><use href="#i-heart"/></svg><b id="saved-count" hidden></b></button>
       <button class="tool" aria-label="Корзина" data-panel="bag"><svg class="icon"><use href="#i-bag"/></svg><b id="bag-count">0</b></button>
@@ -53,14 +56,13 @@
 
   <main>
     <section class="cover" id="cover" data-slide="0" aria-label="Обложки выпуска" aria-roledescription="Карусель">
-      <div class="visual">
-        <div class="cover-photos">
-          <div class="cover-shot active"><img draggable="false" alt="Розовый свитшот «Рокси» с синеволосой куклой" src="assets/cover.webp" srcset="assets/cover-small.webp 736w, assets/cover.webp 1122w" sizes="(max-width: 760px) 106vw, 56vw" fetchpriority="high" width="1122" height="1402"></div>
-          <div class="cover-shot" aria-hidden="true"><img draggable="false" alt="Платье «Луна» с воздушной оборкой" src="assets/cover-2.webp" srcset="assets/cover-2-small.webp 736w, assets/cover-2.webp 1122w" sizes="(max-width: 760px) 106vw, 56vw" fetchpriority="low" width="1122" height="1402"></div>
-          <div class="cover-shot" aria-hidden="true"><img draggable="false" alt="Чёрный свитшот «Рокси» с объёмным сердцем" src="assets/cover-3.webp" srcset="assets/cover-3-small.webp 736w, assets/cover-3.webp 1122w" sizes="(max-width: 760px) 106vw, 56vw" fetchpriority="low" width="1122" height="1402"></div>
-        </div>
+      <div class="cover-photos">
+        <div class="cover-shot active" data-cover-item="0" data-variant="0"><div class="visual"><img draggable="false" alt="Розовый свитшот «Рокси» с синеволосой куклой" src="assets/cover.webp" srcset="assets/cover-small.webp 736w, assets/cover.webp 1122w" sizes="(max-width: 760px) 106vw, 56vw" fetchpriority="high" width="1122" height="1402"></div></div>
+        <div class="cover-shot" aria-hidden="true" data-cover-item="1" data-variant="0"><div class="visual"><img draggable="false" alt="Платье «Луна» с воздушной оборкой" src="assets/cover-2.webp" srcset="assets/cover-2-small.webp 736w, assets/cover-2.webp 1122w" sizes="(max-width: 760px) 106vw, 56vw" fetchpriority="low" width="1122" height="1402"></div></div>
+        <div class="cover-shot" aria-hidden="true" data-cover-item="0" data-variant="1"><div class="visual"><img draggable="false" alt="Чёрный свитшот «Рокси» с объёмным сердцем" src="assets/cover-3.webp" srcset="assets/cover-3-small.webp 736w, assets/cover-3.webp 1122w" sizes="(max-width: 760px) 106vw, 56vw" fetchpriority="low" width="1122" height="1402"></div></div>
+      </div>
+      <div class="visual cover-tools">
         <svg class="rays" viewBox="0 0 96 87" aria-hidden="true"><path d="M8 43 Q17 19 21 7 M28 56 Q51 31 66 20 M44 73 Q68 66 86 66"/></svg>
-        <button id="hotspot" data-buy="0" aria-label="Смотреть свитшот «Рокси»"><span><svg class="icon"><use href="#i-plus"/></svg></span><strong>Свитшот «Рокси»</strong></button>
       </div>
       <div class="copy">
         <p class="kicker"><svg aria-hidden="true"><use href="#i-flower"/></svg>Новая коллекция</p>
@@ -77,14 +79,22 @@
         <div class="pager">
           <button class="circle prev" data-cover="-1" aria-label="Предыдущая обложка"><svg class="icon"><use href="#i-right"/></svg></button>
           <button class="circle" data-cover="1" aria-label="Следующая обложка"><svg class="icon"><use href="#i-right"/></svg></button>
-          <div class="counter"><span id="current-cover" aria-live="polite">01</span><span class="rule"></span><span>03</span></div>
+          <div class="counter"><span id="current-cover">01</span><span class="rule"></span><span>03</span></div>
+          <button id="cover-play" aria-label="Приостановить смену обложек" hidden>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="track" cx="16" cy="16" r="14"/>
+              <circle class="elapsed" cx="16" cy="16" r="14" pathLength="100" transform="rotate(-90 16 16)"/>
+              <path class="pause" d="M12.5 11.5v9m7-9v9"/>
+              <path class="play" d="M13 10.5 21.5 16 13 21.5Z"/>
+            </svg>
+          </button>
         </div>
         <a class="issue" href="#lookbook" aria-label="Лукбук первого выпуска"><span class="barcode"></span>Выпуск № 01</a>
       </div>
     </section>
     <section id="collection" class="chapter shop">
       <div class="section-top rise">
-        <h2>Коллекция<sup>(03)</sup></h2>
+        <h2>Коллекция<sup>(04)</sup></h2>
         <div class="filters" role="group" aria-label="Категории">
           <button data-filter="all" aria-pressed="true">Все вещи</button>
           <button data-filter="sweat" aria-pressed="false">Свитшоты</button>
@@ -175,19 +185,22 @@
         <div class="rise"><p class="kicker"><svg aria-hidden="true"><use href="#i-flower"/></svg>Покупателям</p><h2>Для <br><em>родителей</em></h2></div>
         <div class="faq">
           <details><summary>Как выбрать размер?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ориентируйтесь на рост ребёнка. Если рост между двумя размерами, возьмите больший для более свободной посадки.</p><button class="text-link" data-panel="sizes">Таблица размеров <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button></details>
-          <details><summary>Что можно менять у куклы?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>У каждой героини длинные пряди из пряжи. Их можно заплетать и украшать ленточками. У платья «Луна» есть ещё один образ для куклы — голубой наряд с короной и светлыми волосами.</p></details>
+          <details><summary>Что можно менять у куклы?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Длинные пряди из пряжи можно заплетать и украшать лентами. На платье Луну можно превратить в Снежу. Для этого смените сиреневую пачку и цветные пряди на голубой наряд, светлые волосы и корону.</p></details>
           <details><summary>Как ухаживать за аппликацией?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Перед стиркой снимите сменные детали, аккуратно заплетите волосы куклы и выверните вещь наизнанку. Режим стирки выбирайте по ярлыку. Не гладьте объёмный декор.</p></details>
           <details><summary>Как оформить заказ?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Откройте вещь, выберите цвет и рост, добавьте её в корзину. Сейчас магазин работает в демонстрационном режиме. Вы можете собрать и сохранить список покупок. Оплата и доставка пока недоступны.</p><button class="text-link" data-panel="bag">Моя корзина <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button></details>
         </div>
       </div>
       <footer>
         <nav aria-label="Внизу страницы"><a href="#collection">Коллекция</a><a href="#studio">Примерочная</a><a href="#lookbook">Лукбук</a><a href="#about">О бренде</a></nav>
-        <a class="to-top" href="#cover">Наверх <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
         <div class="signature" aria-hidden="true">E.D.N.<svg><use href="#i-love"/></svg></div>
         <div class="credits"><span>© E.D.N., 2026</span><span>Одежда для девочек</span></div>
       </footer>
     </section>
   </main>
+  <div class="page-actions">
+    <button class="order-button" data-order aria-haspopup="dialog" aria-controls="panel" inert>Заказать<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+    <a class="to-top" href="#cover" aria-label="Наверх" title="Наверх" inert><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg></a>
+  </div>
   <dialog id="panel" aria-labelledby="panel-title"><div class="panel-top"></div><div class="panel-body"></div></dialog>
   <dialog id="lightbox" aria-label="Фотографии вещи">
     <button class="tool" aria-label="Закрыть фото" data-photo-close><svg class="icon"><use href="#i-close"/></svg></button>
